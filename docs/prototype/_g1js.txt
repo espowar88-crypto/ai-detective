@@ -1,0 +1,65 @@
+let H='hero';const hero=p=>`art/${H}_${p}.webp`;const NS='http://www.w3.org/2000/svg';
+function speed(cx,cy,r0,n,col){let s=`<svg class="lines" viewBox="0 0 1280 720" width="1280" height="720">`;let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd()*.05,w=.006+rnd()*.012,r=r0+rnd()*90;const p=(ang,rr)=>[(cx+Math.cos(ang)*rr).toFixed(1),(cy+Math.sin(ang)*rr).toFixed(1)];
+const A=p(a,r),B=p(a-w,1500),C=p(a+w,1500);s+=`<polygon points="${A} ${B} ${C}" fill="${col||'#10141B'}"/>`}return s+'</svg>'}
+/* pages: panels with polygon (page coords), inner html, spoken line */
+const PAGES=[
+[
+{poly:[[24,24],[820,24],[790,300],[24,300]],line:'탐정 사무소. 오늘 밤도 사건 파일이 도착했어요.',html:()=>`
+<img src="art/bg_office_far.webp" style="left:0;top:-250px;width:1280px"><img src="art/bg_office_mid.webp" style="left:0;top:-250px;width:1280px">
+<img src="${hero('default')}" style="left:590px;top:60px;height:250px">
+<div class="cap" style="left:48px;top:46px">탐정 사무소.<br>오늘 밤도 사건 파일이<br>도착했어요.</div>`},
+{poly:[[834,24],[1256,24],[1256,300],[804,300]],line:'그때 하늘이 휴대폰이 울렸어요. 어? 이게 무슨 문자지?',html:()=>`
+<div style="position:absolute;inset:0;background:#C9D1DB"></div>
+<img src="art/friend_worried.webp" style="left:1040px;top:50px;height:260px">
+<div class="cap" style="left:846px;top:38px;font-size:28px">그때<br>하늘이 휴대폰이<br>울렸어요.</div>`},
+{poly:[[24,314],[520,314],[470,696],[24,696]],line:'띠링! 택배 주소가 틀렸어요. 지금 바로 링크를 누르세요!',html:()=>`
+<img src="art/bg_message_far.webp" style="left:-120px;top:300px;width:760px">
+<img src="art/phone.webp" style="left:40px;top:372px;height:300px;transform:rotate(-8deg)">
+<div class="msg" style="left:150px;top:350px;width:290px;font-size:23px">[○○택배] 주소가 틀렸어요.<br>지금 바로 링크를 누르세요!<br><u>http://example.com</u></div>
+<div class="fx" style="left:250px;top:560px;font-size:60px;transform:rotate(-10deg)">띠링!</div>`},
+{poly:[[534,314],[1256,314],[1256,498],[510,518]],line:'탐정님! 이 문자 좀 봐 주세요.',html:()=>`
+<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(700,430,90,60,'rgba(43,58,85,.16)')}
+<img src="art/friend_show.webp" style="left:560px;top:322px;height:230px">
+<div class="bub" style="left:820px;top:330px;width:340px;font-size:34px;--tx:8%;--sk:40deg">탐정님!<br>이 문자 좀 봐 주세요.</div>`},
+{poly:[[508,532],[1256,512],[1256,696],[484,696]],line:'링크를 누르라고?',html:()=>`
+<div style="position:absolute;inset:0;background:#F6F3EC"></div>${speed(930,620,110,110)}
+<img src="${hero('surprised')}" style="left:840px;top:505px;height:250px">
+<div class="bub shout" style="left:560px;top:548px;width:250px">링크를<br>누르라고?!</div>`}
+],
+[
+{poly:[[24,24],[560,24],[450,330],[24,330]],line:'누가 보낸 걸까요? 얼굴도 이름도 몰라요.',html:()=>`
+<div style="position:absolute;inset:0;background:#1C2636"></div>
+<img src="art/shadow_phone.webp" style="left:150px;top:44px;height:290px;filter:drop-shadow(0 0 3px #F1EEE6)">
+<div class="cap" style="left:44px;top:44px">누가 보낸 걸까요?<br>얼굴도 이름도 몰라요.</div>`},
+{poly:[[574,24],[1256,24],[1256,330],[464,330]],line:'잠깐! 이상한 곳이 있어.',html:()=>`
+<div style="position:absolute;inset:0;background:#E9E3D6"></div>
+<img src="${hero('thinking')}" style="left:990px;top:50px;height:290px">
+<img src="art/magnifier.webp" style="left:880px;top:185px;height:140px;transform:rotate(-25deg)">
+<div class="bub" style="left:560px;top:40px;width:360px;--tx:70%;--sk:-30deg">잠깐!<br>이상한 곳이 있어.</div>`},
+{poly:[[24,344],[470,344],[440,696],[24,696]],line:'단서를 수첩에 적어요. 모르는 링크. 빨리 하래요.',html:()=>`
+<div style="position:absolute;inset:0;background:#F6F3EC;background-image:repeating-linear-gradient(0deg,transparent 0 52px,rgba(74,111,165,.25) 52px 54px)"></div>
+<div style="position:absolute;left:70px;top:346px;width:3px;height:360px;background:#E0A39C"></div>
+<div class="cap" style="left:40px;top:362px;font-size:30px">단서를 수첩에 적어요.</div>
+<div class="note" style="left:96px;top:480px;font-size:52px">① 모르는 링크</div><div class="ring" style="left:78px;top:466px;width:330px;height:74px;transform:rotate(-3deg)"></div>
+<div class="note" style="left:96px;top:586px;font-size:52px">② 빨리 하래요</div><div class="ring" style="left:78px;top:572px;width:330px;height:74px;transform:rotate(2deg)"></div>`},
+{poly:[[484,344],[930,344],[900,696],[454,696]],line:'멈추고 살펴보자! 어른에게도 꼭 보여 주렴.',html:()=>`
+<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(690,580,140,90,'rgba(16,20,27,.75)')}
+<img src="${hero('happy')}" style="left:455px;top:470px;height:240px">
+<img src="art/chief_praise.webp" style="left:690px;top:460px;height:250px">
+<div class="bub" style="left:478px;top:360px;width:200px;font-size:28px;padding:16px 14px;--tx:30%">멈추고<br>살펴보자!</div>
+<div class="bub" style="left:690px;top:356px;width:210px;font-size:26px;padding:16px 14px;--tx:55%;--sk:-30deg">어른에게도<br>꼭 보여 주렴.</div>`},
+{poly:[[944,344],[1256,344],[1256,696],[914,696]],line:'고마워요! 링크 안 누를게요.',html:()=>`
+<div style="position:absolute;inset:0;background:#C9D1DB"></div>
+<img src="art/friend_happy.webp" style="left:950px;top:470px;height:240px">
+<div class="bub" style="left:940px;top:362px;width:290px;font-size:28px;padding:16px 14px;--tx:35%">고마워요!<br>링크 안 누를게요.</div>`}
+]];
+const cam=document.getElementById('cam');let pages=[];
+function buildBook(){cam.innerHTML='';pages=PAGES.map((P,pi)=>{const pg=document.createElement('div');pg.className='page'+(pi?' off':'');
+P.forEach(pn=>{const d=document.createElement('div');d.className='pn';d.style.clipPath='polygon('+pn.poly.map(p=>p[0]+'px '+p[1]+'px').join(',')+')';d.innerHTML=pn.html();pg.appendChild(d);pn.el=d});
+const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','frames');sv.setAttribute('viewBox','0 0 1280 720');
+sv.innerHTML=P.map(pn=>`<polygon points="${pn.poly.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#05070A" stroke-width="6" stroke-linejoin="round" opacity="0" class="fr"/>`).join('');
+pg.appendChild(sv);P.forEach((pn,i)=>pn.fr=sv.children[i]);cam.appendChild(pg);return pg})}
+function focus(poly,pad){if(!poly){cam.style.transform='none';return}const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+const k=Math.min(1.7,Math.min(1280/(x1-x0+pad*2),720/(y1-y0+pad*2)));const cx=(x0+x1)/2,cy=(y0+y1)/2;let tx=640-cx*k,ty=360-cy*k;tx=Math.min(0,Math.max(1280-1280*k,tx));ty=Math.min(0,Math.max(720-720*k,ty));cam.style.transform=`translate(${tx}px,${ty}px) scale(${k})`}
+/* steps */

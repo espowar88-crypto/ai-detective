@@ -5,4 +5,5 @@
 
 - 해 보기: GitHub Pages 주소 (M0에서 연결)
 - 오프라인용: Releases의 `ai-detective.html` (더블클릭으로 열림)
-- 작업 지침: [AGENTS.md](AGENTS.md) · 기획: [docs/PLAN.md](docs/PLAN.md) · 할 일: [docs/TASKS.md](docs/TASKS.md)
+- 작업 지침: [AGENTS.md](AGENTS.md) · 기획: [docs/PLAN.md](docs/PLAN.md) · 사건 No.01: [docs/cases/case-01.md](docs/cases/case-01.md) · 할 일: [docs/TASKS.md](docs/TASKS.md)
+- 시험판(참고용): [docs/prototype/](docs/prototype/) — 실제 구현은 game/에서 새로 만듭니다

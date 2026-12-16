@@ -6,18 +6,25 @@
 ## M0 준비
 | 할 일 | 담당 | 상태 |
 |---|---|---|
-| 저장소 만들기(공개), Claude·Codex 연결 | 선생님 | 할 일 |
-| AGENTS.md, CLAUDE.md, docs/ 첫 커밋 | Claude | 하는 중 |
-| Vite + TypeScript + GSAP 빈 프로젝트, npm 스크립트(dev/build/build:offline/test) | GPT | 할 일 |
-| GitHub Actions: PR 빌드 아티팩트, main → Pages 배포, 태그 → 오프라인 HTML 릴리스 | Claude | 할 일 |
-| 학교안심 글꼴 2개 subset woff2 넣기 | Claude | 할 일 |
-| docs/DESIGN.md (색·글꼴·모션 프리셋·AAC 상징) | Claude | PR |
+| 저장소 만들기, Claude·Codex 연결 | 선생님 | 끝 |
+| AGENTS.md, CLAUDE.md, docs/ 첫 커밋 | Claude | 끝 |
+| docs/DESIGN.md, docs/cases/case-01.md | Claude | PR |
+| AGENTS.md 고치기(대상·학생 번호·기록·112·AAC 낱말, PR 본문 제안 참고) | 선생님 | 할 일 |
+| Vite + TypeScript + GSAP 빈 프로젝트, npm 스크립트 | GPT | 할 일 |
+| GitHub Actions: PR 빌드, main → Pages, 태그 → 오프라인 HTML | Claude | 할 일 |
+| 학교안심 글꼴 subset woff2 (game/assets/fonts/) | Claude | PR |
 
-## M1 MVP 뼈대
+## M1 사건 No.01
 | 할 일 | 담당 | 상태 |
 |---|---|---|
-| core: 학생 번호 → 단계 → 활동 → 결과 흐름, localStorage 기록 | GPT | 할 일 |
-| ui: 카드·버튼·말풍선·AAC 줄, 모션 프리셋 | GPT | 할 일 |
-| content/sms-detective.json 다·나·가 문항과 음성 대본 | Claude | 할 일 |
-| minigames/sms-detective 화면(휴대폰 문자 화면은 HTML·CSS) | GPT | 할 일 |
-| 캐릭터·AAC 상징 그림 생성 | 선생님 | 할 일 |
+| 내용 JSON `game/content/case-01.json`, 음성 대본 `case-01-voice.csv` | Claude | PR |
+| 그림 88장 `game/assets/art/`, 음성 140개 `game/assets/voice/` | 선생님(생성)·Claude(정리) | PR |
+| 시험판 `docs/prototype/` (참고용) | Claude | PR |
+| core: 설정(단계·말 빠르기·움직임 줄이기) → 사건 → 결과 → 반 결과표, localStorage | GPT | 할 일 |
+| 6장 미니게임(질문 카드, 돋보기, 도장, 전화, 증거, 정리판)과 컷신 | GPT | 할 일 |
+| 교실 시험 | 선생님 | 할 일 |
+
+## M3 다음 사건
+| 할 일 | 담당 | 상태 |
+|---|---|---|
+| 사건 No.02 기획안 | Claude | 하는 중 |
