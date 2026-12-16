@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>케이스 파일 시험판</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:'HS Nadeuri';src:url(fonts/nadeuri-b.woff2) format('woff2');font-weight:100 900;font-display:block}
-@font-face{font-family:'HS Bareun';src:url(fonts/bareundotum-b.woff2) format('woff2');font-weight:100 900;font-display:block}
-html,body{font-family:'HS Bareun',sans-serif}
+@font-face{font-family:'Black Han Sans';src:url(fonts/black-han-sans.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Do Hyeon';src:url(fonts/do-hyeon.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Noto Sans KR';src:url(fonts/noto-sans-kr.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'CF Pen';src:url(fonts/cf-pen.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'CF Type';src:url(fonts/cf-type.woff2) format('woff2');font-weight:100 900;font-display:block}
 
 html,body{margin:0;background:#10141B;overflow:hidden}
-#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#10141B;transform-origin:0 0;font-family:'HS Bareun';user-select:none;-webkit-user-select:none}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#10141B;transform-origin:0 0;font-family:'Noto Sans KR';user-select:none;-webkit-user-select:none}
 .scr{position:absolute;inset:0;transition:opacity .5s}
 .hide{opacity:0;pointer-events:none}
 .dots{background-image:radial-gradient(rgba(241,238,230,.10) 2px,transparent 2.4px);background-size:12px 12px}
 /* pick */
 #pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
-#pick h1{margin:0;font-family:'HS Nadeuri';font-weight:400;font-size:52px;color:#F1EEE6}
+#pick h1{margin:0;font-family:'Black Han Sans';font-weight:400;font-size:52px;color:#F1EEE6}
 #pick h1 span{background:#D9A43A;color:#10141B;padding:0 14px;border:4px solid #000}
 .who{display:flex;gap:60px}
-.who button{width:330px;height:420px;background:#F1EEE6;border:6px solid #000;box-shadow:10px 10px 0 #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 16px;cursor:pointer;transition:transform .2s;font-family:'HS Nadeuri';font-size:40px;color:#2B3A55}
+.who button{width:330px;height:420px;background:#F1EEE6;border:6px solid #000;box-shadow:10px 10px 0 #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 16px;cursor:pointer;transition:transform .2s;font-family:'Black Han Sans';font-size:40px;color:#2B3A55}
 .who button{overflow:hidden;padding:14px 0 14px}.who button img{height:300px;max-width:100%;object-fit:contain;flex:none}
 .who button:active{transform:scale(.97)}
 /* desk */
@@ -25,7 +28,7 @@ html,body{margin:0;background:#10141B;overflow:hidden}
 #deskCam{position:absolute;inset:0;transform-origin:689px 165px;transition:transform 1.1s cubic-bezier(.6,0,.4,1)}
 #deskLogo{position:absolute;left:340px;top:110px}
 #paperUp{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-#deskCap{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:#D9A43A;border:4px solid #000;box-shadow:6px 6px 0 #000;font-family:'HS Nadeuri';font-size:40px;padding:8px 26px;color:#10141B;white-space:nowrap}
+#deskCap{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:#D9A43A;border:4px solid #000;box-shadow:6px 6px 0 #000;font-family:'Black Han Sans';font-size:40px;padding:8px 26px;color:#10141B;white-space:nowrap}
 #deskHero{position:absolute;left:40px;bottom:0;height:300px}
 #whiteout{position:absolute;inset:0;background:#F1EEE6;opacity:0;pointer-events:none;transition:opacity .45s}
 /* comic */
@@ -39,25 +42,25 @@ html,body{margin:0;background:#10141B;overflow:hidden}
 .pn img{position:absolute}
 .lines{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s .15s,transform .6s .15s;transform:scale(1.15)}
 .pn.on .lines{opacity:1;transform:none}
-.cap{position:absolute;background:#D9A43A;color:#10141B;font-family:'HS Nadeuri';font-size:34px;line-height:1.18;padding:8px 16px;border:4px solid #05070A;box-shadow:5px 5px 0 #000;z-index:4}
-.bub{position:absolute;background:#fff;color:#10141B;font-family:'HS Nadeuri';font-size:38px;line-height:1.18;text-align:center;padding:20px 26px;border:4px solid #05070A;border-radius:50%/44%;z-index:4;opacity:0;transform:scale(.6);transition:opacity .25s .35s,transform .35s .35s cubic-bezier(.3,1.6,.5,1)}
+.cap{position:absolute;background:#D9A43A;color:#10141B;font-family:'Do Hyeon';font-size:34px;line-height:1.18;padding:8px 16px;border:4px solid #05070A;box-shadow:5px 5px 0 #000;z-index:4}
+.bub{position:absolute;background:#fff;color:#10141B;font-family:'Do Hyeon';font-size:38px;line-height:1.18;text-align:center;padding:20px 26px;border:4px solid #05070A;border-radius:50%/44%;z-index:4;opacity:0;transform:scale(.6);transition:opacity .25s .35s,transform .35s .35s cubic-bezier(.3,1.6,.5,1)}
 .pn.on .bub{opacity:1;transform:none}
 .bub:after{content:"";position:absolute;width:26px;height:30px;background:#fff;border:4px solid #05070A;border-top:0;border-left:0;transform:skewX(var(--sk,30deg)) rotate(45deg);left:var(--tx,40%);bottom:-18px}
 .bub.shout{border-radius:6px;clip-path:polygon(0 8%,6% 0,20% 6%,32% 0,48% 7%,62% 0,78% 6%,94% 0,100% 10%,97% 30%,100% 52%,96% 72%,100% 92%,90% 100%,74% 94%,58% 100%,42% 94%,26% 100%,10% 94%,0 100%,4% 76%,0 56%,4% 34%)}
 .bub.shout:after{display:none}
-.fx{position:absolute;font-family:'HS Nadeuri';color:#F1EEE6;-webkit-text-stroke:3px #05070A;paint-order:stroke;text-shadow:5px 5px 0 #C8554B;z-index:5;opacity:0;transition:opacity .2s .5s,transform .4s .5s cubic-bezier(.3,1.8,.5,1)}
+.fx{position:absolute;font-family:'Black Han Sans';color:#F1EEE6;-webkit-text-stroke:3px #05070A;paint-order:stroke;text-shadow:5px 5px 0 #C8554B;z-index:5;opacity:0;transition:opacity .2s .5s,transform .4s .5s cubic-bezier(.3,1.8,.5,1)}
 .pn.on .fx{opacity:1}
 svg.frames{position:absolute;inset:0;pointer-events:none;z-index:6}
-.msg{position:absolute;background:#fff;border:3px solid #2B3A55;border-radius:16px;padding:12px 14px;font-family:'HS Bareun';font-weight:700;font-size:25px;line-height:1.3;color:#2B3A55;z-index:3}
+.msg{position:absolute;background:#fff;border:3px solid #2B3A55;border-radius:16px;padding:12px 14px;font-family:'Noto Sans KR';font-weight:700;font-size:25px;line-height:1.3;color:#2B3A55;z-index:3}
 .msg u{color:#4A6FA5}
-.note{position:absolute;font-family:'HS Nadeuri';font-size:58px;color:#2B3A55;z-index:3;line-height:1}
+.note{position:absolute;font-family:'CF Pen';font-size:58px;color:#2B3A55;z-index:3;line-height:1}
 .ring{position:absolute;border:5px solid #D9A43A;border-radius:50%;z-index:3}
 #bar{position:absolute;right:22px;bottom:18px;display:flex;gap:12px;align-items:center;z-index:20}
-#bar button{height:64px;padding:0 26px;border-radius:32px;border:4px solid #F1EEE6;background:#10141B;color:#F1EEE6;font-family:'HS Nadeuri';font-size:30px;cursor:pointer;box-shadow:4px 4px 0 #000}
+#bar button{height:64px;padding:0 26px;border-radius:32px;border:4px solid #F1EEE6;background:#10141B;color:#F1EEE6;font-family:'Black Han Sans';font-size:30px;cursor:pointer;box-shadow:4px 4px 0 #000}
 #ttl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,20,27,.6);opacity:0;pointer-events:none;transition:opacity .4s;z-index:10}
 #ttl.on{opacity:1}
 #ttlL{position:absolute;inset:0}
-#ttl .t{position:relative;background:#D9A43A;border:6px solid #000;box-shadow:12px 12px 0 #000;padding:18px 50px;font-family:'HS Nadeuri';font-size:64px;line-height:1.05;color:#10141B;text-align:center;transform:rotate(-4deg) scale(.6);transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+#ttl .t{position:relative;background:#D9A43A;border:6px solid #000;box-shadow:12px 12px 0 #000;padding:18px 50px;font-family:'Black Han Sans';font-size:64px;line-height:1.05;color:#10141B;text-align:center;transform:rotate(-4deg) scale(.6);transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
 #ttl .t b{font-weight:400;font-size:120px;color:#F1EEE6;-webkit-text-stroke:4px #10141B;text-shadow:7px 7px 0 #C8554B}
 #ttl.on .t{transform:rotate(-4deg)}
 #prog{position:absolute;left:22px;bottom:30px;display:flex;gap:8px;z-index:20}
@@ -72,9 +75,9 @@ body{text-wrap:pretty}.bub,.vbub p,.cbub,.hbub,.ch,.why,.sg span,.pol .cp,#qtext
 button{font-family:inherit;cursor:pointer}
 .rm *{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
 /* common */
-.btnY{background:#D9A43A;color:#10141B;border:5px solid #000;box-shadow:7px 7px 0 #000;font-family:'HS Nadeuri';font-size:44px;padding:14px 40px;border-radius:10px}
+.btnY{background:#D9A43A;color:#10141B;border:5px solid #000;box-shadow:7px 7px 0 #000;font-family:'Black Han Sans';font-size:44px;padding:14px 40px;border-radius:10px}
 .btnY:active{transform:translate(3px,3px);box-shadow:4px 4px 0 #000}
-.ttlH{font-family:'HS Nadeuri';font-weight:400;font-size:52px;color:#F1EEE6;margin:0}
+.ttlH{font-family:'Black Han Sans';font-weight:400;font-size:52px;color:#F1EEE6;margin:0}
 .ttlH span{background:#D9A43A;color:#10141B;padding:0 14px;border:4px solid #000}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
 .gear{position:absolute;right:18px;top:16px;width:64px;height:64px;border-radius:50%;border:3px solid rgba(241,238,230,.5);background:rgba(16,20,27,.6);z-index:60;display:flex;align-items:center;justify-content:center}
@@ -85,22 +88,22 @@ button{font-family:inherit;cursor:pointer}
 #title .go{position:absolute;left:50%;top:520px;transform:translateX(-50%)}
 /* number */
 .nums{display:grid;grid-template-columns:repeat(3,170px);gap:28px}
-.nums button{height:150px;background:#F1EEE6;border:5px solid #000;box-shadow:7px 7px 0 #000;font-family:'HS Nadeuri';font-size:72px;color:#2B3A55;border-radius:12px}
+.nums button{height:150px;background:#F1EEE6;border:5px solid #000;box-shadow:7px 7px 0 #000;font-family:'Black Han Sans';font-size:72px;color:#2B3A55;border-radius:12px}
 .lv{display:flex;gap:40px}
-.lv button{width:300px;height:330px;background:#F1EEE6;border:6px solid #000;box-shadow:9px 9px 0 #000;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:'HS Nadeuri';font-size:64px;color:#2B3A55}
-.lv button small{font-family:'HS Bareun';font-weight:700;font-size:26px;color:#56657B}
+.lv button{width:300px;height:330px;background:#F1EEE6;border:6px solid #000;box-shadow:9px 9px 0 #000;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:'Black Han Sans';font-size:64px;color:#2B3A55}
+.lv button small{font-family:'Noto Sans KR';font-weight:700;font-size:26px;color:#56657B}
 .lv .mg{display:flex;gap:6px}.lv .mg img{height:70px}
 /* game frame */
 #game{background:#1C2636}
 #game .bg{position:absolute;inset:0;background:url(art/bg_office_far.webp) center/cover;filter:brightness(.45)}
 #qbar{position:absolute;left:0;right:0;top:0;height:100px;display:flex;align-items:center;gap:20px;padding:0 100px 0 24px;box-sizing:border-box;background:rgba(16,20,27,.85);border-bottom:4px solid #000;z-index:5}
 #qbar .spk{width:72px;height:72px;flex:none;border-radius:50%;border:4px solid #F1EEE6;background:#10141B;display:flex;align-items:center;justify-content:center}
-#qbar .act{flex:none;background:#D9A43A;color:#10141B;font-family:'HS Nadeuri';font-size:26px;padding:4px 12px;border:3px solid #000}
-#qtext{font-family:'HS Bareun';font-weight:900;font-size:40px;color:#F1EEE6;line-height:1.15}
+#qbar .act{flex:none;background:#D9A43A;color:#10141B;font-family:'Black Han Sans';font-size:26px;padding:4px 12px;border:3px solid #000}
+#qtext{font-family:'Noto Sans KR';font-weight:900;font-size:40px;color:#F1EEE6;line-height:1.15}
 #play{position:absolute;left:0;right:0;top:100px;height:480px}
-.why{position:absolute;left:512px;top:16px;width:512px;background:#F1EEE6;border:5px solid #000;box-shadow:7px 7px 0 #000;border-radius:14px;padding:12px 20px;box-sizing:border-box;color:#2B3A55}.why .t{font-family:'HS Nadeuri';font-size:36px;color:#5E8C61;margin-bottom:4px}.why .r{display:flex;align-items:center;gap:14px;font-family:'HS Nadeuri';font-size:40px;height:82px;white-space:nowrap;word-break:keep-all}.why .r img{width:76px;height:76px;object-fit:contain}.why .r.q{border-top:3px dashed #2B3A55;margin-top:6px;padding-top:6px;color:#4A6FA5}.why .no{position:relative;display:inline-block;width:76px;height:76px}.why .no::after{content:'';position:absolute;inset:-4px;border:6px solid #C8554B;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#C8554B 46%,#C8554B 54%,transparent 54%)}
+.why{position:absolute;left:512px;top:16px;width:512px;background:#F1EEE6;border:5px solid #000;box-shadow:7px 7px 0 #000;border-radius:14px;padding:12px 20px;box-sizing:border-box;color:#2B3A55}.why .t{font-family:'Black Han Sans';font-size:36px;color:#5E8C61;margin-bottom:4px}.why .r{display:flex;align-items:center;gap:14px;font-family:'Black Han Sans';font-size:40px;height:82px;white-space:nowrap;word-break:keep-all}.why .r img{width:76px;height:76px;object-fit:contain}.why .r.q{border-top:3px dashed #2B3A55;margin-top:6px;padding-top:6px;color:#4A6FA5}.why .no{position:relative;display:inline-block;width:76px;height:76px}.why .no::after{content:'';position:absolute;inset:-4px;border:6px solid #C8554B;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#C8554B 46%,#C8554B 54%,transparent 54%)}
 #aac{position:absolute;left:0;right:0;bottom:0;height:140px;display:flex;gap:24px;padding:8px 24px 12px;box-sizing:border-box;background:#10141B;z-index:30}
-#aac button{flex:1;border:3px solid #F1EEE6;border-radius:14px;background:#1C2636;color:#F1EEE6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'HS Bareun';font-weight:700;font-size:22px;gap:2px}
+#aac button{flex:1;border:3px solid #F1EEE6;border-radius:14px;background:#1C2636;color:#F1EEE6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Sans KR';font-weight:700;font-size:22px;gap:2px}
 #aac img{height:70px}
 /* phone */
 .phone{position:absolute;width:340px;height:456px;background:#10141B;border-radius:40px;padding:14px;box-sizing:border-box;box-shadow:8px 10px 0 rgba(0,0,0,.45)}
@@ -113,7 +116,7 @@ button{font-family:inherit;cursor:pointer}
 .stampMark{position:absolute;width:190px;left:80px;top:150px;transform:rotate(-14deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .15s}
 .stampMark.on{opacity:1;transform:rotate(-14deg) scale(1)}
 /* choices */
-.ch{position:absolute;background:#F1EEE6;border:5px solid #000;box-shadow:7px 7px 0 #000;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:'HS Nadeuri';font-size:44px;word-break:keep-all;text-align:center;line-height:1.1;color:#2B3A55;transition:transform .2s}
+.ch{position:absolute;background:#F1EEE6;border:5px solid #000;box-shadow:7px 7px 0 #000;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:'Black Han Sans';font-size:44px;word-break:keep-all;text-align:center;line-height:1.1;color:#2B3A55;transition:transform .2s}
 .ch img{max-height:62%;max-width:86%}
 .ch.ok{box-shadow:0 0 0 8px #5E8C61,7px 7px 0 #000}
 .ch.ok:after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:#5E8C61 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/70% no-repeat;border:4px solid #000}
@@ -124,26 +127,26 @@ button{font-family:inherit;cursor:pointer}
 .ch.hint{animation:hint 1.2s ease-in-out infinite}
 @keyframes hint{50%{box-shadow:0 0 0 12px rgba(217,164,58,.95),7px 7px 0 #000}}
 .ch.spark{animation:hint 1.2s ease-in-out infinite}
-.part{position:absolute;background:#fff;border:4px solid #2B3A55;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'HS Bareun';font-weight:900;font-size:40px;color:#2B3A55;box-shadow:6px 6px 0 rgba(0,0,0,.4);transition:transform .2s}
+.part{position:absolute;background:#fff;border:4px solid #2B3A55;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR';font-weight:900;font-size:40px;color:#2B3A55;box-shadow:6px 6px 0 rgba(0,0,0,.4);transition:transform .2s}
 .part u{color:#4A6FA5}
 .part.ok{box-shadow:0 0 0 8px #5E8C61,6px 6px 0 rgba(0,0,0,.4)}
 .part.nope{animation:nope .4s}.part.hint{animation:hint 1.2s infinite}.part.clue{outline:6px dashed #D9A43A;outline-offset:6px}
 /* notebook strip */
 #nb{position:absolute;left:24px;right:300px;top:366px;height:108px;background:#F6F3EC;border:4px solid #000;box-shadow:6px 6px 0 #000;background-image:repeating-linear-gradient(0deg,transparent 0 48px,rgba(74,111,165,.22) 48px 50px);overflow:hidden}
-#nb .lb{position:absolute;left:16px;top:30px;font-family:'HS Nadeuri';font-size:40px;color:#5A6A85;width:80px;line-height:.9}
-#nb .ln{position:absolute;top:22px;font-family:'HS Nadeuri';font-size:64px;color:#2B3A55;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+#nb .lb{position:absolute;left:16px;top:30px;font-family:'CF Pen';font-size:40px;color:#5A6A85;width:80px;line-height:.9}
+#nb .ln{position:absolute;top:22px;font-family:'CF Pen';font-size:64px;color:#2B3A55;white-space:nowrap;clip-path:inset(0 100% 0 0)}
 #nb .ln.on{clip-path:inset(0 0 0 0);transition:clip-path 1.6s linear}
 #hand{position:absolute;width:300px;z-index:40;pointer-events:none;left:1400px;top:700px;transition:left .5s,top .5s}
 /* feedback */
 #say{position:absolute;right:100px;top:6px;height:92px;display:flex;align-items:center;gap:8px;z-index:25;opacity:0;transform:translateY(-12px);transition:.3s;pointer-events:none;background:rgba(16,20,27,.85);border:3px solid #000;border-radius:46px;padding:0 22px 0 4px}
 #say.on{opacity:1;transform:none}
 #say img{height:84px;width:84px;object-fit:cover;object-position:top;border-radius:50%;background:#F1EEE6}
-#say .b{font-family:'HS Nadeuri';font-size:40px;color:#F1EEE6;white-space:nowrap}
+#say .b{font-family:'Black Han Sans';font-size:40px;color:#F1EEE6;white-space:nowrap}
 #nextBtn{position:absolute;right:24px;bottom:152px;z-index:26;display:none}
 /* overlays */
 .ovl{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.82)}
 .card{background:#F1EEE6;border:6px solid #000;box-shadow:12px 12px 0 #000;padding:30px 40px;color:#10141B;display:flex;flex-direction:column;align-items:center;gap:20px;max-width:1100px}
-.card h2{margin:0;font-family:'HS Nadeuri';font-weight:400;font-size:48px}
+.card h2{margin:0;font-family:'Black Han Sans';font-weight:400;font-size:48px}
 .card .row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
 .card .row button{min-width:200px;height:90px;border:4px solid #000;background:#fff;font-weight:900;font-size:28px;border-radius:12px;box-shadow:5px 5px 0 #000}
 .card .row button.on{background:#D9A43A}
@@ -157,38 +160,38 @@ table.res th{background:#2B3A55;color:#fff;white-space:nowrap}
 .pol{position:absolute;width:200px;background:#fff;padding:12px 12px 0;box-sizing:border-box;box-shadow:3px 6px 0 rgba(0,0,0,.25);border:2px solid #10141B}
 .pol .ph{height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pol .ph img{max-width:92%;max-height:92%}
-.pol .cp{height:64px;display:flex;align-items:center;justify-content:center;font-family:'HS Nadeuri';font-size:32px;color:#2B3A55;filter:url(#ink)}
+.pol .cp{height:64px;display:flex;align-items:center;justify-content:center;font-family:'Black Han Sans';font-size:32px;color:#2B3A55;filter:url(#ink)}
 .pol.sel{box-shadow:0 0 0 8px #D9A43A,6px 12px 0 rgba(0,0,0,.3)}
 .pol.done .cp{color:#C8554B}
 .pol.wait{animation:hint 1.2s infinite}
 .pinimg{position:absolute;width:40px;filter:drop-shadow(3px 7px 3px rgba(20,14,8,.45));pointer-events:none;z-index:7}
 /* result */
 .badges{display:flex;gap:40px}
-.badges div{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'HS Nadeuri';font-size:34px;color:#F1EEE6}
+.badges div{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Black Han Sans';font-size:34px;color:#F1EEE6}
 .badges img{height:170px}
-.lvb{position:absolute;left:-8px;bottom:-8px;width:30px;height:30px;border-radius:50%;background:#D9A43A;color:#10141B;font:700 18px/30px "HS Bareun";text-align:center;border:2px solid #10141B}
-#pick .who button small{display:block;font-size:22px;color:#56657B;font-family:"HS Bareun";font-weight:700;margin-top:2px}
+.lvb{position:absolute;left:-8px;bottom:-8px;width:30px;height:30px;border-radius:50%;background:#D9A43A;color:#10141B;font:700 18px/30px "Noto Sans KR";text-align:center;border:2px solid #10141B}
+#pick .who button small{display:block;font-size:22px;color:#56657B;font-family:"Noto Sans KR";font-weight:700;margin-top:2px}
 
 .chap{position:absolute;inset:0;background:rgba(16,20,27,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:20}
-.chap .n{font-family:'HS Nadeuri';font-size:52px;color:#D9A43A}
-.chap .t{font-family:'HS Nadeuri';font-size:120px;color:#F1EEE6;letter-spacing:4px}
+.chap .n{font-family:'Black Han Sans';font-size:52px;color:#D9A43A}
+.chap .t{font-family:'Black Han Sans';font-size:120px;color:#F1EEE6;letter-spacing:4px}
 .ch svg{max-height:56%;width:auto}
 .ch.ask{font-size:36px}.ch.ask span{line-height:1.1}
 .ch.seen{border-color:#5E8C61;box-shadow:0 0 0 6px #5E8C61,7px 7px 0 #000}
 .hn{position:absolute;left:20px;top:6px;height:350px}
-.hbub{position:absolute;left:330px;top:252px;right:24px;min-height:96px;box-sizing:border-box;padding:14px 24px;background:#fff;border:5px solid #000;border-radius:20px;font:900 36px 'HS Bareun';color:#2B3A55;display:flex;align-items:center;opacity:0;transition:opacity .3s}
+.hbub{position:absolute;left:330px;top:252px;right:24px;min-height:96px;box-sizing:border-box;padding:14px 24px;background:#fff;border:5px solid #000;border-radius:20px;font:900 36px 'Noto Sans KR';color:#2B3A55;display:flex;align-items:center;opacity:0;transition:opacity .3s}
 .hbub.on{opacity:1}
 .want{position:absolute;left:24px;top:10px;display:flex;flex-direction:column;gap:16px}
-.want .w{width:300px;height:136px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 14px;background:#1D2733;border:4px dashed #6B7688;border-radius:16px;color:#C9D1DB;font-family:'HS Nadeuri';font-size:32px;white-space:nowrap}
+.want .w{width:300px;height:136px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 14px;background:#1D2733;border:4px dashed #6B7688;border-radius:16px;color:#C9D1DB;font-family:'Black Han Sans';font-size:32px;white-space:nowrap}
 .want .w img,.want .w svg{width:70px;height:70px;object-fit:contain;opacity:.5}
 .want .w.got{background:#F1EEE6;border:4px solid #5E8C61;color:#2B3A55;box-shadow:0 0 0 4px #5E8C61}
 .want .w.got img,.want .w.got svg{opacity:1}
 .sph{position:absolute;left:340px;top:10px;width:620px;height:450px;background:#F1EEE6;border:6px solid #000;border-radius:28px;overflow:hidden;touch-action:none;cursor:pointer;box-sizing:content-box}
-.sph .sb{position:absolute;left:0;right:0;top:0;height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:700 28px 'HS Bareun';color:#2B3A55}
+.sph .sb{position:absolute;left:0;right:0;top:0;height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:700 28px 'Noto Sans KR';color:#2B3A55}
 .sph .bat{display:inline-block;width:60px;height:24px;border:3px solid #2B3A55;border-radius:5px;padding:2px;box-sizing:border-box}.sph .bat i{display:block;height:100%;width:70%;background:#5E8C61}
 .sph .sh{position:absolute;left:0;right:0;top:44px;height:76px;background:#E3DED3;display:flex;align-items:center;gap:16px;padding-left:24px}
-.sph .sh i{width:56px;height:56px;border-radius:50%;background:#9AA5B5}.sph .sh b{font:900 40px 'HS Bareun';color:#2B3A55}
-.sph .sl{position:absolute;left:20px;width:580px;height:70px;box-sizing:border-box;display:flex;align-items:center;padding-left:16px;background:#fff;border-radius:14px;font:900 36px 'HS Bareun';color:#2B3A55;white-space:pre}
+.sph .sh i{width:56px;height:56px;border-radius:50%;background:#9AA5B5}.sph .sh b{font:900 40px 'Noto Sans KR';color:#2B3A55}
+.sph .sl{position:absolute;left:20px;width:580px;height:70px;box-sizing:border-box;display:flex;align-items:center;padding-left:16px;background:#fff;border-radius:14px;font:900 36px 'Noto Sans KR';color:#2B3A55;white-space:pre}
 .sph .sl u{color:#4A6FA5}
 .sph .spot{position:absolute;z-index:4;pointer-events:none;border-radius:14px}
 .sph .spot.glow{box-shadow:0 0 0 5px rgba(217,164,58,.85);animation:glowp 2s ease-in-out infinite}
@@ -205,23 +208,23 @@ body.rm .sph .spot.glow{animation:none}
 .ringwrap.shake .cph{animation:shk .5s ease-in-out 3}
 @keyframes shk{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 .cph{position:absolute;left:60px;top:10px;width:320px;height:450px;box-sizing:border-box;background:#1D2733;border:6px solid #000;border-radius:32px;color:#F1EEE6;text-align:center;padding-top:50px}
-.cph .cw{font-family:'HS Nadeuri';font-size:42px}.cph .cn{font:700 32px 'HS Bareun';margin-top:6px}.cph .cs{font:700 26px 'HS Bareun';color:#C9D1DB;margin-top:8px}
+.cph .cw{font-family:'Black Han Sans';font-size:42px}.cph .cn{font:700 32px 'Noto Sans KR';margin-top:6px}.cph .cs{font:700 26px 'Noto Sans KR';color:#C9D1DB;margin-top:8px}
 .cph .av{width:140px;height:140px;border-radius:50%;background:#6B7688;margin:34px auto 0}
 .hn2{position:absolute;left:430px;top:30px;height:360px}
 .shd{position:absolute;left:400px;top:0;height:150px}
-.vbub{position:absolute;left:400px;top:156px;width:600px;max-height:316px;overflow:hidden;box-sizing:border-box;padding:14px 20px;background:#F1EEE6;border:5px solid #000;border-radius:18px;font:900 32px/1.3 'HS Bareun';color:#2B3A55}
+.vbub{position:absolute;left:400px;top:156px;width:600px;max-height:316px;overflow:hidden;box-sizing:border-box;padding:14px 20px;background:#F1EEE6;border:5px solid #000;border-radius:18px;font:900 32px/1.3 'Noto Sans KR';color:#2B3A55}
 .vbub:empty{display:none}.vbub p{margin:0 0 6px}
 .hn3{position:absolute;right:16px;top:0;height:300px}
-.btnS{position:absolute;left:600px;top:16px;width:220px;height:120px;background:#F1EEE6;border:4px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;font-family:'HS Nadeuri';font-size:34px;color:#2B3A55}
+.btnS{position:absolute;left:600px;top:16px;width:220px;height:120px;background:#F1EEE6;border:4px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;font-family:'Black Han Sans';font-size:34px;color:#2B3A55}
 .shd2{display:none}
 .sg{padding-left:96px;justify-content:flex-start;font-size:33px}
 .sg em{position:absolute;left:10px;top:10px}.sg em img{height:80px}
 .chf{position:absolute;left:30px;top:0;height:460px}
-.cbub{position:absolute;left:420px;top:24px;right:24px;box-sizing:border-box;padding:18px 26px;background:#F1EEE6;border:5px solid #000;border-radius:20px;font:900 38px/1.35 'HS Bareun';color:#2B3A55}
+.cbub{position:absolute;left:420px;top:24px;right:24px;box-sizing:border-box;padding:18px 26px;background:#F1EEE6;border:5px solid #000;border-radius:20px;font:900 38px/1.35 'Noto Sans KR';color:#2B3A55}
 .cbub:empty{display:none}.cbub p{margin:0 0 10px}
 .hn4{display:none}
 .mini{position:absolute;left:60px;top:30px;width:440px;height:240px;box-sizing:border-box;padding:40px 30px;background:#F1EEE6;border:5px solid #000;border-radius:24px;box-shadow:7px 7px 0 #000}
-.mini .k{font-family:'HS Nadeuri';font-size:32px;color:#56657B}.mini .v{font:900 44px 'HS Bareun';color:#2B3A55;margin-top:20px}
+.mini .k{font-family:'Black Han Sans';font-size:32px;color:#56657B}.mini .v{font:900 44px 'Noto Sans KR';color:#2B3A55;margin-top:20px}
 #nb .ln{font-size:56px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="ink" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.55" result="m"/><feComposite in="d" in2="m" operator="in" result="e"/><feGaussianBlur in="e" stdDeviation=".3"/></filter><filter id="sblur"><feGaussianBlur stdDeviation="2.2"/></filter></svg>
@@ -230,7 +233,7 @@ body.rm .sph .spot.glow{animation:none}
 <button class="gear" id="gear" aria-label="선생님 메뉴"><span id="lvb" class="lvb"></span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F1EEE6" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
 
 <div id="title" class="scr"><div class="lg"><svg viewBox="0 0 600 400" width="600" height="400">
-<defs><clipPath id="tno1"><path d="M0 0H600V400H0Z M419 252H458V293H419Z" clip-rule="evenodd"/></clipPath>
+<defs><clipPath id="tno1"><path d="M0 0H600V400H0Z M430 241H487V285H430Z" clip-rule="evenodd"/></clipPath>
 <filter id="tink1" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.55" result="m"/><feComposite in="d" in2="m" operator="in" result="e"/><feGaussianBlur in="e" stdDeviation=".3"/></filter>
 <filter id="tsh1" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter></defs>
 <path d="M30 118 H118 L142 142 H570 V372 H30Z" fill="#B07F1E" stroke="#10141B" stroke-width="5"/>
@@ -238,24 +241,24 @@ body.rm .sph .spot.glow{animation:none}
 <rect filter="url(#tsh1)" x="150" y="42" width="398" height="200" fill="#F6F3EC" stroke="#10141B" stroke-width="3"/>
 <g stroke="#C9D1DB" stroke-width="1.5"><line x1="150" y1="110" x2="548" y2="110"/><line x1="150" y1="166" x2="548" y2="166"/></g>
 <line x1="176" y1="42" x2="176" y2="242" stroke="#E0A39C" stroke-width="1.5"/>
-<text x="192" y="98" font-family="HS Bareun" font-weight="700" font-size="31" fill="#2B3A55" letter-spacing="0" filter="url(#tink1)">진짜일까? 가짜일까?</text>
+<text x="192" y="98" font-family="CF Type" font-weight="700" font-size="31" fill="#2B3A55" letter-spacing="0" filter="url(#tink1)">진짜일까? 가짜일까?</text>
 <path d="M188 140 H434" stroke="#D9A43A" stroke-width="30" stroke-linecap="round" opacity=".75"/>
-<text x="192" y="155" font-family="HS Nadeuri" font-size="44" fill="#10141B" filter="url(#tink1)">멈추고 살펴봐!</text>
+<text x="192" y="155" font-family="Black Han Sans" font-size="44" fill="#10141B" filter="url(#tink1)">멈추고 살펴봐!</text>
 <g transform="translate(498 9) scale(1.5)" fill="none" stroke-linecap="round"><path d="M22 12 a11 11 0 0 0 -22 0 V72 a15 15 0 0 0 30 0 V30" stroke="#5D6879" stroke-width="3.4"/><path d="M21 11 a10 10 0 0 0 -20 0 V72" stroke="#E4E8EE" stroke-width="1" transform="translate(1.2 0)"/></g>
 </g>
-</g><text x="86" y="176" text-anchor="middle" font-family="HS Nadeuri" font-size="24" fill="#10141B" letter-spacing="1">No.01</text>
+</g><text x="86" y="176" text-anchor="middle" font-family="Anton" font-size="24" fill="#10141B" letter-spacing="1">No.01</text>
 <path d="M30 196 H570 V378 H30Z" fill="#D9A43A" stroke="#10141B" stroke-width="5"/>
-<g transform="translate(296 286) scale(1.13) translate(-296 -286)"><text x="105" y="320" font-family="HS Nadeuri" font-size="96" fill="#10141B">케이스 파</text>
-<text x="418" y="320" font-family="HS Nadeuri" font-size="96" fill="#10141B" clip-path="url(#tno1)">일</text>
-<circle cx="438" cy="272.5" r="15" fill="rgba(246,243,236,.8)" stroke="#10141B" stroke-width="8"/>
-<line x1="449" y1="261" x2="456" y2="249" stroke="#10141B" stroke-width="9" stroke-linecap="round"/></g></svg></div><div class="go"><button class="btnY" id="startBtn">사건 시작하기 ▶</button></div></div>
+<g transform="translate(296 286) scale(1.13) translate(-296 -286)"><text x="85" y="320" font-family="Black Han Sans" font-size="96" fill="#10141B">케이스 파</text>
+<text x="434" y="320" font-family="Black Han Sans" font-size="96" fill="#10141B" clip-path="url(#tno1)">일</text>
+<circle cx="461" cy="263" r="19" fill="rgba(246,243,236,.8)" stroke="#10141B" stroke-width="9"/>
+<line x1="474" y1="249" x2="481" y2="236" stroke="#10141B" stroke-width="10" stroke-linecap="round"/></g></svg></div><div class="go"><button class="btnY" id="startBtn">사건 시작하기 ▶</button></div></div>
 
 
 <div id="pick" class="scr hide dots"><h1><span>누구</span>와 함께 사건을 풀까요?</h1>
 <div class="who"><button data-h="hero"><img src="art/hero_default.webp" alt="">설록 탐정<small>홍설록</small></button><button data-h="hero2"><img src="art/hero2_default.webp" alt="">보라 탐정<small>허보라</small></button></div></div>
 
 <div id="desk" class="scr hide"><div id="deskBg"></div><div id="deskCam"><div id="deskLogo"><svg viewBox="0 0 600 400" width="600" height="400">
-<defs><clipPath id="no1"><path d="M0 0H600V400H0Z M419 252H458V293H419Z" clip-rule="evenodd"/></clipPath>
+<defs><clipPath id="no1"><path d="M0 0H600V400H0Z M430 241H487V285H430Z" clip-rule="evenodd"/></clipPath>
 <filter id="ink1" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="n2"/><feColorMatrix in="n2" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.55" result="m"/><feComposite in="d" in2="m" operator="in" result="e"/><feGaussianBlur in="e" stdDeviation=".3"/></filter>
 <filter id="sh1" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter></defs>
 <path d="M30 118 H118 L142 142 H570 V372 H30Z" fill="#B07F1E" stroke="#10141B" stroke-width="5"/>
@@ -263,17 +266,17 @@ body.rm .sph .spot.glow{animation:none}
 <rect filter="url(#sh1)" x="150" y="42" width="398" height="200" fill="#F6F3EC" stroke="#10141B" stroke-width="3"/>
 <g stroke="#C9D1DB" stroke-width="1.5"><line x1="150" y1="110" x2="548" y2="110"/><line x1="150" y1="166" x2="548" y2="166"/></g>
 <line x1="176" y1="42" x2="176" y2="242" stroke="#E0A39C" stroke-width="1.5"/>
-<text x="192" y="98" font-family="HS Bareun" font-weight="700" font-size="31" fill="#2B3A55" letter-spacing="0" filter="url(#ink1)">진짜일까? 가짜일까?</text>
+<text x="192" y="98" font-family="CF Type" font-weight="700" font-size="31" fill="#2B3A55" letter-spacing="0" filter="url(#ink1)">진짜일까? 가짜일까?</text>
 <path d="M188 140 H434" stroke="#D9A43A" stroke-width="30" stroke-linecap="round" opacity=".75"/>
-<text x="192" y="155" font-family="HS Nadeuri" font-size="44" fill="#10141B" filter="url(#ink1)">멈추고 살펴봐!</text>
+<text x="192" y="155" font-family="Black Han Sans" font-size="44" fill="#10141B" filter="url(#ink1)">멈추고 살펴봐!</text>
 <g transform="translate(498 9) scale(1.5)" fill="none" stroke-linecap="round"><path d="M22 12 a11 11 0 0 0 -22 0 V72 a15 15 0 0 0 30 0 V30" stroke="#5D6879" stroke-width="3.4"/><path d="M21 11 a10 10 0 0 0 -20 0 V72" stroke="#E4E8EE" stroke-width="1" transform="translate(1.2 0)"/></g>
 </g>
-</g><text x="86" y="176" text-anchor="middle" font-family="HS Nadeuri" font-size="24" fill="#10141B" letter-spacing="1">No.01</text>
+</g><text x="86" y="176" text-anchor="middle" font-family="Anton" font-size="24" fill="#10141B" letter-spacing="1">No.01</text>
 <path d="M30 196 H570 V378 H30Z" fill="#D9A43A" stroke="#10141B" stroke-width="5"/>
-<g transform="translate(296 286) scale(1.13) translate(-296 -286)"><text x="105" y="320" font-family="HS Nadeuri" font-size="96" fill="#10141B">케이스 파</text>
-<text x="418" y="320" font-family="HS Nadeuri" font-size="96" fill="#10141B" clip-path="url(#no1)">일</text>
-<circle cx="438" cy="272.5" r="15" fill="rgba(246,243,236,.8)" stroke="#10141B" stroke-width="8"/>
-<line x1="449" y1="261" x2="456" y2="249" stroke="#10141B" stroke-width="9" stroke-linecap="round"/></g></svg></div></div>
+<g transform="translate(296 286) scale(1.13) translate(-296 -286)"><text x="85" y="320" font-family="Black Han Sans" font-size="96" fill="#10141B">케이스 파</text>
+<text x="434" y="320" font-family="Black Han Sans" font-size="96" fill="#10141B" clip-path="url(#no1)">일</text>
+<circle cx="461" cy="263" r="19" fill="rgba(246,243,236,.8)" stroke="#10141B" stroke-width="9"/>
+<line x1="474" y1="249" x2="481" y2="236" stroke="#10141B" stroke-width="10" stroke-linecap="round"/></g></svg></div></div>
 <img id="deskHero" alt=""><div id="deskCap">사건 파일을 열어 볼까요?</div><div id="whiteout"></div></div>
 
 <div id="book" class="scr hide"><div id="cam"></div><div id="ttl"><div id="ttlL"></div><div class="t">사건 No.01<br><b>시작!</b></div></div>
