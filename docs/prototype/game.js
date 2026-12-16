@@ -311,13 +311,15 @@ speak('사건 해결! 고마워요! 링크도 안 누르고, 번호도 안 알�
 $('nextBtn').style.display='block';$('nextBtn').textContent='결과 보기 ▶';$('nextBtn').onclick=result}
 function result(){$('nextBtn').style.display='none';$('qtext').textContent='오늘 찾은 것';
 $('play').innerHTML=`<div class="center" style="position:absolute;inset:0"><div class="badges"><div><img src="art/badge_find.webp" alt="">단서 ${NOTES.length}개</div><div><img src="art/badge_stop.webp" alt="">멈췄어요</div><div><img src="art/badge_protect.webp" alt="">정보 지킴</div><div><img src="art/badge_ask.webp" alt="">어른에게</div></div>
-<div style="display:flex;gap:30px"><button class="btnY" id="again2">처음 화면으로 ▶</button></div></div>`;
+<div style="display:flex;gap:30px;align-items:center"><button class="btnY" id="again2">처음 화면으로 ▶</button>${wsA('wsEnd','학습지 받기')}</div></div>`;
 speak('오늘 찾은 것. 멈추고, 내 정보를 지키고, 어른에게 말했어요.');$('again2').onclick=reset}
 function reset(){closeOv();mode='';NOTES=[];boardState=null;cur=null;$('nextBtn').textContent='다음 ▶';$('nextBtn').onclick=nextStep;
 $('paperUp').style.transform='';$('deskCam').style.transform='';['deskCap','deskHero'].forEach(i=>$(i).style.opacity=1);$('whiteout').style.opacity=0;$('ttl').classList.remove('on');show('title')}
 
 /* ===== 기록(localStorage에만) · 선생님 메뉴 ===== */
 const KEY='casefile-proto-results';
+/* 학습지: 선생님 아티팩트(인쇄·PDF). 실제 게임에서는 같은 파일을 함께 넣는다 */
+const WS_URL='https://claude.ai/artifact/9Mrx2ga7TB22QLS7kpNsHn';const wsA=(id,t)=>`<a class="btnW" id="${id}" href="${WS_URL}" target="_blank" rel="noopener">${t}</a>`;
 function save(stopped){const all=JSON.parse(localStorage.getItem(KEY)||'[]');all.push({lv:S.level,hero:H,at:(S.startedAt||new Date()).toLocaleString('ko-KR'),stopped,log:S.log.filter(x=>!x.aac),aac:S.log.filter(x=>x.aac).map(x=>x.aac)});localStorage.setItem(KEY,JSON.stringify(all))}
 function teacher(){const all=JSON.parse(localStorage.getItem(KEY)||'[]');const qs=['1장','2장','3-1','3-2','4-1','4장 번호','4장','4-2','5-1','5-2'];
 const cell=(r,q)=>{const e=r.log.find(x=>x.key===q);if(!e)return'<td>-</td>';if(e.info)return`<td>찾음${e.help?' · 도움':''}<div class="wrongs">${e.taps}번 누름</div></td>`;return`<td>${e.first?'○':'다시'}${e.help?' · 도움':''}${e.wrong.length?`<div class="wrongs">${e.wrong.join(', ')}</div>`:''}</td>`};
@@ -329,7 +331,9 @@ overlay(`<div class="card" style="max-height:660px;overflow:auto"><h2>선생님 
 <button id="tRate">말 빠르기: ${S.rate<.8?'느리게':S.rate<.95?'보통':'빠르게'}</button></div>
 <table class="res"><tr><th>탐정</th><th>단계</th><th>때</th>${qs.map(q=>`<th>${q}</th>`).join('')}<th>AAC</th></tr>${rows||'<tr><td colspan="14">아직 기록이 없어요</td></tr>'}</table>
 <p style="margin:0;font-size:18px;color:#56657B">반 전체 기록(한 판마다) · ○ = 첫 시도에 맞힘 · 다시 = 첫 시도에 틀림(아래는 고른 오답) · 도움 = 힌트를 받음 · 찾음 = 정보 수집 장면(채점&nbsp;안&nbsp;함). 기록은 이 기기에만 저장돼요.</p>
+<div class="row">${wsA('wsSet','학습지 (인쇄·PDF)')}</div>
 <div class="row"><button id="tClr">기록 지우기</button><button id="tHome">처음 화면</button><button id="tX">닫기</button></div></div>`,()=>{
 document.querySelectorAll('.tLv').forEach(b=>b.onclick=()=>{S.level=b.dataset.l;lvBadge();teacher()});$('tRm').onclick=()=>{setReduce(!reduce);teacher()};$('tSnd').onclick=()=>{S.sound=!S.sound;teacher()};$('tRate').onclick=()=>{S.rate=S.rate<.8?.9:S.rate<.95?1.05:.75;speak('말 빠르기');teacher()};
 $('tClr').onclick=()=>{localStorage.removeItem(KEY);teacher()};$('tHome').onclick=()=>{closeOv();reset();show('title')};$('tX').onclick=closeOv})}
+$('wsTitle')&&($('wsTitle').href=WS_URL);
 function lvBadge(){$('lvb').textContent=S.level}lvBadge();$('gear').onclick=teacher;addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ovl').style.display==='flex')closeOv();else teacher()}});

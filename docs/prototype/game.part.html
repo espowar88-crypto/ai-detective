@@ -20,6 +20,8 @@ button{font-family:inherit;cursor:pointer}
 .ttlH{font-family:'Black Han Sans';font-weight:400;font-size:52px;color:#F1EEE6;margin:0}
 .ttlH span{background:#D9A43A;color:#10141B;padding:0 14px;border:4px solid #000}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.btnW{display:inline-flex;align-items:center;gap:10px;background:#F6F3EC;color:#10141B;border:4px solid #000;box-shadow:5px 5px 0 #000;font-family:'Black Han Sans';font-size:30px;padding:10px 24px;border-radius:10px;text-decoration:none;cursor:pointer}
+.go{display:flex;gap:28px;align-items:center;justify-content:center}
 .gear{position:absolute;right:18px;top:16px;width:64px;height:64px;border-radius:50%;border:3px solid rgba(241,238,230,.5);background:rgba(16,20,27,.6);z-index:60;display:flex;align-items:center;justify-content:center}
 /* title */
 #title{background:url(art/bg_desk_top.webp) center/cover}
@@ -172,7 +174,7 @@ body.rm .sph .spot.glow{animation:none}
 
 <button class="gear" id="gear" aria-label="선생님 메뉴"><span id="lvb" class="lvb"></span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F1EEE6" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
 
-<div id="title" class="scr"><div class="lg">LOGOSVG</div><div class="go"><button class="btnY" id="startBtn">사건 시작하기 ▶</button></div></div>
+<div id="title" class="scr"><div class="lg">LOGOSVG</div><div class="go"><button class="btnY" id="startBtn">사건 시작하기 ▶</button><a class="btnW" id="wsTitle" target="_blank" rel="noopener">학습지</a></div></div>
 
 
 <div id="pick" class="scr hide dots"><h1><span>누구</span>와 함께 사건을 풀까요?</h1>
