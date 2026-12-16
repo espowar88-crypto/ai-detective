@@ -9,10 +9,10 @@
 | 저장소 만들기, Claude·Codex 연결 | 선생님 | 끝 |
 | AGENTS.md, CLAUDE.md, docs/ 첫 커밋 | Claude | 끝 |
 | docs/DESIGN.md, docs/cases/case-01.md | Claude | PR |
-| AGENTS.md 고치기(대상·학생 번호·기록·112·AAC 낱말, PR 본문 제안 참고) | 선생님 | 할 일 |
+| AGENTS.md 고치기(대상·학생 번호·기록·112·글꼴·AAC 낱말, PR 본문 제안 참고) | 선생님 | 할 일 |
 | Vite + TypeScript + GSAP 빈 프로젝트, npm 스크립트 | GPT | 할 일 |
 | GitHub Actions: PR 빌드, main → Pages, 태그 → 오프라인 HTML | Claude | 할 일 |
-| 학교안심 글꼴 subset woff2 (game/assets/fonts/) | Claude | PR |
+| 시안 글꼴(OFL) 잘라 넣기 (game/assets/fonts/) | Claude | PR |
 
 ## M1 사건 No.01
 | 할 일 | 담당 | 상태 |
@@ -20,6 +20,7 @@
 | 내용 JSON `game/content/case-01.json`, 음성 대본 `case-01-voice.csv` | Claude | PR |
 | 그림 88장 `game/assets/art/`, 음성 140개 `game/assets/voice/` | 선생님(생성)·Claude(정리) | PR |
 | 시험판 `docs/prototype/` (참고용) | Claude | PR |
+| 1차시 학습지 `docs/worksheets/case-01/` | Claude | PR |
 | core: 설정(단계·말 빠르기·움직임 줄이기) → 사건 → 결과 → 반 결과표, localStorage | GPT | 할 일 |
 | 6장 미니게임(질문 카드, 돋보기, 도장, 전화, 증거, 정리판)과 컷신 | GPT | 할 일 |
 | 교실 시험 | 선생님 | 할 일 |
