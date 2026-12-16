@@ -6,20 +6,20 @@ const A=p(a,r),B=p(a-w,1500),C=p(a+w,1500);s+=`<polygon points="${A} ${B} ${C}" 
 const PAGES=[
 [
 {poly:[[24,24],[820,24],[790,300],[24,300]],line:'오늘도 한가한 탐정 사무소.',html:()=>`
-<img src="art/bg_office_far.webp" style="left:0;top:-250px;width:1280px"><img src="art/bg_office_mid.webp" style="left:0;top:-250px;width:1280px">
+<img src="art/bg_office_day.webp" style="left:0;top:-60px;width:1000px">
 <div class="cap" style="left:48px;top:46px">오늘도<br>한가한 탐정 사무소.</div>
-<div class="fx" style="left:560px;top:190px;font-size:44px;transform:rotate(-6deg)">째깍째깍…</div>`},
+<div class="fx" style="left:250px;top:190px;font-size:44px;transform:rotate(-6deg)">째깍째깍…</div>`},
 {poly:[[834,24],[1256,24],[1256,300],[804,300]],line:'하암… 오늘은 사건이 없네.',html:()=>`
 <div style="position:absolute;inset:0;background:#E9E3D6"></div>
-<img src="${hero('bored')}" onerror="this.onerror=null;this.src='${hero('thinking')}'" style="left:1040px;top:52px;height:270px">
+<img src="${hero('bored')}" style="left:1040px;top:52px;height:270px">
 <div class="bub" style="left:836px;top:44px;width:200px;font-size:28px;padding:16px 14px;--tx:75%;--sk:-30deg">하암…<br>오늘은<br>사건이 없네.</div>`},
 {poly:[[24,314],[520,314],[470,696],[24,696]],line:'그때, 누군가 문을 두드렸어요.',html:()=>`
 <div style="position:absolute;inset:0;background:#C9D1DB"></div>
-<div style="position:absolute;left:150px;top:400px;width:250px;height:330px;background:#6E5640;border:8px solid #3E2F22;border-radius:6px 6px 0 0"></div>
-<div style="position:absolute;left:186px;top:432px;width:178px;height:150px;background:#E8EEF3;border:6px solid #3E2F22;overflow:hidden">
+<div style="position:absolute;left:150px;top:400px;width:250px;height:330px;background:#5B6476;border:8px solid #2E3440;border-radius:6px 6px 0 0"></div>
+<div style="position:absolute;left:186px;top:432px;width:178px;height:150px;background:#F3E6C4;border:6px solid #2E3440;overflow:hidden">
  <div style="position:absolute;left:66px;top:34px;width:46px;height:46px;border-radius:50%;background:#2B3A55;opacity:.55"></div>
  <div style="position:absolute;left:44px;top:86px;width:90px;height:90px;border-radius:44px 44px 0 0;background:#2B3A55;opacity:.55"></div></div>
-<div style="position:absolute;left:350px;top:600px;width:22px;height:22px;border-radius:50%;background:#D9A43A;border:3px solid #3E2F22"></div>
+<div style="position:absolute;left:350px;top:600px;width:22px;height:22px;border-radius:50%;background:#D9A43A;border:3px solid #2E3440"></div>
 <div class="cap" style="left:40px;top:330px;font-size:28px">그때, 누군가<br>문을 두드렸어요.</div>
 <div class="fx" style="left:300px;top:470px;font-size:62px;transform:rotate(12deg)">똑똑!</div>`},
 {poly:[[534,314],[1256,314],[1256,498],[510,518]],line:'탐정님, 도와주세요!',html:()=>`
