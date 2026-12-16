@@ -9,7 +9,7 @@
 | 저장소 만들기, Claude·Codex 연결 | 선생님 | 끝 |
 | AGENTS.md, CLAUDE.md, docs/ 첫 커밋 | Claude | 끝 |
 | docs/DESIGN.md, docs/cases/case-01.md | Claude | PR |
-| AGENTS.md 고치기(대상·학생 번호·기록·112·글꼴·AAC 낱말, PR 본문 제안 참고) | 선생님 | 할 일 |
+| AGENTS.md 고치기(대상·학생 번호·기록·112·글꼴·AAC 낱말) — 선생님 허가로 Claude가 고침 | Claude | PR |
 | Vite + TypeScript + GSAP 빈 프로젝트, npm 스크립트 | GPT | 할 일 |
 | GitHub Actions: PR 빌드, main → Pages, 태그 → 오프라인 HTML | Claude | 할 일 |
 | 시안 글꼴(OFL) 잘라 넣기 (game/assets/fonts/) | Claude | PR |
@@ -29,3 +29,5 @@
 | 할 일 | 담당 | 상태 |
 |---|---|---|
 | 사건 No.02 기획안 (Claude Doc, 선생님 확인 대기) | Claude | 끝 |
+| 사건 No.01 여는 컷신 고치기(도입만, 10컷 유지) | Claude | 기획 확인 대기 |
+| 하늘이 새 모습 그림(시트 3장) | 선생님 | 할 일 |
