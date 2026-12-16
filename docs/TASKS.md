@@ -11,7 +11,7 @@
 | Vite + TypeScript + GSAP 빈 프로젝트, npm 스크립트(dev/build/build:offline/test) | GPT | 할 일 |
 | GitHub Actions: PR 빌드 아티팩트, main → Pages 배포, 태그 → 오프라인 HTML 릴리스 | Claude | 할 일 |
 | 학교안심 글꼴 2개 subset woff2 넣기 | Claude | 할 일 |
-| docs/DESIGN.md (색·글꼴·모션 프리셋·AAC 상징) | Claude | 할 일 |
+| docs/DESIGN.md (색·글꼴·모션 프리셋·AAC 상징) | Claude | PR |
 
 ## M1 MVP 뼈대
 | 할 일 | 담당 | 상태 |
