@@ -22,6 +22,21 @@ function speak(t){if(!t)return;voStop();const fs=voSplit(String(t).replace(/^하
 /* 효과음 두 가지(등장·정답)만, 파일 없이 */
 let AC=null;function tone(fs,dur){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*dur);g.gain.linearRampToValueAtTime(.12,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*dur+dur*1.6);o.connect(g).connect(AC.destination);o.start(t+i*dur);o.stop(t+i*dur+dur*1.8)})}catch(e){}}
 const sfxIn=()=>tone([660],.12),sfxOk=()=>tone([784,1046],.14);
+/* 12-17 효과음 더하기(선생님 허가). 모두 코드로 합성(파일·외부 요청 없음), 작게, 소리 끄기 따름. 오답 소리는 없음 */
+function acx(){if(!S.sound)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function noise(dur,f0,f1,vol,q,type){const a=acx();if(!a)return;const t=a.currentTime,n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type=type||'bandpass';f.Q.value=q||1.2;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.35);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+dur+.02)}
+function thump(f0,f1,dur,vol){const a=acx();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+const sfxWhoosh=()=>noise(.32,500,2600,.10,1.4),            /* 컷 넘김: 휙 */
+ sfxPage=()=>{noise(.55,1800,500,.09,.8);setTimeout(()=>noise(.12,3000,1500,.05,1),420)}, /* 책장 넘김 */
+ sfxIris=()=>noise(.6,180,900,.10,.9,'lowpass'),             /* 돋보기 원이 닫히고 열림 */
+ sfxStamp=()=>{thump(140,55,.28,.32);noise(.08,1200,600,.08,1)},  /* 도장 쾅 */
+ sfxPin=()=>{thump(900,500,.06,.12);noise(.04,4000,3000,.05,2)}, /* 압정 톡 */
+ sfxPen=()=>noise(.09,5000,3500,.025,3),                     /* 펜 사각 (아주 작게) */
+ sfxRing=()=>{let k=0;const r=()=>{if(k++>=2)return;tone([880,988,880,988],.07);setTimeout(r,700)};r()}, /* 전화벨: 부드럽게 두 번 */
+ sfxPop=()=>tone([523],.06),                                 /* 말풍선 톡 */
+ sfxFanfare=()=>tone([523,659,784,1046],.13);                 /* 사건 해결 */
 
 /* 화면 전환 */
 const SCR=['title','pick','desk','book','game'];
@@ -36,21 +51,33 @@ let mode='';
 function openFile(){if(mode==='opening')return;mode='opening';$('paperUp').style.transform='translateY(-90px)';
 setTimeout(()=>{$('deskCam').style.transform='scale(6)';$('deskCap').style.opacity=0;$('deskHero').style.opacity=0},reduce?0:650);
 setTimeout(()=>{$('whiteout').style.opacity=1},reduce?0:1250);
-setTimeout(()=>{buildBook();dots();show('book');mode='book';si=-1;step()},reduce?0:1750)}
+setTimeout(()=>playCut(PAGES,{title:true,done:startGame}),reduce?0:1750)}
 $('desk').onclick=openFile;
-const steps=[];PAGES.forEach((P,pi)=>{if(pi)steps.push({turn:pi});P.forEach((pn,i)=>steps.push({pi,i}));steps.push({over:pi})});steps.push({title:1});
+let steps=[];
+function makeSteps(P,title){const st=[];P.forEach((pg,pi)=>{if(pi)st.push({turn:pi});pg.forEach((pn,i)=>st.push({pi,i}));st.push({over:pi})});if(title)st.push({title:1});return st}
+function playCut(P,o){CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');mode='book';si=-1;step()}
+function finishCut(){const d=CUT.done;CUT.done=null;if(mode!=='book'||!d)return;mode='';voStop();d()}
+/* 화면 바꿈: 돋보기 모양 원이 닫혔다가(아이리스 아웃) 새 장면에서 열림(아이리스 인). 움직임 줄이기면 짧은 페이드 */
+function iris(mid){sfxIris();const o=$('iris');const ring=o.firstChild;const D=reduce?260:620,F=1500;o.style.display='block';
+const run=(a,b,t,cb)=>{const t0=performance.now();const f=now=>{let k=Math.min(1,(now-t0)/t);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const r=a+(b-a)*k;
+ if(reduce){o.style.background=`rgba(16,20,27,${1-r/F})`;ring.style.display='none'}else{o.style.background=`radial-gradient(circle at 640px 330px,transparent ${r}px,#10141B ${r+1}px)`;ring.style.width=ring.style.height=(2*r+28)+'px';ring.style.opacity=r>40&&r<F-200?1:0}
+ if(k<1)requestAnimationFrame(f);else cb()};requestAnimationFrame(f)};
+run(F,0,D,()=>{mid();setTimeout(()=>run(0,F,D+200,()=>{o.style.display='none'}),120)})}
+function cutThen(n,go){say(null);voStop();iris(()=>playCut(CUTS[n](),{done:()=>iris(()=>{show('game');mode='game';go()})}))}
 let si=-1;const prog=$('prog'),next=$('next');
 function dots(){prog.innerHTML=steps.filter(s=>s.i!==undefined).map(()=>'<i></i>').join('')}
 function mark(){let n=0;steps.slice(0,si+1).forEach(s=>{if(s.i!==undefined)n++});[...prog.children].forEach((d,k)=>d.classList.toggle('on',k<n))}
-function step(){si++;if(si>=steps.length){startGame();return}
+function step(){si++;if(si>=steps.length){finishCut();return}
 const s=steps[si];
-if(s.turn!==undefined){pages[s.turn-1].classList.add('gone');pages[s.turn].classList.remove('off');focus(null);setTimeout(step,reduce?0:850);return}
+if(s.turn!==undefined){pages[s.turn-1].classList.remove('focus');pages[s.turn-1].classList.add('gone');sfxPage();pages[s.turn].classList.remove('off');focus(null);setTimeout(step,reduce?0:1000);return}
 if(s.title){$('ttlL').innerHTML=speed(640,360,260,120,'rgba(241,238,230,.5)').replace('class="lines"','class="lines" style="opacity:1;transform:none"');$('ttl').classList.add('on');speak('첫 번째 사건, 시작!');sfxIn();next.textContent='활동 시작 ▶';return}
-if(s.over!==undefined){focus(null);next.textContent='다음 쪽 ▶';mark();return}
-const pn=PAGES[s.pi][s.i];pn.el.classList.add('on');pn.fr.setAttribute('opacity','1');focus(pn.poly,40);speak(pn.line);mark();next.textContent='다음 ▶'}
+if(s.over!==undefined){pages[s.over].classList.remove('focus');focus(null);next.textContent=s.over<CUT.pages.length-1?'다음 쪽 ▶':(CUT.title?'다음 ▶':'계속 ▶');mark();return}
+const pn=CUT.pages[s.pi][s.i];pages[s.pi].classList.add('focus');CUT.pages[s.pi].forEach(q=>q.el.classList.remove('cur'));pn.el.classList.add('on','cur');
+pn.el.querySelectorAll('.fx:not(.sp)').forEach(f=>{f.classList.add('sp');f.innerHTML=[...f.textContent].map((c,k)=>`<span style="--i:${k}">${c===' '?'&nbsp;':c}</span>`).join('')});
+pn.fr.setAttribute('opacity','1');pn.fr.classList.add('on');focus(pn.poly,40);sfxWhoosh();if(pn.el.querySelector('.bub,.sbx'))setTimeout(sfxPop,380);speak(pn.line);mark();next.textContent='다음 ▶'}
 next.onclick=e=>{e.stopPropagation();step()};
 $('book').onclick=()=>{if(mode==='book')step()};
-$('skip').onclick=e=>{e.stopPropagation();startGame()};
+$('skip').onclick=e=>{e.stopPropagation();finishCut()};
 
 /* ===== 사건 No.01: 6개 장으로 이어지는 이야기 ===== */
 const MSG_BAD={who:'010-0000-0000',lines:['[○○택배] 안녕하세요.','주소가 틀렸어요.','<b>지금 바로</b> 누르세요!','<u>http://example.com</u>']};
@@ -105,7 +132,6 @@ const FLOW=[
  {ch:4,type:'voice',call:2,ask:'무슨 말을 하는지 들어 봐요.'},
  {ch:4,type:'signals',key:'4장',ask:'이상한 말 세 가지를 찾아 눌러요.'},
  {ch:4,type:'card',id:'4-2',ask:'하늘이는 어떻게 해야 해요?',ans:'adult2',pool:{'다':['adult2','install'],'나':['adult2','install'],'가':['adult2','install','secret2']},praise:'맞아! 끊고 어른에게 말하는 거야.',praiseBy:'chief'},
- {ch:4,type:'chief',ask:'반장님 이야기를 들어 봐요.',lines:['진짜 경찰이나 검찰은 전화로 돈을 달라고 하지 않아.','앱을 깔라거나 비밀로 하라고도 안 해.','무서운 말을 들으면 끊고, 어른에게 말하렴.','걱정되면 어른과 함께 112에 전화해서 물어보면 돼.']},
  {ch:5,type:'card',id:'5-1',ask:'반장님: 이런 문자를 받으면 어떻게 해요?',ans:'stop',pool:{'다':['stop','click'],'나':['stop','click','reply'],'가':['stop','click','reply','send']},praise:'잘 멈췄어!',praiseBy:'chief'},
  {ch:5,type:'card',id:'5-2',ask:'반장님: 누구에게 보여 줘요?',ans:'adult',pool:{'다':['adult','stranger'],'나':['adult','stranger','secret'],'가':['adult','stranger','secret']},praise:'어른에게 보여 주는 거야!',praiseBy:'chief'}];
 const NAMES={bad:'이상해요',ok:'괜찮아요'};
@@ -123,9 +149,9 @@ tts(t,v,nxt);setTimeout(nxt,600+t.length*170/(S.rate/.75))};go()}
 let fi=0,cur=null,chShown=0;
 function startGame(){mode='game';voStop();show('game');buildAAC();fi=0;chShown=0;NOTES=[];runStep()}
 function setQ(text){$('qtext').textContent=text;speak(text)}
-function chapterCard(n,cb){const P=$('play');P.innerHTML=`<div class="chap"><div class="n">${n}장</div><div class="t">${CHAP[n]}</div></div>`;$('actTag').textContent=`${n}장 · ${CHAP[n]}`;$('qtext').textContent='';sfxIn();speak(`${n}장, ${CHAP[n]}`);setTimeout(cb,reduce?700:1700)}
+function chapterCard(n,cb){const P=$('play');P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i class="${k<n?'done':k===n?'cur':''}"><b>${k}장</b>${CHAP[k]}</i>`).join('')}</div><div class="n">${n}장</div><div class="t">${CHAP[n]}</div></div>`;$('actTag').textContent=`${n}장 · ${CHAP[n]}`;$('qtext').textContent='';sfxIn();speak(`${n}장, ${CHAP[n]}`);setTimeout(cb,reduce?700:2300)}
 function runStep(){const Q=FLOW[fi];say(null);$('nextBtn').style.display='none';
-if(Q.ch!==chShown){chShown=Q.ch;chapterCard(Q.ch,()=>buildStep(Q));return}buildStep(Q)}
+if(Q.ch!==chShown){const prev=chShown;chShown=Q.ch;const go=()=>chapterCard(Q.ch,()=>buildStep(Q));if(prev&&CUTS[prev])cutThen(prev,go);else go();return}buildStep(Q)}
 function nextStep(){fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){board();return}runStep()}
 function phoneHTML(m,x,y,clueIdx,show){return `<div class="phone" style="left:${x}px;top:${y}px"><div class="scr2"><div class="pwho"><i></i>${m.who}</div><div class="bb">${m.lines.map((l,i)=>`<span data-i="${i}" class="${show&&clueIdx.includes(i)?'clue':''}">${l}</span>`).join('<br>')}</div><img class="stampMark" id="stampMark" alt=""></div></div>`}
 function buildStep(Q){const lv=S.level,P=$('play');P.innerHTML='';sfxIn();$('actTag').textContent=`${Q.ch}장 · ${CHAP[Q.ch]}`;
@@ -203,7 +229,7 @@ if(lv==='나')cur.t=setTimeout(()=>{if(!cur.done)cur.hint()},30000)}
 
 /* 4장 전화 */
 function phoneCall(c,state){return `<div class="cph"><div class="cw">${c.who}</div><div class="cn">${c.num}</div><div class="cs">${state}</div><div class="av"></div></div>`}
-function buildRing(Q,lv,P){const c=CALLS[Q.call];
+function buildRing(Q,lv,P){const c=CALLS[Q.call];sfxRing();
 P.innerHTML=`<div class="ringwrap ${reduce?'':'shake'}">${phoneCall(c,'전화가 왔어요')}</div><img class="hn2" src="art/friend_ring.webp" alt="">`+
 (Q.call===1?`<button class="ch" data-v="yes" style="left:820px;top:60px;width:200px;height:250px">${SVG.call}받아요</button><button class="ch" data-v="no" style="left:1050px;top:60px;width:200px;height:250px">${SVG.nocall}안 받아요</button>`:'');
 if(Q.call===1)P.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(cur.done)return;cur.done=true;cur.taps++;b.classList.add('ok');S.log.push({key:'4장 받기',info:true,pick:b.dataset.v==='yes'?'받아요':'안 받아요'});
@@ -241,7 +267,7 @@ if(v===Q.ans){cur.done=true;if(cur.first===null)cur.first=true;el.classList.add(
  if(lv==='가'||lv==='나')document.querySelectorAll('#play .phone span').forEach(s=>{if(Q.clue&&Q.clue.includes(+s.dataset.i))s.classList.add('clue')});
  if(Q.type==='pick'){if(!NOTES.includes(Q.note)){NOTES.push(Q.note);writeNote(Q.note)}S.log.push({key:Q.key+' 번호',info:true,taps:cur.taps,help:cur.help});say('found','같은 번호예요! 문자 보낸 사람이 전화했어요.')}
  else{record();
- if(Q.type==='stamp'){const m=$('stampMark');m.src='art/'+(v==='bad'?'stamp_red':'stamp_green')+'.webp';requestAnimationFrame(()=>m.classList.add('on'));if(v==='bad')say('happy','맞아요! 이상한 문자예요.');else okWhy()}
+ if(Q.type==='stamp'){sfxStamp();const m=$('stampMark');m.src='art/'+(v==='bad'?'stamp_red':'stamp_green')+'.webp';requestAnimationFrame(()=>m.classList.add('on'));if(v==='bad')say('happy','맞아요! 이상한 문자예요.');else okWhy()}
  if(Q.type==='card')say(Q.praiseBy||'happy',Q.praise)}
  $('nextBtn').style.display='block';return}
 /* 오답: 실패 화면 없음 */
@@ -291,13 +317,13 @@ const st=sylStrokes(ch)||[[[.5,.1],[.5,.9]]];
 for(const s of st){const p=document.createElementNS(SVGNS,'path');p.setAttribute('d','M'+s.map(([u,v])=>(bx+u*bw).toFixed(1)+' '+(by+v*bh).toFixed(1)).join('L'));p.setAttribute('fill','none');p.setAttribute('stroke','#fff');p.setAttribute('stroke-width',sw.toFixed(1));p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');mk.appendChild(p);
 const L=p.getTotalLength()||1;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;sy.strokes.push({p,L})}}
 const SPEED=.5,LIFT=110,SYL=150,ENTER=500,EXIT=550;let tt=ENTER;
-syls.forEach((sy,si)=>{sy.strokes.forEach((s,k)=>{tt+=(k===0?(si===0?0:SYL):LIFT);s.s=tt;s.e=tt+s.L/SPEED;tt=s.e;plan.push(s)});sy.end=tt});
+syls.forEach((sy,si)=>{sy.strokes.forEach((s,k)=>{tt+=(k===0?(si===0?0:SYL):LIFT);s.s=tt;s.e=tt+s.L/SPEED;s.k0=k===0;tt=s.e;plan.push(s)});sy.end=tt});
 const total=tt+EXIT,hand=$('hand'),TX=3,TY=20,OFF=[1400,760];
 const pt=(p,l)=>{const q=p.getPointAtLength(l),m=p.getScreenCTM(),r=R.getBoundingClientRect(),k=r.width/1280,s=new DOMPoint(q.x,q.y).matrixTransform(m);return[(s.x-r.left)/k,(s.y-r.top)/k]};
 const setH=(x,y,rot)=>{hand.style.transition='none';hand.style.left=(x-TX).toFixed(1)+'px';hand.style.top=(y-TY).toFixed(1)+'px';hand.style.transform=`rotate(${rot.toFixed(1)}deg)`;hand.style.transformOrigin='3px 20px'};
 if(!plan.length){tx.removeAttribute('mask');return done()}
 const t0=performance.now();const tick=now=>{if(!ln.isConnected){setH(OFF[0],OFF[1],0);return done()}const el=now-t0;let cur=null;
-for(const s of plan){if(el>=s.e)s.p.style.strokeDashoffset=0;else if(el>=s.s){const f=(el-s.s)/(s.e-s.s);s.p.style.strokeDashoffset=s.L*(1-f);cur={s,f}}}
+for(const s of plan){if(el>=s.e)s.p.style.strokeDashoffset=0;else if(el>=s.s){if(s.k0&&!s.sn){s.sn=1;sfxPen()}const f=(el-s.s)/(s.e-s.s);s.p.style.strokeDashoffset=s.L*(1-f);cur={s,f}}}
 syls.forEach(sy=>{if(el>=sy.end+60)sy.rect.setAttribute('opacity','1')});
 if(el<ENTER){const a=pt(plan[0].p,0),f=el/ENTER,e=1-Math.pow(1-f,3);setH(OFF[0]+(a[0]-OFF[0])*e,OFF[1]+(a[1]-OFF[1])*e,12*(1-e))}
 else if(cur){const[x,y]=pt(cur.s.p,cur.s.L*cur.f);setH(x,y,Math.sin(el/55)*2)}
@@ -332,7 +358,7 @@ function closeOv(){$('ovl').style.display='none';$('ovl').innerHTML=''}
 
 /* ===== 사건 정리판 ===== */
 let boardState=null;const NCLUE=4;
-function board(){say(null);chapterCard(6,board2)}
+function board(){say(null);cutThen(5,()=>chapterCard(6,board2))}
 function board2(){say(null);$('nextBtn').style.display='none';
 const P=$('play');P.innerHTML=`<div class="board" id="bd"></div><svg id="str" viewBox="0 0 1252 480" style="position:absolute;left:24px;top:10px;width:1252px;height:480px;pointer-events:none;z-index:6"></svg><div id="pins" style="position:absolute;left:24px;top:10px;width:1252px;height:480px;pointer-events:none;z-index:7"></div>`;
 const CARDS=[{id:'c',x:610,y:110,r:-1.5,img:'scam_courier',cap:'누가 했을까?',bg:'#2B3A55'},{id:'a',x:20,y:20,r:-5,img:'phone',cap:'모르는 링크',clue:1},{id:'b',x:300,y:250,r:4,img:'hand_phone',cap:'빨리 하래요',clue:1},(S.level==='다'?{id:'d',x:330,y:12,r:3,img:'symbol_secret_box',cap:'번호 달래요',clue:1,bg:'#F1EEE6'}:{id:'d',x:330,y:12,r:3,img:'symbol_unusual',cap:'같은 번호',clue:1,bg:'#F1EEE6'}),{id:'f',x:30,y:258,r:-3,img:'scam_officer',cap:'수사관인 척',clue:1,bg:'#2B3A55'},{id:'e',x:990,y:150,r:-3,img:'symbol_show_adult',cap:'어른에게',fin:1,bg:'#F1EEE6'}];
@@ -351,23 +377,15 @@ if(c.fin){if(B.done.size<NCLUE||B.done.has('e'))return;bstring(B.CARDS[0],c);B.d
 if(c.id==='c'){if(B.sel&&B.sel!=='c')blink(B.sel);else{B.sel='c';B.el.c.classList.add('sel')}bpins();return}
 if(B.done.has(c.id))return;if(B.sel==='c'){blink(c.id);bpins();return}
 Object.values(B.el).forEach(n=>n.classList.remove('sel'));B.sel=c.id;B.el[c.id].classList.add('sel');bpins()}
-function blink(id){const B=boardState,c=B.CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||!c.clue||B.done.has(id))return;bstring(c,B.CARDS[0]);B.done.add(id);B.el[id].classList.add('done');sfxOk();if(B.done.size===NCLUE){B.el.e.classList.add('wait');const easy=S.level==='다';B.el.c.querySelector('.cp').textContent=easy?'정보 도둑!':'같은 사람!';B.el.c.querySelector('img').src='art/scam_two_roles.webp';say('found',easy?'문자도 전화도 내 번호를 달라고 했어요. 내 정보는 주지 않아요!':'문자도 전화도 같은 사람이 한 일이에요!');setTimeout(()=>speak('이제 어른에게 사진을 눌러요.'),2200)}}
+function blink(id){const B=boardState,c=B.CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||!c.clue||B.done.has(id))return;bstring(c,B.CARDS[0]);sfxPin();B.done.add(id);B.el[id].classList.add('done');sfxOk();if(B.done.size===NCLUE){B.el.e.classList.add('wait');const easy=S.level==='다';B.el.c.querySelector('.cp').textContent=easy?'정보 도둑!':'같은 사람!';B.el.c.querySelector('img').src='art/scam_two_roles.webp';say('found',easy?'문자도 전화도 내 번호를 달라고 했어요. 내 정보는 주지 않아요!':'문자도 전화도 같은 사람이 한 일이에요!');setTimeout(()=>speak('이제 어른에게 사진을 눌러요.'),2200)}}
 function boardHint(){const B=boardState;const n=B.CARDS.find(c=>c.clue&&!B.done.has(c.id));if(n){B.el[n.id].classList.add('hint');speak('이 사진을 누르고, 가운데 사진을 눌러요.')}}
 
 /* ===== 엔딩 → 학생 결과 ===== */
-function ending(){boardState=null;say(null);save(false);$('actTag').textContent='사건 해결';$('qtext').textContent='사건 No.01 해결!';
-const P=$('play');P.innerHTML=`<div style="position:absolute;inset:0;background:#D9A43A;overflow:hidden">${speed(640,240,200,110,'rgba(16,20,27,.55)').replace('class="lines"','class="lines" style="opacity:1;transform:none"')}
-<img src="art/friend_happy.webp" style="position:absolute;left:70px;top:150px;height:330px">
-<img src="${hero('happy')}" style="position:absolute;left:470px;top:140px;height:340px">
-<img src="art/chief_praise.webp" style="position:absolute;left:880px;top:140px;height:340px">
-<div class="bub" style="left:30px;top:24px;width:330px;font-size:30px;opacity:1;transform:none">고마워요! 링크도 안 누르고<br>번호도 안 알려 줬어요.</div>
-<div class="bub" style="left:820px;top:18px;width:400px;font-size:30px;opacity:1;transform:none;--tx:40%">멈추고, 내 정보는 지키고,<br>어른에게! 훌륭한 탐정이야.</div></div>`;
-speak('사건 해결! 고마워요! 링크도 안 누르고, 번호도 안 알려 줬어요.');sfxOk();
-$('nextBtn').style.display='block';$('nextBtn').textContent='결과 보기 ▶';$('nextBtn').onclick=result}
+function ending(){boardState=null;say(null);save(false);$('actTag').textContent='사건 해결';$('qtext').textContent='사건 No.01 해결!';cutThen('end',result)}
 function result(){$('nextBtn').style.display='none';$('qtext').textContent='오늘 찾은 것';
 $('play').innerHTML=`<div class="center" style="position:absolute;inset:0"><div class="badges"><div><img src="art/badge_find.webp" alt="">단서 ${NOTES.length}개</div><div><img src="art/badge_stop.webp" alt="">멈췄어요</div><div><img src="art/badge_protect.webp" alt="">정보 지킴</div><div><img src="art/badge_ask.webp" alt="">어른에게</div></div>
 <div style="display:flex;gap:30px;align-items:center"><button class="btnY" id="again2">처음 화면으로 ▶</button>${wsA('wsEnd','학습지 받기')}</div></div>`;
-speak('오늘 찾은 것. 멈추고, 내 정보를 지키고, 어른에게 말했어요.');$('again2').onclick=reset}
+speak('오늘 찾은 것. 멈추고, 내 정보를 지키고, 어른에게 말했어요.');sfxFanfare();if(!reduce){const bz=document.createElement('div');bz.className='burst';bz.innerHTML=Array.from({length:22},(_,k)=>`<i style="--a:${k*360/22}deg;--d:${180+(k%3)*70}px;--c:${['#D9A43A','#F1EEE6','#C8554B','#4A6FA5'][k%4]}"></i>`).join('');$('play').appendChild(bz)}$('again2').onclick=reset}
 function reset(){closeOv();mode='';NOTES=[];boardState=null;cur=null;$('nextBtn').textContent='다음 ▶';$('nextBtn').onclick=nextStep;
 $('paperUp').style.transform='';$('deskCam').style.transform='';['deskCap','deskHero'].forEach(i=>$(i).style.opacity=1);$('whiteout').style.opacity=0;$('ttl').classList.remove('on');show('title')}
 
