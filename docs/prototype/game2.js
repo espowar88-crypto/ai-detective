@@ -131,7 +131,7 @@ else{Q.say=false;setQ(done.length?'다음에는 어디를 볼까요?':'다온이
 cur.done=true;cur.hint=()=>{const b=P.querySelector('.appb:not(.did):not(.lock)');if(b)b.classList.add('hint')}};
 function openApp(a){if(a==='dm'){const st=[];DMS.forEach(d=>{st.push({ch:5,type:'dm',id:'쪽지'+d.n,dm:d,skip:d.skip,ask:'어떻게 답장할까요?'});if(d.n===3)st.push({ch:5,type:'dmsig',key:'5장 이상한 말',skip:['다'],ask:'쪽지에서 이상한 말을 찾아 눌러요.'})});
  st.push({ch:5,type:'three',key:'5장 세 카드'});
- st.push({ch:6,type:'card',id:'6-1',ask:'반장님: 모르는 사람이 내 정보를 물으면?',ans:'secretA',pool:{'다':['secretA','tellA'],'나':['secretA','tellA'],'가':['secretA','tellA','tellBit']},praise:'맞아! 비밀이에요.',praiseBy:'chief'});
+ st.push({ch:6,type:'card',id:'6-1',ask:'반장님: 모르는 사람이 내 정보를 물으면?',ans:'secretA',pool:{'다':['secretA','tellA'],'나':['secretA','tellA'],'가':['secretA','tellA','tellBit']},praise:'맞아! 비밀이야.',praiseBy:'chief'});
  st.push({ch:6,type:'card',id:'6-2',ask:'반장님: 벌써 알려 준 게 있으면?',ans:'adultSay',pool:{'다':['adultSay','hideA'],'나':['adultSay','hideA'],'가':['adultSay','hideA','fixAlone']},praise:'말해 줘서 고마워.',praiseBy:'chief'});
  st.push({ch:6,type:'confess',key:'털어놓기',ask:'빨간 칸을 눌러서 반장님께 가져가요.'});
  FLOW.splice(fi+1,FLOW.length,...st);nextStep();return}
@@ -174,7 +174,7 @@ if(a==='post')return [{x:40,y:70,w:540,h:56,say:'제목은 괜찮아.'},...(lv==
 /* ===== 찾기: 돋보기로 비추고 렌즈 안을 눌러 찾음 (1차시와 같은 조작) ===== */
 B2.find=(Q,lv,P)=>{const a=Q.app,SP=spotsFor(a,lv),DC=decoysFor(a,lv);
 P.innerHTML=`<div class="sph tabs" id="sph"><div class="cnt" id="cnt">${appScreen(a,lv)}${SP.map(s=>`<div class="spot ${lv==='다'?'glow':''}" id="sp_${s.id}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px"></div>`).join('')}<svg class="rings" id="rings" viewBox="0 0 620 450"></svg></div><div class="dark" id="dark"></div><div class="lens" id="lens"><div class="glass"><div class="bulge"><div class="zoom" id="zoom"></div></div></div></div></div>`+boardHTML()+`<svg id="thr" class="thr" viewBox="0 0 1280 480"></svg>`;
-Q.ask='돋보기로 비추고, 다온이 정보가 보이는 곳을 눌러요.';
+Q.ask={profile:'돋보기로 비추고, 다온이 정보가 보이는 곳을 눌러요.',photo:'사진에서 다온이가 사는 곳을 알 수 있는 곳을 찾아요.',post:'글에서 다온이 정보를 찾아 눌러요.'}[a];
 const ph=$('sph'),lens=$('lens'),dark=$('dark'),found=new Set(),LR=130,LIR=LR-12,ZM=1.2,zoom=$('zoom'),cnt=$('cnt');let pos=[310,225],drag=false,start=null,inLens=false,moved=0,miss=0;
 const sync=()=>{zoom.innerHTML=cnt.innerHTML.replace(/ id="[^"]*"/g,'')};sync();
 const put=p=>{pos=p;lens.style.left=(p[0]-LR)+'px';lens.style.top=(p[1]-LR)+'px';dark.style.setProperty('--mx',p[0]+'px');dark.style.setProperty('--my',p[1]+'px');zoom.style.transformOrigin=`${p[0]}px ${p[1]}px`;zoom.style.transform=`translate(${-(p[0]-LIR)}px,${-(p[1]-LIR)}px) scale(${ZM})`};put(pos);
@@ -240,16 +240,18 @@ cur.done=true;S.log.push({key:APPS[a].w+' 끝',info:true});setTimeout(()=>$('nex
 /* ===== 5장 쪽지: 멈춤 → 읽기 → 답장 ===== */
 const OPV={pitch:1.15,rate:1};let DMLOG=[];
 function chatHTML(extra){return `<div class="as chat"><div class="atop">쪽지 · 운영자</div><div class="msgs" id="msgs">${DMLOG.map(m=>`<p class="${m.me?'me':'op'}">${m.t}</p>`).join('')}${extra||''}</div></div>`}
+/* 녹음이 문장 여럿을 한 파일로 가진 경우 묶어서 읽음 */
+const voGroup=t=>{const ps=String(t).split(/(?<=[.!?])\s+/).filter(Boolean),out=[];let i=0;while(i<ps.length){let j=ps.length;for(;j>i+1;j--)if(voFile(ps.slice(i,j).join(' ')))break;out.push(ps.slice(i,j).join(' '));i=j}return out};
 B2.dm=(Q,lv,P)=>{const d=Q.dm,txt=lv==='다'&&d.fromEasy?d.fromEasy:d.from;if(d.n===1)DMLOG=[{t:'오늘만! 공짜 황금 날개를 드려요.'},{t:'날개를 보내려면 확인이 필요해요. 이름이 뭐예요?'}];
 P.innerHTML=tabFrame(chatHTML(`<p class="op new blur" id="newm">${txt}</p>`),'')+`<button class="bigstop" id="bigstop"><img src="${art('symbol_stop')}" alt="">멈춰요</button><div class="rp" id="rp"></div>`;
 const ms=$('msgs');ms.scrollTop=9999;sfxPop();Q.say=false;$('qtext').textContent='띠링! 쪽지가 왔어요.';speak(d.n===1?'띠링! 쪽지가 왔어요. 먼저 멈춰요! 빨간 손을 눌러요.':'먼저 멈춰요! 빨간 손을 눌러요.');
 $('bigstop').onclick=()=>{const b=$('bigstop');if(b.classList.contains('used'))return;b.classList.add('used');sfxStamp();S.log.push({key:'쪽지'+d.n+' 멈춤',info:true});
- const n=$('newm');n.classList.remove('blur');ms.scrollTop=9999;speakSeq(txt.split(/(?<=[.!?])\s+/),OPV,null,()=>{showReplies()})};
+ const n=$('newm');n.classList.remove('blur');ms.scrollTop=9999;speakSeq(voGroup(txt),OPV,null,()=>{showReplies()})};
 const showReplies=()=>{const ids=shuffle(d.pool[lv],d.n*3+1);$('rp').innerHTML=ids.map((id,k)=>`<button class="part rpl" data-v="${id}" style="top:${k*(ids.length>2?124:150)}px;height:${ids.length>2?112:136}px"><em><img src="${art(C[id].img)}" alt=""></em><span>${C[id].w}</span></button>`).join('');setQ('어떻게 답장할까요?');
  if(lv==='다')$('rp').querySelector(`[data-v="${d.ans}"]`).classList.add('clue');
  $('rp').querySelectorAll('.rpl').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(cur.done)return;answer(v,b);
   if(v!==d.ans){sayOff();setTimeout(()=>say('thinking',{r1b:'번호는 비밀이야. 다시 해 볼까요?',r1c:'엄마 번호도 내 정보만큼 소중해.',r2b:'비밀번호는 아무에게도 안 알려 줘.',r2c:'힌트도 알려 주면 안 돼.',r3b:'서두르라는 말에 멈춰야 해.',r3c:'사진도 내 정보야.',r4b:'보내면 또 달라고 해. 보내지 않아요.',r4c:'지우면 증거가 사라져. 지우지 말자.'}[v]||'다시 해 볼까요?'),40);return}
-  if(d.reply){DMLOG.push({t:txt});DMLOG.push({t:d.reply,me:1});ms.insertAdjacentHTML('beforeend',`<p class="me">${d.reply}</p>`);ms.scrollTop=9999;say('happy',d.reply==='비밀이에요.'?'잘했어! 내 정보는 비밀이야.':'잘했어! 비밀번호는 나만 알아.')}
+  if(d.reply){DMLOG.push({t:txt});DMLOG.push({t:d.reply,me:1});ms.insertAdjacentHTML('beforeend',`<p class="me">${d.reply}</p>`);ms.scrollTop=9999;{const pr=d.reply==='비밀이에요.'?'잘했어! 내 정보는 비밀이야.':'잘했어! 비밀번호는 나만 알아.';voStop();voPlay(['voice/'+(d.reply==='비밀이에요.'?'c02_dao008':'c02_dao009')+'.mp3'],()=>say('happy',pr))}}
   else if(d.n===3){DMLOG.push({t:txt});say('happy','맞아! 답장하지 않고 어른에게.')}
   else{say('chief','잘 골랐어.');}})};
 cur.hint=()=>{const b=$('rp').querySelector(`[data-v="${d.ans}"]`);if(b)b.classList.add('hint')};Q.ans=d.ans};
