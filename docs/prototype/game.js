@@ -99,14 +99,18 @@ const tick=now=>{const p=Math.min(1,(now-t0)/ms),e=ez(Math.max(0,(p-.14)/.86)),A
 S.forEach((o,i)=>{const d=i===0?A:-bend*2*i/(N*(N-1));phi+=d;o.st.style.transform=`rotateY(${d.toFixed(2)}deg)`;const c=Math.cos(phi*Math.PI/180),k=(1-Math.abs(c));o.fs.style.opacity=(k*.5).toFixed(3);o.bs.style.opacity=(k*.35+.05).toFixed(3)});
 cast.style.opacity=(Math.sin(Math.PI*e)*.9).toFixed(3);root.style.opacity=p>.85?((1-p)/.15).toFixed(3):'1';cast.style.transform=`scaleX(${(1-e*.98).toFixed(3)})`;
 if(p<1)requestAnimationFrame(tick);else{root.remove();pg.style.transition='none';pg.classList.add('gone');pg.style.opacity='0';pg.style.visibility='';done&&done()}};requestAnimationFrame(tick)}
-function decorBubs(root){root.querySelectorAll('.bub').forEach(b=>{if(b.querySelector('svg.bo'))return;const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const M=60,cs=getComputedStyle(b),NS='http://www.w3.org/2000/svg';
+function decorBubs(root){root.querySelectorAll('.bub').forEach(b=>{if(b.querySelector('svg.bo'))return;const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const M=90,cs=getComputedStyle(b),NS='http://www.w3.org/2000/svg';
 const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','bo');sv.setAttribute('width',w+2*M);sv.setAttribute('height',h+2*M);sv.style.left=-M+'px';sv.style.top=-M+'px';
-let shapes;if(b.classList.contains('shout')){const P=[[0,8],[6,0],[20,6],[32,0],[48,7],[62,0],[78,6],[94,0],[100,10],[97,30],[100,52],[96,72],[100,92],[90,100],[74,94],[58,100],[42,94],[26,100],[10,94],[0,100],[4,76],[0,56],[4,34]];
-const ex=14,ey=12;shapes=[`<polygon points="${P.map(([x,y])=>[(M-ex+(w+2*ex)*x/100).toFixed(1),(M-ey+(h+2*ey)*y/100).toFixed(1)].join(',')).join(' ')}"/>`]}
-else{const rx=w/2,ry=h/2,cx=M+rx,cy=M+ry,tx=parseFloat(cs.getPropertyValue('--tx'))||40,sk=parseFloat(cs.getPropertyValue('--sk'))||30;
-const bx=Math.min(Math.max(w*tx/100+13,rx*.3),w-rx*.3)+M,yOn=x=>cy+ry*Math.sqrt(Math.max(0,1-((x-cx)/rx)**2));
-const x1=bx-17,x2=bx+17,y1=yOn(x1)-10,y2=yOn(x2)-10,tip=[bx+38*Math.tan(sk*Math.PI/180),Math.max(y1,y2)+46];
-shapes=[`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`,`<polygon points="${x1},${y1} ${x2},${y2} ${tip[0]},${tip[1]}"/>`]}
+const rx=w/2,ry=h/2,cx=M+rx,cy=M+ry,shout=b.classList.contains('shout'),shapes=[];
+if(shout){const P=[[0,8],[6,0],[20,6],[32,0],[48,7],[62,0],[78,6],[94,0],[100,10],[97,30],[100,52],[96,72],[100,92],[90,100],[74,94],[58,100],[42,94],[26,100],[10,94],[0,100],[4,76],[0,56],[4,34]];
+const ex=14,ey=12;shapes.push(`<polygon points="${P.map(([x,y])=>[(M-ex+(w+2*ex)*x/100).toFixed(1),(M-ey+(h+2*ey)*y/100).toFixed(1)].join(',')).join(' ')}"/>`)}
+else shapes.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`);
+const px=parseFloat(cs.getPropertyValue('--px')),py=parseFloat(cs.getPropertyValue('--py'));
+if(!isNaN(px)){/* 꼬리: 말하는 사람(--px,--py, 화면 좌표) 쪽으로 */const tx=px-b.offsetLeft+M,ty=py-b.offsetTop+M,th=Math.atan2((ty-cy)/ry,(tx-cx)/rx),
+E=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)],d=(shout?36:19)/Math.max(rx,ry)*1.25,inw=shout?20:10,
+pin=([x,y])=>{const vx=cx-x,vy=cy-y,L=Math.hypot(vx,vy);return[x+vx/L*inw,y+vy/L*inw]},p1=pin(E(th-d)),p2=pin(E(th+d)),c=E(th),
+dx=tx-c[0],dy=ty-c[1],D=Math.hypot(dx,dy),Lt=Math.max(shout?44:26,Math.min(shout?84:58,D-(shout?6:14))),tip=[c[0]+dx/D*Lt,c[1]+dy/D*Lt];
+shapes.push(`<polygon points="${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))} ${tip.map(v=>v.toFixed(1))}"/>`)}
 sv.innerHTML=`<g fill="#fff" stroke="#05070A" stroke-width="8" stroke-linejoin="round">${shapes.join('')}</g><g fill="#fff">${shapes.join('')}</g>`;b.prepend(sv)})}
 function playCut(P,o){cutWait(false);CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');decorBubs(cam);mode='book';si=-1;step()}
 function finishCut(){const d=CUT.done;CUT.done=null;if(mode!=='book'||!d)return;mode='';voStop();d()}
