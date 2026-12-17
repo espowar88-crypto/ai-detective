@@ -1,6 +1,18 @@
 /* ===== 상태 ===== */
 const $=id=>document.getElementById(id);
 const S={level:'가',rate:.75,sound:true,log:[],help:0,startedAt:null};
+/* 빠르게 모드(12-17 선생님 요청): 미리 보기용. 기다림·연출을 3배 빠르게, 녹음 음성은 1.8배.
+   setTimeout·performance.now·requestAnimationFrame 시각과 CSS 애니메이션 재생 속도를 함께 바꿔 장면 순서는 그대로 둔다 */
+const FASTK=3,VFAST=1.8;S.fast=localStorage.getItem('casefile-fast')==='1';
+(()=>{const rST=window.setTimeout.bind(window),rNow=performance.now.bind(performance),rRAF=window.requestAnimationFrame.bind(window);
+let b0=rNow(),v0=b0;const k=()=>S.fast?FASTK:1;
+const vnow=()=>v0+(rNow()-b0)*k();
+window.__fastRebase=()=>{v0=vnow();b0=rNow()};
+performance.now=vnow;
+window.setTimeout=(f,d,...a)=>rST(f,(+d||0)/k(),...a);
+window.requestAnimationFrame=cb=>rRAF(()=>cb(vnow()));
+setInterval(()=>{if(!document.getAnimations)return;const r=k();document.getAnimations().forEach(a=>{if(a.playbackRate!==r)a.playbackRate=r})},60)})();
+function setFast(v){window.__fastRebase();S.fast=v;localStorage.setItem('casefile-fast',v?'1':'0');document.body.classList.toggle('fast',v)}
 let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setReduce(v){reduce=v;document.body.classList.toggle('rm',v)}
 setReduce(reduce);
@@ -14,10 +26,10 @@ const VO=/*VOMAP*/{};const voKey=t=>String(t).replace(/[^가-힣0-9A-Za-z!?]/g,'
 function voFile(t){const e=VO[voKey(t)];if(!e)return null;const id=e[typeof H!=='undefined'?H:'hero']||e['*']||e.hero;return id?'voice/'+id+'.mp3':null}
 function voSplit(t){const ps=String(t).split(/(?<=[.!?])\s+/).filter(Boolean),out=[];let i=0;
  while(i<ps.length){let ok=false;for(let j=ps.length;j>i;j--){const f=voFile(ps.slice(i,j).join(' '));if(f){out.push(f);i=j;ok=true;break}}if(!ok)return null}return out}
-let VA=null,VQ=0;const vRate=()=>S.rate<.8?.92:S.rate<.95?1:1.1;
+let VA=null,VQ=0;const vRate=()=>(S.rate<.8?.92:S.rate<.95?1:1.1)*(S.fast?VFAST:1);
 function voStop(){VQ++;if(VA){try{VA.pause()}catch(e){}VA=null}try{speechSynthesis.cancel()}catch(e){}}
 function voPlay(files,onEnd){const q=++VQ;let k=0;const nx=()=>{if(q!==VQ)return;if(k>=files.length){onEnd&&onEnd();return}const a=new Audio(files[k++]);VA=a;a.playbackRate=vRate();a.onended=()=>setTimeout(nx,120);a.onerror=nx;a.play().catch(nx)};nx()}
-function tts(t,v,onEnd){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=S.rate*((v&&v.rate)||1);if(v&&v.pitch)u.pitch=v.pitch;if(onEnd){u.onend=onEnd;u.onerror=onEnd}speechSynthesis.speak(u)}catch(e){onEnd&&onEnd()}}
+function tts(t,v,onEnd){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=Math.min(2,S.rate*((v&&v.rate)||1)*(S.fast?VFAST:1));if(v&&v.pitch)u.pitch=v.pitch;if(onEnd){u.onend=onEnd;u.onerror=onEnd}speechSynthesis.speak(u)}catch(e){onEnd&&onEnd()}}
 function speak(t,onEnd){if(!t){onEnd&&onEnd();return}voStop();let done=false;const fin=()=>{if(done)return;done=true;onEnd&&onEnd()};
  const fs=voSplit(String(t).replace(/^하늘:\s*/,''));if(fs)voPlay(fs,fin);else tts(t,null,onEnd?fin:null);
  if(onEnd)setTimeout(fin,(fs?2500*fs.length:900+String(t).length*230/(S.rate/.75))+1500)}
@@ -490,13 +502,13 @@ overlay(`<div class="card" style="max-height:660px;overflow:auto"><h2>선생님 
 <div class="row"><span style="font-size:24px;font-weight:700;color:#2B3A55">단계</span>${['다','나','가'].map(l=>`<button class="tLv ${S.level===l?'on':''}" data-l="${l}">${l}${l==='다'?' 기초':l==='가'?' 도전':''}</button>`).join('')}</div>
 <p style="margin:0;font-size:18px;color:#56657B">바꾼 단계는 다음 문제부터 적용돼요. 처음 값은 가(도전)예요.</p>
 <div class="row"><button id="tRm" class="${reduce?'on':''}">움직임 줄이기 ${reduce?'켬':'끔'}</button><button id="tSnd" class="${S.sound?'on':''}">효과음 ${S.sound?'켬':'끔'}</button>
-<button id="tRate">말 빠르기: ${S.rate<.8?'느리게':S.rate<.95?'보통':'빠르게'}</button></div>
+<button id="tFast" class="${S.fast?'on':''}">빠르게 ${S.fast?'켬':'끔'}</button><button id="tRate">말 빠르기: ${S.rate<.8?'느리게':S.rate<.95?'보통':'빠르게'}</button></div>
 <div class="row">${[1,2].map(n=>`<button class="tCs ${TCASE===n?'on':''}" data-c="${n}">사건 No.0${n} 기록</button>`).join('')}</div>
 <table class="res"><tr><th>탐정</th><th>단계</th><th>때</th>${qs.map(q=>`<th>${q}</th>`).join('')}<th>AAC</th></tr>${rows||'<tr><td colspan="${qs.length+4}">아직 기록이 없어요</td></tr>'}</table>
 <p style="margin:0;font-size:18px;color:#56657B">반 전체 기록(한 판마다) · ○ = 첫 시도에 맞힘 · 다시 = 첫 시도에 틀림(아래는 고른 오답) · 도움 = 힌트를 받음 · 찾음 = 정보 수집 장면(채점&nbsp;안&nbsp;함). 기록은 이 기기에만 저장돼요.</p>
 <div class="row">${wsA('wsSet','학습지 (인쇄·PDF)')}</div>
 <div class="row"><button id="tClr">기록 지우기</button><button id="tHome">처음 화면</button><button id="tX">닫기</button></div></div>`,()=>{
-document.querySelectorAll('.tCs').forEach(b=>b.onclick=()=>{TCASE=+b.dataset.c;teacher()});document.querySelectorAll('.tLv').forEach(b=>b.onclick=()=>{S.level=b.dataset.l;lvBadge();teacher()});$('tRm').onclick=()=>{setReduce(!reduce);teacher()};$('tSnd').onclick=()=>{S.sound=!S.sound;teacher()};$('tRate').onclick=()=>{S.rate=S.rate<.8?.9:S.rate<.95?1.05:.75;speak('말 빠르기');teacher()};
+document.querySelectorAll('.tCs').forEach(b=>b.onclick=()=>{TCASE=+b.dataset.c;teacher()});document.querySelectorAll('.tLv').forEach(b=>b.onclick=()=>{S.level=b.dataset.l;lvBadge();teacher()});$('tRm').onclick=()=>{setReduce(!reduce);teacher()};$('tFast').onclick=()=>{setFast(!S.fast);lvBadge();teacher()};$('tSnd').onclick=()=>{S.sound=!S.sound;teacher()};$('tRate').onclick=()=>{S.rate=S.rate<.8?.9:S.rate<.95?1.05:.75;speak('말 빠르기');teacher()};
 $('tClr').onclick=()=>{localStorage.removeItem(KEY);teacher()};$('tHome').onclick=()=>{closeOv();reset();show('title')};$('tX').onclick=closeOv})}
 $('wsTitle')&&($('wsTitle').href=WS_URL);
-function lvBadge(){$('lvb').textContent=S.level}lvBadge();$('gear').onclick=teacher;addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ovl').style.display==='flex')closeOv();else teacher()}});
+function lvBadge(){$('lvb').textContent=S.level;document.body.classList.toggle('fast',S.fast)}lvBadge();$('gear').onclick=teacher;addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ovl').style.display==='flex')closeOv();else teacher()}});
