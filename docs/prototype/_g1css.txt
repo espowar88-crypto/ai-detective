@@ -34,11 +34,10 @@ html,body{margin:0;background:#10141B;overflow:hidden}
 .lines{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s .15s,transform .6s .15s;transform:scale(1.15)}
 .pn.on .lines{opacity:1;transform:none}
 .cap{position:absolute;background:#D9A43A;color:#10141B;font-family:'Do Hyeon';font-size:34px;line-height:1.18;padding:8px 16px;border:4px solid #05070A;box-shadow:5px 5px 0 #000;z-index:4}
-.bub{position:absolute;background:#fff;color:#10141B;font-family:'Do Hyeon';font-size:38px;line-height:1.18;text-align:center;padding:20px 26px;border:4px solid #05070A;border-radius:50%/44%;z-index:4;opacity:0;transform:scale(.6);transition:opacity .25s .35s,transform .35s .35s cubic-bezier(.3,1.6,.5,1)}
+.bub{position:absolute;color:#10141B;isolation:isolate;font-family:'Do Hyeon';font-size:38px;line-height:1.18;text-align:center;padding:20px 26px;z-index:4;opacity:0;transform:scale(.6);transition:opacity .25s .35s,transform .35s .35s cubic-bezier(.3,1.6,.5,1)}
 .pn.on .bub{opacity:1;transform:none}
-.bub:after{content:"";position:absolute;width:26px;height:30px;background:#fff;border:4px solid #05070A;border-top:0;border-left:0;transform:skewX(var(--sk,30deg)) rotate(45deg);left:var(--tx,40%);bottom:-18px}
-.bub.shout{border-radius:6px;clip-path:polygon(0 8%,6% 0,20% 6%,32% 0,48% 7%,62% 0,78% 6%,94% 0,100% 10%,97% 30%,100% 52%,96% 72%,100% 92%,90% 100%,74% 94%,58% 100%,42% 94%,26% 100%,10% 94%,0 100%,4% 76%,0 56%,4% 34%)}
-.bub.shout:after{display:none}
+.bub>svg.bo{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.bub.shout{padding:22px 24px}
 .fx{position:absolute;font-family:'Black Han Sans';color:#F1EEE6;-webkit-text-stroke:3px #05070A;paint-order:stroke;text-shadow:5px 5px 0 #C8554B;z-index:5;opacity:0;transition:opacity .2s .5s,transform .4s .5s cubic-bezier(.3,1.8,.5,1)}
 .pn.on .fx{opacity:1}
 svg.frames{position:absolute;inset:0;pointer-events:none;z-index:6}

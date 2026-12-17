@@ -43,11 +43,10 @@ html,body{margin:0;background:#10141B;overflow:hidden}
 .lines{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s .15s,transform .6s .15s;transform:scale(1.15)}
 .pn.on .lines{opacity:1;transform:none}
 .cap{position:absolute;background:#D9A43A;color:#10141B;font-family:'Do Hyeon';font-size:34px;line-height:1.18;padding:8px 16px;border:4px solid #05070A;box-shadow:5px 5px 0 #000;z-index:4}
-.bub{position:absolute;background:#fff;color:#10141B;font-family:'Do Hyeon';font-size:38px;line-height:1.18;text-align:center;padding:20px 26px;border:4px solid #05070A;border-radius:50%/44%;z-index:4;opacity:0;transform:scale(.6);transition:opacity .25s .35s,transform .35s .35s cubic-bezier(.3,1.6,.5,1)}
+.bub{position:absolute;color:#10141B;isolation:isolate;font-family:'Do Hyeon';font-size:38px;line-height:1.18;text-align:center;padding:20px 26px;z-index:4;opacity:0;transform:scale(.6);transition:opacity .25s .35s,transform .35s .35s cubic-bezier(.3,1.6,.5,1)}
 .pn.on .bub{opacity:1;transform:none}
-.bub:after{content:"";position:absolute;width:26px;height:30px;background:#fff;border:4px solid #05070A;border-top:0;border-left:0;transform:skewX(var(--sk,30deg)) rotate(45deg);left:var(--tx,40%);bottom:-18px}
-.bub.shout{border-radius:6px;clip-path:polygon(0 8%,6% 0,20% 6%,32% 0,48% 7%,62% 0,78% 6%,94% 0,100% 10%,97% 30%,100% 52%,96% 72%,100% 92%,90% 100%,74% 94%,58% 100%,42% 94%,26% 100%,10% 94%,0 100%,4% 76%,0 56%,4% 34%)}
-.bub.shout:after{display:none}
+.bub>svg.bo{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.bub.shout{padding:22px 24px}
 .fx{position:absolute;font-family:'Black Han Sans';color:#F1EEE6;-webkit-text-stroke:3px #05070A;paint-order:stroke;text-shadow:5px 5px 0 #C8554B;z-index:5;opacity:0;transition:opacity .2s .5s,transform .4s .5s cubic-bezier(.3,1.8,.5,1)}
 .pn.on .fx{opacity:1}
 svg.frames{position:absolute;inset:0;pointer-events:none;z-index:6}
@@ -506,7 +505,7 @@ const CUTS={
 <img src="${hero('thinking')}" style="left:60px;top:440px;height:270px">
 ${mphone(590,420,'010-0000-0000',['[○○택배] 안녕하세요.','주소가 틀렸어요.'],null,-3)}
 <img src="art/chief_listen.webp" style="left:990px;top:440px;height:270px">
-${sbox(250,440,280,'하늘이는 택배를<br>시킨 적이 없대요.<br>그런데 택배 문자가 왔어요.',26,'tl')}${sbox(740,612,240,'그렇다면 문자를<br>자세히 살펴봐야겠구나.',26,'tr')}`}]],
+${sbox(250,440,280,'하늘이는 택배를<br>시킨 적이 없대요.<br>그런데 택배 문자가 왔어요.',26,'tl')}${sbox(630,586,270,'그렇다면 문자를<br>자세히 살펴봐야겠구나.',26,'tr')}`}]],
 2:()=>[[
 {poly:L2[0],line:'돋보기로 이상한 곳을 세 군데 찾았어요. 모르는 번호, 빨리 하라는 말, 모르는 링크!',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
 <div class="cap" style="left:44px;top:40px;font-size:30px">돋보기로 이상한 곳을<br>세 군데 찾았어요.</div>
@@ -533,16 +532,16 @@ const a=rows.slice(0,3),b=rows.slice(3);return [[
 <div class="cap" style="left:44px;top:40px;font-size:30px">전화 두 통에서 이상한 말을 찾았어요.</div>${nrows(60,130,a,38,84)}${nrows(360,130,b,38,84)}`},
 {poly:L3[1],line:'진짜 경찰이나 검찰은 전화로 돈을 달라고 하지 않아. 앱을 깔라거나 비밀로 하라고도 안 해.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="art/chief_listen.webp" style="left:720px;top:170px;height:240px"><img src="art/friend_relief.webp" style="left:1060px;top:190px;height:220px">
-${sbox(720,40,500,'진짜 경찰이나 검찰은 전화로<br>돈을 달라고 하지 않아.<br>앱을 깔라거나 비밀로 하라고도 안 해.',26,'bl')}`},
+${sbox(728,28,400,'진짜 경찰이나 검찰은<br>전화로 돈을 달라고 하지 않아.<br>앱을 깔라거나<br>비밀로 하라고도 안 해.',24,'bl')}`},
 {poly:L3[2],line:'무서운 말을 들으면 끊어도 돼. 네, 이제 안 무서워요. 반장님, 지금까지 찾은 걸 보고할게요.',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>${speed(640,560,140,90,'rgba(43,58,85,.10)')}
 <img src="art/chief_praise.webp" style="left:60px;top:440px;height:270px"><img src="art/friend_happy.webp" style="left:520px;top:450px;height:260px"><img src="${hero('report')}" style="left:990px;top:440px;height:270px">
-${sbox(250,440,250,'무서운 말을 들으면<br>끊어도 돼.',28,'tl')}${sbox(700,430,240,'네, 이제<br>안 무서워요.',28,'tl')}${sbox(780,600,220,'반장님, 지금까지<br>찾은 걸 보고할게요.',24,'tr')}`}]]},
+${sbox(250,440,250,'무서운 말을 들으면<br>끊어도 돼.',28,'tl')}${sbox(700,430,240,'네, 이제<br>안 무서워요.',28,'tl')}${sbox(760,546,236,'반장님, 지금까지<br>찾은 걸 보고할게요.',24,'tr')}`}]]},
 5:()=>[[
 {poly:L2[0],line:'잘 멈추고, 어른에게 보여 줬구나. 걱정되면 어른과 함께 112에 전화해서 물어보면 돼.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="art/chief_cheer.webp" style="left:20px;top:330px;height:370px">
 <div class="scard" style="left:360px;top:300px"><img src="art/symbol_stop.webp" alt="">멈춰요</div><div class="scard" style="left:360px;top:480px"><img src="art/symbol_show_adult.webp" alt="">어른에게</div>
-<div class="bub" style="left:50px;top:50px;width:340px;font-size:32px;padding:18px 16px;--tx:30%">잘 멈추고,<br>어른에게<br>보여 줬구나.</div>
-${sbox(400,60,230,'걱정되면 어른과 함께<br><b class="n112">112</b>에 전화해서<br>물어보면 돼.',24,'bl')}`},
+<div class="bub" style="left:28px;top:50px;width:296px;font-size:32px;padding:18px 16px;--tx:34%">잘 멈추고,<br>어른에게<br>보여 줬구나.</div>
+${sbox(394,64,226,'걱정되면 어른과 함께<br><b class="n112">112</b>에 전화해서<br>물어보면 돼.',24,'bl')}`},
 {poly:L2[1],line:'단서가 이만큼 모였어요! 그럼 단서를 이어서, 누가 한 일인지 밝혀 보자.',html:()=>`<div style="position:absolute;inset:0;background:#B08A5A;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2.5px);background-size:14px 14px"></div>
 <div class="spol" style="left:700px;top:60px;transform:rotate(-6deg)"><img src="art/phone.webp" alt=""><b>모르는 링크</b></div><div class="spol" style="left:900px;top:40px;transform:rotate(5deg)"><img src="art/ic_clock.webp" alt=""><b>빨리 하래요</b></div>
 <div class="spol" style="left:1080px;top:90px;transform:rotate(-3deg)"><img src="art/scam_officer.webp" alt=""><b>수사관인 척</b></div><div class="spol" style="left:760px;top:250px;transform:rotate(4deg)"><img src="art/symbol_unusual.webp" alt=""><b>같은 번호</b></div>
@@ -671,7 +670,16 @@ const tick=now=>{const p=Math.min(1,(now-t0)/ms),e=ez(Math.max(0,(p-.14)/.86)),A
 S.forEach((o,i)=>{const d=i===0?A:-bend*2*i/(N*(N-1));phi+=d;o.st.style.transform=`rotateY(${d.toFixed(2)}deg)`;const c=Math.cos(phi*Math.PI/180),k=(1-Math.abs(c));o.fs.style.opacity=(k*.5).toFixed(3);o.bs.style.opacity=(k*.35+.05).toFixed(3)});
 cast.style.opacity=(Math.sin(Math.PI*e)*.9).toFixed(3);root.style.opacity=p>.85?((1-p)/.15).toFixed(3):'1';cast.style.transform=`scaleX(${(1-e*.98).toFixed(3)})`;
 if(p<1)requestAnimationFrame(tick);else{root.remove();pg.style.transition='none';pg.classList.add('gone');pg.style.opacity='0';pg.style.visibility='';done&&done()}};requestAnimationFrame(tick)}
-function playCut(P,o){cutWait(false);CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');mode='book';si=-1;step()}
+function decorBubs(root){root.querySelectorAll('.bub').forEach(b=>{if(b.querySelector('svg.bo'))return;const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const M=60,cs=getComputedStyle(b),NS='http://www.w3.org/2000/svg';
+const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','bo');sv.setAttribute('width',w+2*M);sv.setAttribute('height',h+2*M);sv.style.left=-M+'px';sv.style.top=-M+'px';
+let shapes;if(b.classList.contains('shout')){const P=[[0,8],[6,0],[20,6],[32,0],[48,7],[62,0],[78,6],[94,0],[100,10],[97,30],[100,52],[96,72],[100,92],[90,100],[74,94],[58,100],[42,94],[26,100],[10,94],[0,100],[4,76],[0,56],[4,34]];
+const ex=14,ey=12;shapes=[`<polygon points="${P.map(([x,y])=>[(M-ex+(w+2*ex)*x/100).toFixed(1),(M-ey+(h+2*ey)*y/100).toFixed(1)].join(',')).join(' ')}"/>`]}
+else{const rx=w/2,ry=h/2,cx=M+rx,cy=M+ry,tx=parseFloat(cs.getPropertyValue('--tx'))||40,sk=parseFloat(cs.getPropertyValue('--sk'))||30;
+const bx=Math.min(Math.max(w*tx/100+13,rx*.3),w-rx*.3)+M,yOn=x=>cy+ry*Math.sqrt(Math.max(0,1-((x-cx)/rx)**2));
+const x1=bx-17,x2=bx+17,y1=yOn(x1)-10,y2=yOn(x2)-10,tip=[bx+38*Math.tan(sk*Math.PI/180),Math.max(y1,y2)+46];
+shapes=[`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`,`<polygon points="${x1},${y1} ${x2},${y2} ${tip[0]},${tip[1]}"/>`]}
+sv.innerHTML=`<g fill="#fff" stroke="#05070A" stroke-width="8" stroke-linejoin="round">${shapes.join('')}</g><g fill="#fff">${shapes.join('')}</g>`;b.prepend(sv)})}
+function playCut(P,o){cutWait(false);CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');decorBubs(cam);mode='book';si=-1;step()}
 function finishCut(){const d=CUT.done;CUT.done=null;if(mode!=='book'||!d)return;mode='';voStop();d()}
 /* 화면 바꿈: 돋보기 모양 원이 닫혔다가(아이리스 아웃) 새 장면에서 열림(아이리스 인). 움직임 줄이기면 짧은 페이드 */
 function iris(mid){sfxIris();const o=$('iris');const ring=o.firstChild;const D=reduce?260:620,F=1500;o.style.display='block';
