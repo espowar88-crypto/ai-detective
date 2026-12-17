@@ -1,0 +1,1 @@
+for f in /tmp/vz/sentences/*.mp3; do b=$(basename $f); ffmpeg -v error -y -i $f -af "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 44100 -ac 1 -b:a 64k out/$b; done
