@@ -28,6 +28,18 @@ function noise(dur,f0,f1,vol,q,type){const a=acx();if(!a)return;const t=a.curren
 const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type=type||'bandpass';f.Q.value=q||1.2;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.35);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+dur+.02)}
 function thump(f0,f1,dur,vol){const a=acx();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+
+/* 12-17 효과음 파일: sfx/<이름>.mp3가 있으면 그것을, 없으면 합성음. 이름 뒤 숫자(_1,_2…)는 번갈아 씀 */
+const SFXF=/*SFXLIST*/[];
+function sfxFile(name,fb){if(!S.sound)return;const c=SFXF.filter(f=>f===name||f.startsWith(name+'_'));if(!c.length){fb&&fb();return}const a=new Audio(`sfx/${c[Math.floor(Math.random()*c.length)]}.mp3`);a.volume=.55;a.play().catch(()=>fb&&fb())}
+/* 타자기 합성음: 날카로운 쇠 딸깍 + 몸통 쿵 + 아주 짧은 울림 */
+function synKey(){const a=acx();if(!a)return;const t=a.currentTime,r=.85+Math.random()*.3;
+ const n=Math.floor(a.sampleRate*.05),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*.004));
+ const s=a.createBufferSource();s.buffer=b;const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=2200*r;const pk=a.createBiquadFilter();pk.type='peaking';pk.frequency.value=4200*r;pk.Q.value=4;pk.gain.value=10;const g=a.createGain();g.gain.value=.5;s.connect(hp).connect(pk).connect(g).connect(a.destination);s.start(t);
+ const o=a.createOscillator(),og=a.createGain();o.type='triangle';o.frequency.setValueAtTime(210*r,t+.004);o.frequency.exponentialRampToValueAtTime(70,t+.06);og.gain.setValueAtTime(.0001,t);og.gain.linearRampToValueAtTime(.22,t+.006);og.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(og).connect(a.destination);o.start(t);o.stop(t+.08);
+ const m=a.createOscillator(),mg=a.createGain();m.type='square';m.frequency.value=1650*r;mg.gain.setValueAtTime(.025,t+.002);mg.gain.exponentialRampToValueAtTime(.0005,t+.03);const mf=a.createBiquadFilter();mf.type='bandpass';mf.frequency.value=1650*r;mf.Q.value=8;m.connect(mf).connect(mg).connect(a.destination);m.start(t);m.stop(t+.035)}
+function synBell(){const a=acx();if(!a)return;const t=a.currentTime;[[2093,.12],[4186,.04],[6280,.02]].forEach(([f,v])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+1.1);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.15)})}
+const sfxKey=()=>sfxFile('type_key',synKey),sfxSpace=()=>sfxFile('type_space',()=>{synKey();setTimeout(synKey,25)}),sfxBell=()=>sfxFile('type_bell',synBell);
 const sfxWhoosh=()=>noise(.32,500,2600,.10,1.4),            /* 컷 넘김: 휙 */
  sfxPage=()=>{noise(.55,1800,500,.09,.8);setTimeout(()=>noise(.12,3000,1500,.05,1),420)}, /* 책장 넘김 */
  sfxIris=()=>noise(.6,180,900,.10,.9,'lowpass'),             /* 돋보기 원이 닫히고 열림 */
@@ -58,7 +70,7 @@ function makeSteps(P,title){const st=[];P.forEach((pg,pi)=>{if(pi)st.push({turn:
 
 /* 12-17 선생님: 얇은 종이를 넘기듯 — 페이지를 세로 띠 24개로 잘라 띠마다 조금씩 더 굽혀(중첩 3D) 휘어지며 넘어감 */
 function curl(pg,ms,done){const host=pg.parentNode,W=pg.offsetWidth,H=pg.offsetHeight,N=24,w=W/N;
-const root=document.createElement('div');root.className='curl';root.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;perspective:1800px;perspective-origin:20% 50%;z-index:6;pointer-events:none`;
+const root=document.createElement('div');root.className='curl';root.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;perspective:3400px;perspective-origin:50% 50%;z-index:6;pointer-events:none`;
 const cast=document.createElement('div');cast.style.cssText=`position:absolute;left:0;top:0;height:${H}px;width:${W}px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28) 85%,rgba(0,0,0,0));opacity:0;transform-origin:0 50%`;root.appendChild(cast);
 let par=root;const S=[];
 for(let i=0;i<N;i++){const st=document.createElement('div');st.style.cssText=`position:absolute;left:${i?w:0}px;top:0;width:${w+.6}px;height:${H}px;transform-style:preserve-3d;transform-origin:0 50%`;
@@ -69,9 +81,9 @@ const b=document.createElement('div');b.style.cssText='position:absolute;inset:0
 const bs=document.createElement('div');bs.style.cssText='position:absolute;inset:0;background:#10141B;opacity:0';b.appendChild(bs);
 st.append(f,b);par.appendChild(st);par=st;S.push({st,fs,bs})}
 host.appendChild(root);pg.style.visibility='hidden';
-const t0=performance.now(),ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,BM=70;
-const tick=now=>{const p=Math.min(1,(now-t0)/ms),e=ez(Math.max(0,(p-.14)/.86)),A=150*e,bend=BM*Math.sin(Math.PI*Math.min(1,p*1.45));let phi=0;
-S.forEach((o,i)=>{const d=i===0?A:bend*2*i/(N*(N-1));phi+=d;o.st.style.transform=`rotateY(${d.toFixed(2)}deg)`;const c=Math.cos(phi*Math.PI/180),k=(1-Math.abs(c));o.fs.style.opacity=(k*.5).toFixed(3);o.bs.style.opacity=(k*.35+.05).toFixed(3)});
+const t0=performance.now(),ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,BM=55;
+const tick=now=>{const p=Math.min(1,(now-t0)/ms),e=ez(Math.max(0,(p-.14)/.86)),A=-178*e,bend=BM*Math.sin(Math.PI*Math.min(1,p*1.45));let phi=0;
+S.forEach((o,i)=>{const d=i===0?A:-bend*2*i/(N*(N-1));phi+=d;o.st.style.transform=`rotateY(${d.toFixed(2)}deg)`;const c=Math.cos(phi*Math.PI/180),k=(1-Math.abs(c));o.fs.style.opacity=(k*.5).toFixed(3);o.bs.style.opacity=(k*.35+.05).toFixed(3)});
 cast.style.opacity=(Math.sin(Math.PI*e)*.9).toFixed(3);root.style.opacity=p>.85?((1-p)/.15).toFixed(3):'1';cast.style.transform=`scaleX(${(1-e*.98).toFixed(3)})`;
 if(p<1)requestAnimationFrame(tick);else{root.remove();pg.style.transition='none';pg.classList.add('gone');pg.style.opacity='0';pg.style.visibility='';done&&done()}};requestAnimationFrame(tick)}
 function playCut(P,o){CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');mode='book';si=-1;step()}
@@ -176,15 +188,17 @@ P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i cla
 <div class="cpn"><span id="cfn"></span><i class="caret" id="cc1"></i></div><div class="cpt" style="font-size:${t.length>4?108:128}px"><i class="hl" id="chl">${[...t].map(c=>`<span>${c}</span>`).join('')}</i></div><div class="cps"><span id="cfs"></span><i class="caret" id="cc3" style="display:none"></i></div></div></div>
 <svg class="fr" viewBox="0 0 760 462"><path d="M4 372L756 352V446q0 12-12 12H16q-12 0-12-12Z" fill="#E7BC6C" stroke="#10141B" stroke-width="7" stroke-linejoin="round"/><path d="M420 362L756 353V446q0 12-12 12H520Z" fill="url(#ht)"/><path d="M24 392L380 383" stroke="#F6DFA6" stroke-width="6" stroke-linecap="round"/></svg></div></div>`;
 $('actTag').textContent=`${n}장 · ${t}`;$('qtext').textContent='';const q=s=>document.getElementById(s);
-if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq([`${n}장, ${t}`,ln]);chT.push(setTimeout(cb,2600));return}
+if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq([`${n}장, ${t}`,ln]);chGo(cb);return}
 at(200,sfxWhoosh);at(950,()=>noise(.3,2200,700,.07,1));
-let t0=1500;[...nn].forEach((c,i)=>at(t0+i*130,()=>{if(!q('cfn'))return;q('cfn').textContent+=c;noise(.03,3000,2000,.05,3)}));
+let t0=1500;[...nn].forEach((c,i)=>at(t0+i*130,()=>{if(!q('cfn'))return;q('cfn').textContent+=c;sfxKey()}));
 t0+=nn.length*130+250;at(t0,()=>{if(!q('cc1'))return;q('cc1').style.display='none';speakSeq([`${n}장, ${t}`,ln])});
-[...t].forEach((c,i)=>at(t0+i*170,()=>{const e=P.querySelectorAll('#chl span')[i];if(!e)return;e.classList.add('on');if(c!==' ')noise(.035,2400,1600,.07,3)}));
+[...t].forEach((c,i)=>at(t0+i*170,()=>{const e=P.querySelectorAll('#chl span')[i];if(!e)return;e.classList.add('on');c===' '?sfxSpace():sfxKey()}));
 t0+=t.length*170+120;at(t0,()=>{if(!q('chl'))return;q('chl').classList.add('go');noise(.4,900,2500,.05,1)});
 t0+=600;at(t0,()=>{if(q('cc3'))q('cc3').style.display='inline-block'});
-[...ln].forEach((c,i)=>at(t0+i*70,()=>{if(!q('cfs'))return;q('cfs').textContent+=c;if(c!==' '&&i%2===0)noise(.025,3000,2000,.04,3)}));
-t0+=ln.length*70;at(t0+600,()=>{if(q('cc3'))q('cc3').style.display='none'});at(t0+1500,cb)}
+[...ln].forEach((c,i)=>at(t0+i*70,()=>{if(!q('cfs'))return;q('cfs').textContent+=c;c===' '?sfxSpace():sfxKey()}));
+t0+=ln.length*70;at(t0+150,sfxBell);at(t0+600,()=>{if(q('cc3'))q('cc3').style.display='none';chGo(cb)})}
+/* 12-17 선생님: 장 표지는 '시작' 버튼을 눌러야 넘어감 */
+function chGo(cb){const b=$('nextBtn');b.textContent='시작 ▶';b.style.display='block';b.onclick=()=>{b.onclick=nextStep;b.textContent='다음 ▶';b.style.display='none';chT.forEach(clearTimeout);chT=[];cb()}}
 function runStep(){const Q=FLOW[fi];say(null);$('nextBtn').style.display='none';
 if(Q.ch!==chShown){const prev=chShown;chShown=Q.ch;const go=()=>chapterCard(Q.ch,()=>buildStep(Q));if(prev&&CUTS[prev])cutThen(prev,go);else go();return}buildStep(Q)}
 function nextStep(){fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){board();return}runStep()}
