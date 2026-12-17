@@ -55,6 +55,25 @@ setTimeout(()=>playCut(PAGES,{title:true,done:startGame}),reduce?0:1750)}
 $('desk').onclick=openFile;
 let steps=[];
 function makeSteps(P,title){const st=[];P.forEach((pg,pi)=>{if(pi)st.push({turn:pi});pg.forEach((pn,i)=>st.push({pi,i}));st.push({over:pi})});if(title)st.push({title:1});return st}
+
+/* 12-17 선생님: 얇은 종이를 넘기듯 — 페이지를 세로 띠 24개로 잘라 띠마다 조금씩 더 굽혀(중첩 3D) 휘어지며 넘어감 */
+function curl(pg,ms,done){const host=pg.parentNode,W=pg.offsetWidth,H=pg.offsetHeight,N=24,w=W/N;
+const root=document.createElement('div');root.className='curl';root.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;perspective:1800px;perspective-origin:20% 50%;z-index:6;pointer-events:none`;
+const cast=document.createElement('div');cast.style.cssText=`position:absolute;left:0;top:0;height:${H}px;width:${W}px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28) 85%,rgba(0,0,0,0));opacity:0;transform-origin:0 50%`;root.appendChild(cast);
+let par=root;const S=[];
+for(let i=0;i<N;i++){const st=document.createElement('div');st.style.cssText=`position:absolute;left:${i?w:0}px;top:0;width:${w+.6}px;height:${H}px;transform-style:preserve-3d;transform-origin:0 50%`;
+const f=document.createElement('div');f.style.cssText='position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden';
+const c=pg.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('gone','focus','off');c.style.cssText=`position:absolute;left:${-i*w}px;top:0;width:${W}px;height:${H}px;transform:none;transition:none;visibility:visible;opacity:1`;f.appendChild(c);
+const fs=document.createElement('div');fs.style.cssText='position:absolute;inset:0;background:#10141B;opacity:0';f.appendChild(fs);
+const b=document.createElement('div');b.style.cssText='position:absolute;inset:0;background:linear-gradient(90deg,#E9E3D6,#F4F0E7);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden';
+const bs=document.createElement('div');bs.style.cssText='position:absolute;inset:0;background:#10141B;opacity:0';b.appendChild(bs);
+st.append(f,b);par.appendChild(st);par=st;S.push({st,fs,bs})}
+host.appendChild(root);pg.style.visibility='hidden';
+const t0=performance.now(),ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,BM=70;
+const tick=now=>{const p=Math.min(1,(now-t0)/ms),e=ez(Math.max(0,(p-.14)/.86)),A=150*e,bend=BM*Math.sin(Math.PI*Math.min(1,p*1.45));let phi=0;
+S.forEach((o,i)=>{const d=i===0?A:bend*2*i/(N*(N-1));phi+=d;o.st.style.transform=`rotateY(${d.toFixed(2)}deg)`;const c=Math.cos(phi*Math.PI/180),k=(1-Math.abs(c));o.fs.style.opacity=(k*.5).toFixed(3);o.bs.style.opacity=(k*.35+.05).toFixed(3)});
+cast.style.opacity=(Math.sin(Math.PI*e)*.9).toFixed(3);root.style.opacity=p>.85?((1-p)/.15).toFixed(3):'1';cast.style.transform=`scaleX(${(1-e*.98).toFixed(3)})`;
+if(p<1)requestAnimationFrame(tick);else{root.remove();pg.style.transition='none';pg.classList.add('gone');pg.style.opacity='0';pg.style.visibility='';done&&done()}};requestAnimationFrame(tick)}
 function playCut(P,o){CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');mode='book';si=-1;step()}
 function finishCut(){const d=CUT.done;CUT.done=null;if(mode!=='book'||!d)return;mode='';voStop();d()}
 /* 화면 바꿈: 돋보기 모양 원이 닫혔다가(아이리스 아웃) 새 장면에서 열림(아이리스 인). 움직임 줄이기면 짧은 페이드 */
@@ -69,7 +88,7 @@ function dots(){prog.innerHTML=steps.filter(s=>s.i!==undefined).map(()=>'<i></i>
 function mark(){let n=0;steps.slice(0,si+1).forEach(s=>{if(s.i!==undefined)n++});[...prog.children].forEach((d,k)=>d.classList.toggle('on',k<n))}
 function step(){si++;if(si>=steps.length){finishCut();return}
 const s=steps[si];
-if(s.turn!==undefined){pages[s.turn-1].classList.remove('focus');pages[s.turn-1].classList.add('gone');sfxPage();pages[s.turn].classList.remove('off');focus(null);setTimeout(step,reduce?0:1000);return}
+if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else curl(pg,1050,()=>setTimeout(step,80));return}
 if(s.title){$('ttlL').innerHTML=speed(640,360,260,120,'rgba(241,238,230,.5)').replace('class="lines"','class="lines" style="opacity:1;transform:none"');$('ttl').classList.add('on');speak('첫 번째 사건, 시작!');sfxIn();next.textContent='활동 시작 ▶';return}
 if(s.over!==undefined){pages[s.over].classList.remove('focus');focus(null);next.textContent=s.over<CUT.pages.length-1?'다음 쪽 ▶':(CUT.title?'다음 ▶':'계속 ▶');mark();return}
 const pn=CUT.pages[s.pi][s.i];pages[s.pi].classList.add('focus');CUT.pages[s.pi].forEach(q=>q.el.classList.remove('cur'));pn.el.classList.add('on','cur');

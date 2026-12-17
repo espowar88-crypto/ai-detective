@@ -152,3 +152,5 @@ body.rm .fr{transition:none}
 @keyframes tabp{0%{transform:translateX(0)}60%{transform:translateX(46px) scale(1.08)}100%{transform:translateX(28px)}}
 body.rm .chap .fold,body.rm .chap .paper,body.rm .chap .tabs6 i.cur{animation:none}
 body.rm .chap .tabs6 i.cur{transform:translateX(28px)}
+
+.curl *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
