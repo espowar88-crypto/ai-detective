@@ -127,3 +127,28 @@ body.rm .fr{transition:none}
 .chap .tabs6 i.done svg{width:24px;height:24px;margin-left:auto;align-self:center}
 .chap .tabs6 i.cur{transform:translateX(28px);box-shadow:5px 5px 0 #000}
 @keyframes tabin{from{transform:translateX(0)}}
+
+/* 12-17 장 표지 F: 탭이 사건 파일 폴더로 커지고 종이에 타자기 (선생님 확정) */
+.chap .fold{position:absolute;left:430px;top:12px;width:760px;height:462px;transform-origin:0 0;animation:fgrow .7s cubic-bezier(.3,1.25,.5,1) .25s both}
+.chap .fold svg.bk,.chap .fold svg.fr{position:absolute;left:0;top:0;width:760px;height:462px;overflow:visible}
+.chap .fold .bk{z-index:1}.chap .fold .fr{z-index:3;pointer-events:none}
+.chap .ftab{position:absolute;z-index:1;left:36px;top:6px;font:400 26px 'Black Han Sans';color:#10141B;width:200px;text-align:center}
+.chap .pclip{position:absolute;z-index:2;left:0;top:-60px;width:760px;height:520px;overflow:hidden}
+.chap .paper{position:absolute;left:58px;top:100px;width:644px;height:330px;background:#F6F3EC;border:4px solid #10141B;border-radius:4px;background-image:repeating-linear-gradient(transparent 0 55px,#DCD5C6 55px 57px);background-position:0 18px;animation:fpap .55s cubic-bezier(.3,1.35,.5,1) .95s both}
+.chap .paper .clip{position:absolute;left:50%;top:-34px;width:96px;height:64px;margin-left:-48px}
+.chap .cpn{position:absolute;left:44px;top:30px;font:700 40px 'CF Type';color:#B07F1E;letter-spacing:.04em;filter:url(#ink);-webkit-text-stroke:1.1px currentColor;paint-order:stroke fill}
+.chap .cpt{position:absolute;left:0;right:0;top:78px;text-align:center;font:400 128px/1.1 'Black Han Sans';color:#2B3A55}
+.chap .cpt .hl{position:relative;display:inline-block;isolation:isolate;font-style:normal}
+.chap .cpt .hl:before{content:'';position:absolute;left:-16px;right:-16px;bottom:.1em;height:.36em;background:#D9A43A;opacity:.8;transform:skew(-8deg) scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.3,1);z-index:-1;border-radius:6px}
+.chap .cpt .hl.go:before{transform:skew(-8deg) scaleX(1)}
+.chap .cpt span{display:inline-block;white-space:pre;opacity:0;transform:translateY(-12px)}
+.chap .cpt span.on{opacity:1;transform:none;transition:transform .14s cubic-bezier(.3,1.8,.5,1),opacity .05s}
+.chap .cps{position:absolute;left:0;right:0;top:248px;text-align:center;font:700 42px 'CF Type';color:#1F2B42;letter-spacing:.01em;white-space:nowrap;filter:url(#ink);-webkit-text-stroke:1.3px currentColor;paint-order:stroke fill}
+.chap .caret{display:inline-block;width:4px;height:.85em;background:#2B3A55;vertical-align:-0.08em;margin-left:2px;animation:cblink .5s steps(1) infinite}
+@keyframes cblink{50%{opacity:0}}
+@keyframes fgrow{0%{transform:translate(var(--gx),var(--gy)) scale(.34,.13);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes fpap{from{transform:translateY(200px)}to{transform:none}}
+.chap .tabs6 i.cur{animation:tabp .55s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes tabp{0%{transform:translateX(0)}60%{transform:translateX(46px) scale(1.08)}100%{transform:translateX(28px)}}
+body.rm .chap .fold,body.rm .chap .paper,body.rm .chap .tabs6 i.cur{animation:none}
+body.rm .chap .tabs6 i.cur{transform:translateX(28px)}

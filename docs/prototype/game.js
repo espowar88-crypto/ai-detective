@@ -149,7 +149,23 @@ tts(t,v,nxt);setTimeout(nxt,600+t.length*170/(S.rate/.75))};go()}
 let fi=0,cur=null,chShown=0;
 function startGame(){mode='game';voStop();show('game');buildAAC();fi=0;chShown=0;NOTES=[];runStep()}
 function setQ(text){$('qtext').textContent=text;speak(text)}
-function chapterCard(n,cb){const P=$('play');P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i class="${k<n?'done':k===n?'cur':''}"><b>${k}장</b>${CHAP[k]}${k<n?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#F1EEE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>`).join('')}</div><div class="n">${n}장</div><div class="t">${CHAP[n]}</div></div>`;$('actTag').textContent=`${n}장 · ${CHAP[n]}`;$('qtext').textContent='';sfxIn();speak(`${n}장, ${CHAP[n]}`);setTimeout(cb,reduce?700:2300)}
+const CHLINE={1:'하늘이 이야기를 들어 보자.',2:'돋보기로 살펴보자.',3:'이 문자, 도장을 찍어 볼까?',4:'따르릉! 누구 전화지?',5:'찾은 것을 보고하자.',6:'단서를 이어 보자.'};
+let chT=[];
+function chapterCard(n,cb){chT.forEach(clearTimeout);chT=[];const P=$('play'),t=CHAP[n],ln=CHLINE[n],nn=`제${n}장`,at=(ms,f)=>chT.push(setTimeout(f,reduce?0:ms));
+P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i class="${k<n?'done':k===n?'cur':''}"><b>${k}장</b>${CHAP[k]}${k<n?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#F1EEE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>`).join('')}</div><div class="fold" style="--gx:-358px;--gy:${34+(n-1)*69-12}px"><svg class="bk" viewBox="0 0 760 462"><defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.1" fill="#9C7426" opacity=".45"/></pattern></defs><path d="M30 58V22q0-16 16-16h170q14 0 20 12l14 30q5 10 18 10H742q14 0 14 14V446q0 12-12 12H16q-12 0-12-12V72q0-14 14-14Z" fill="#D9A95A" stroke="#10141B" stroke-width="7" stroke-linejoin="round"/><path d="M18 70H740" stroke="#B8893F" stroke-width="5" opacity=".6"/></svg>
+<div class="ftab">사건 No.01</div><div class="pclip"><div class="paper"><svg class="clip" viewBox="0 0 96 64"><path d="M14 30h68l-8 30H22Z" fill="#2B3A55" stroke="#10141B" stroke-width="4" stroke-linejoin="round"/><path d="M30 30V12q0-8 8-8h20q8 0 8 8v18" fill="none" stroke="#C9D1DB" stroke-width="6"/><path d="M30 30V12q0-8 8-8h20q8 0 8 8v18" fill="none" stroke="#10141B" stroke-width="2"/></svg>
+<div class="cpn"><span id="cfn"></span><i class="caret" id="cc1"></i></div><div class="cpt" style="font-size:${t.length>4?108:128}px"><i class="hl" id="chl">${[...t].map(c=>`<span>${c}</span>`).join('')}</i></div><div class="cps"><span id="cfs"></span><i class="caret" id="cc3" style="display:none"></i></div></div></div>
+<svg class="fr" viewBox="0 0 760 462"><path d="M4 372L756 352V446q0 12-12 12H16q-12 0-12-12Z" fill="#E7BC6C" stroke="#10141B" stroke-width="7" stroke-linejoin="round"/><path d="M420 362L756 353V446q0 12-12 12H520Z" fill="url(#ht)"/><path d="M24 392L380 383" stroke="#F6DFA6" stroke-width="6" stroke-linecap="round"/></svg></div></div>`;
+$('actTag').textContent=`${n}장 · ${t}`;$('qtext').textContent='';const q=s=>document.getElementById(s);
+if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq([`${n}장, ${t}`,ln]);chT.push(setTimeout(cb,2600));return}
+at(200,sfxWhoosh);at(950,()=>noise(.3,2200,700,.07,1));
+let t0=1500;[...nn].forEach((c,i)=>at(t0+i*130,()=>{if(!q('cfn'))return;q('cfn').textContent+=c;noise(.03,3000,2000,.05,3)}));
+t0+=nn.length*130+250;at(t0,()=>{if(!q('cc1'))return;q('cc1').style.display='none';speakSeq([`${n}장, ${t}`,ln])});
+[...t].forEach((c,i)=>at(t0+i*170,()=>{const e=P.querySelectorAll('#chl span')[i];if(!e)return;e.classList.add('on');if(c!==' ')noise(.035,2400,1600,.07,3)}));
+t0+=t.length*170+120;at(t0,()=>{if(!q('chl'))return;q('chl').classList.add('go');noise(.4,900,2500,.05,1)});
+t0+=600;at(t0,()=>{if(q('cc3'))q('cc3').style.display='inline-block'});
+[...ln].forEach((c,i)=>at(t0+i*70,()=>{if(!q('cfs'))return;q('cfs').textContent+=c;if(c!==' '&&i%2===0)noise(.025,3000,2000,.04,3)}));
+t0+=ln.length*70;at(t0+600,()=>{if(q('cc3'))q('cc3').style.display='none'});at(t0+1500,cb)}
 function runStep(){const Q=FLOW[fi];say(null);$('nextBtn').style.display='none';
 if(Q.ch!==chShown){const prev=chShown;chShown=Q.ch;const go=()=>chapterCard(Q.ch,()=>buildStep(Q));if(prev&&CUTS[prev])cutThen(prev,go);else go();return}buildStep(Q)}
 function nextStep(){fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){board();return}runStep()}

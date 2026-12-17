@@ -137,6 +137,31 @@ body.rm .fr{transition:none}
 .chap .tabs6 i.cur{transform:translateX(28px);box-shadow:5px 5px 0 #000}
 @keyframes tabin{from{transform:translateX(0)}}
 
+/* 12-17 장 표지 F: 탭이 사건 파일 폴더로 커지고 종이에 타자기 (선생님 확정) */
+.chap .fold{position:absolute;left:430px;top:12px;width:760px;height:462px;transform-origin:0 0;animation:fgrow .7s cubic-bezier(.3,1.25,.5,1) .25s both}
+.chap .fold svg.bk,.chap .fold svg.fr{position:absolute;left:0;top:0;width:760px;height:462px;overflow:visible}
+.chap .fold .bk{z-index:1}.chap .fold .fr{z-index:3;pointer-events:none}
+.chap .ftab{position:absolute;z-index:1;left:36px;top:6px;font:400 26px 'Black Han Sans';color:#10141B;width:200px;text-align:center}
+.chap .pclip{position:absolute;z-index:2;left:0;top:-60px;width:760px;height:520px;overflow:hidden}
+.chap .paper{position:absolute;left:58px;top:100px;width:644px;height:330px;background:#F6F3EC;border:4px solid #10141B;border-radius:4px;background-image:repeating-linear-gradient(transparent 0 55px,#DCD5C6 55px 57px);background-position:0 18px;animation:fpap .55s cubic-bezier(.3,1.35,.5,1) .95s both}
+.chap .paper .clip{position:absolute;left:50%;top:-34px;width:96px;height:64px;margin-left:-48px}
+.chap .cpn{position:absolute;left:44px;top:30px;font:700 40px 'CF Type';color:#B07F1E;letter-spacing:.04em;filter:url(#ink);-webkit-text-stroke:1.1px currentColor;paint-order:stroke fill}
+.chap .cpt{position:absolute;left:0;right:0;top:78px;text-align:center;font:400 128px/1.1 'Black Han Sans';color:#2B3A55}
+.chap .cpt .hl{position:relative;display:inline-block;isolation:isolate;font-style:normal}
+.chap .cpt .hl:before{content:'';position:absolute;left:-16px;right:-16px;bottom:.1em;height:.36em;background:#D9A43A;opacity:.8;transform:skew(-8deg) scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.3,1);z-index:-1;border-radius:6px}
+.chap .cpt .hl.go:before{transform:skew(-8deg) scaleX(1)}
+.chap .cpt span{display:inline-block;white-space:pre;opacity:0;transform:translateY(-12px)}
+.chap .cpt span.on{opacity:1;transform:none;transition:transform .14s cubic-bezier(.3,1.8,.5,1),opacity .05s}
+.chap .cps{position:absolute;left:0;right:0;top:248px;text-align:center;font:700 42px 'CF Type';color:#1F2B42;letter-spacing:.01em;white-space:nowrap;filter:url(#ink);-webkit-text-stroke:1.3px currentColor;paint-order:stroke fill}
+.chap .caret{display:inline-block;width:4px;height:.85em;background:#2B3A55;vertical-align:-0.08em;margin-left:2px;animation:cblink .5s steps(1) infinite}
+@keyframes cblink{50%{opacity:0}}
+@keyframes fgrow{0%{transform:translate(var(--gx),var(--gy)) scale(.34,.13);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes fpap{from{transform:translateY(200px)}to{transform:none}}
+.chap .tabs6 i.cur{animation:tabp .55s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes tabp{0%{transform:translateX(0)}60%{transform:translateX(46px) scale(1.08)}100%{transform:translateX(28px)}}
+body.rm .chap .fold,body.rm .chap .paper,body.rm .chap .tabs6 i.cur{animation:none}
+body.rm .chap .tabs6 i.cur{transform:translateX(28px)}
+
 html,body{margin:0;background:#10141B;overflow:hidden;height:100%}
 body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 body{text-wrap:pretty}.bub,.vbub p,.cbub,.hbub,.ch,.why,.sg span,.pol .cp,#qtext,#sayB{text-wrap:balance}
@@ -684,7 +709,23 @@ tts(t,v,nxt);setTimeout(nxt,600+t.length*170/(S.rate/.75))};go()}
 let fi=0,cur=null,chShown=0;
 function startGame(){mode='game';voStop();show('game');buildAAC();fi=0;chShown=0;NOTES=[];runStep()}
 function setQ(text){$('qtext').textContent=text;speak(text)}
-function chapterCard(n,cb){const P=$('play');P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i class="${k<n?'done':k===n?'cur':''}"><b>${k}장</b>${CHAP[k]}${k<n?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#F1EEE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>`).join('')}</div><div class="n">${n}장</div><div class="t">${CHAP[n]}</div></div>`;$('actTag').textContent=`${n}장 · ${CHAP[n]}`;$('qtext').textContent='';sfxIn();speak(`${n}장, ${CHAP[n]}`);setTimeout(cb,reduce?700:2300)}
+const CHLINE={1:'하늘이 이야기를 들어 보자.',2:'돋보기로 살펴보자.',3:'이 문자, 도장을 찍어 볼까?',4:'따르릉! 누구 전화지?',5:'찾은 것을 보고하자.',6:'단서를 이어 보자.'};
+let chT=[];
+function chapterCard(n,cb){chT.forEach(clearTimeout);chT=[];const P=$('play'),t=CHAP[n],ln=CHLINE[n],nn=`제${n}장`,at=(ms,f)=>chT.push(setTimeout(f,reduce?0:ms));
+P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i class="${k<n?'done':k===n?'cur':''}"><b>${k}장</b>${CHAP[k]}${k<n?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#F1EEE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>`).join('')}</div><div class="fold" style="--gx:-358px;--gy:${34+(n-1)*69-12}px"><svg class="bk" viewBox="0 0 760 462"><defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.1" fill="#9C7426" opacity=".45"/></pattern></defs><path d="M30 58V22q0-16 16-16h170q14 0 20 12l14 30q5 10 18 10H742q14 0 14 14V446q0 12-12 12H16q-12 0-12-12V72q0-14 14-14Z" fill="#D9A95A" stroke="#10141B" stroke-width="7" stroke-linejoin="round"/><path d="M18 70H740" stroke="#B8893F" stroke-width="5" opacity=".6"/></svg>
+<div class="ftab">사건 No.01</div><div class="pclip"><div class="paper"><svg class="clip" viewBox="0 0 96 64"><path d="M14 30h68l-8 30H22Z" fill="#2B3A55" stroke="#10141B" stroke-width="4" stroke-linejoin="round"/><path d="M30 30V12q0-8 8-8h20q8 0 8 8v18" fill="none" stroke="#C9D1DB" stroke-width="6"/><path d="M30 30V12q0-8 8-8h20q8 0 8 8v18" fill="none" stroke="#10141B" stroke-width="2"/></svg>
+<div class="cpn"><span id="cfn"></span><i class="caret" id="cc1"></i></div><div class="cpt" style="font-size:${t.length>4?108:128}px"><i class="hl" id="chl">${[...t].map(c=>`<span>${c}</span>`).join('')}</i></div><div class="cps"><span id="cfs"></span><i class="caret" id="cc3" style="display:none"></i></div></div></div>
+<svg class="fr" viewBox="0 0 760 462"><path d="M4 372L756 352V446q0 12-12 12H16q-12 0-12-12Z" fill="#E7BC6C" stroke="#10141B" stroke-width="7" stroke-linejoin="round"/><path d="M420 362L756 353V446q0 12-12 12H520Z" fill="url(#ht)"/><path d="M24 392L380 383" stroke="#F6DFA6" stroke-width="6" stroke-linecap="round"/></svg></div></div>`;
+$('actTag').textContent=`${n}장 · ${t}`;$('qtext').textContent='';const q=s=>document.getElementById(s);
+if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq([`${n}장, ${t}`,ln]);chT.push(setTimeout(cb,2600));return}
+at(200,sfxWhoosh);at(950,()=>noise(.3,2200,700,.07,1));
+let t0=1500;[...nn].forEach((c,i)=>at(t0+i*130,()=>{if(!q('cfn'))return;q('cfn').textContent+=c;noise(.03,3000,2000,.05,3)}));
+t0+=nn.length*130+250;at(t0,()=>{if(!q('cc1'))return;q('cc1').style.display='none';speakSeq([`${n}장, ${t}`,ln])});
+[...t].forEach((c,i)=>at(t0+i*170,()=>{const e=P.querySelectorAll('#chl span')[i];if(!e)return;e.classList.add('on');if(c!==' ')noise(.035,2400,1600,.07,3)}));
+t0+=t.length*170+120;at(t0,()=>{if(!q('chl'))return;q('chl').classList.add('go');noise(.4,900,2500,.05,1)});
+t0+=600;at(t0,()=>{if(q('cc3'))q('cc3').style.display='inline-block'});
+[...ln].forEach((c,i)=>at(t0+i*70,()=>{if(!q('cfs'))return;q('cfs').textContent+=c;if(c!==' '&&i%2===0)noise(.025,3000,2000,.04,3)}));
+t0+=ln.length*70;at(t0+600,()=>{if(q('cc3'))q('cc3').style.display='none'});at(t0+1500,cb)}
 function runStep(){const Q=FLOW[fi];say(null);$('nextBtn').style.display='none';
 if(Q.ch!==chShown){const prev=chShown;chShown=Q.ch;const go=()=>chapterCard(Q.ch,()=>buildStep(Q));if(prev&&CUTS[prev])cutThen(prev,go);else go();return}buildStep(Q)}
 function nextStep(){fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){board();return}runStep()}
