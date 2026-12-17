@@ -1,0 +1,188 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Narrator = 안내, Grandma = 할머니
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Narrator: 여기는 탐정 사무소예요. 오늘은 어떤 사건이 찾아올까요?
+
+Narrator: 어제 오후, 준호는 혼자 거실에서 숙제를 하고 있었어요.
+
+Narrator: 따르릉, 휴대폰이 울렸어요. 처음 보는 번호예요.
+
+Narrator: 엄마랑 똑같은 목소리였어요.
+
+Narrator: 준호가 머뭇거리는 사이, 전화가 뚝 끊겼어요.
+
+Narrator: 저녁이 되어 엄마가 집에 왔어요.
+
+Narrator: 그리고 오늘, 준호가 사무소 문을 두드렸어요.
+
+Narrator: 세 번째 사건, 수상한 엄마의 전화.
+
+Narrator: 1장. 준호 이야기를 들어 보자.
+
+Narrator: 2장. 목소리 흉내 기계를 움직여 보자.
+
+Narrator: 3장. 우리만 아는 암호를 만들자.
+
+Narrator: 4장. 따르릉! 엄마 전화?
+
+Narrator: 5장. 연락을 하나씩 살펴보자.
+
+Narrator: 6장. 반장님께 보고하자.
+
+Narrator: 탐정은 수상한 사건을 풀어 주는 사람이에요.
+
+Narrator: 준호에게 무엇을 물어볼까요? 카드를 눌러 보세요.
+
+Narrator: 무슨 전화였어?
+
+Narrator: 뭘 달래?
+
+Narrator: 불러 줬어?
+
+Narrator: 누구 번호였어?
+
+Narrator: 준호 이야기를 수첩에 적었어요.
+
+Narrator: 마이크 버튼을 눌러 목소리를 넣어 보세요.
+
+Narrator: 목소리가 들어갔어요. 이제 문장 카드를 넣어 보세요.
+
+Narrator: 나는 바나나 백 개를 먹었어.
+
+Narrator: 오늘 숙제는 없어!
+
+Narrator: 탐정은 사실 고양이야.
+
+Narrator: 나는 춤추는 로봇이야.
+
+Narrator: 다이얼을 돌려 다른 목소리로 바꿔 보세요.
+
+Narrator: 회색 물음표 카드가 남았어요. 넣어 볼까요?
+
+Narrator: 엄마 목소리가 들리면 어떻게 해요?
+
+Narrator: 확인해요
+
+Narrator: 진짜예요
+
+Narrator: 목소리를 더 잘 들어 봐요
+
+Narrator: 기계가 목소리를 배우려면 무엇이 필요해요?
+
+Narrator: 짧은 목소리
+
+Narrator: 생일
+
+Narrator: 강아지
+
+Narrator: 기계는 누구 목소리로든 아무 말이나 했어요.
+
+Narrator: 가족 암호는 세 가지가 맞아야 해요.
+
+Narrator: 가족만 알아요.
+
+Narrator: 인터넷에 올리지 않았어요.
+
+Narrator: 기억하기 쉬워요.
+
+Narrator: 어떤 암호가 좋을까요?
+
+Narrator: 강아지 이름
+
+Narrator: 내 생일
+
+Narrator: 노란 펭귄
+
+Narrator: 내 이름
+
+Narrator: 가족만 아는 암호를 골랐어요.
+
+Narrator: 준호 휴대폰이 울려요. 처음 보는 번호예요.
+
+Narrator: 잠깐! 먼저 할 일이 있어요.
+
+Narrator: 엄마 목소리가 무엇을 달래요?
+
+Narrator: 인증번호 문자
+
+Narrator: 숙제 공책
+
+Narrator: 간식
+
+Narrator: 우산
+
+Narrator: 진짜 엄마인지 어떻게 확인할까요? 열쇠를 골라 보세요.
+
+Narrator: 가족 암호 묻기
+
+Narrator: 끊고 다시 걸기
+
+Narrator: 어른에게 묻기
+
+Narrator: 목소리 듣고 판단
+
+Narrator: 시키는 대로 하기
+
+Narrator: 전화를 끊고, 연락처에 저장된 엄마 번호로 걸어요.
+
+Narrator: 엄마 목소리가 번호를 달라고 했어요. 저장된 번호로 걸어 진짜 엄마를 찾았어요.
+
+Narrator: 준호 휴대폰에 온 연락이에요.
+
+Narrator: 달라는 연락에는 열쇠, 괜찮은 연락에는 괜찮아요 도장을 찍어요.
+
+Narrator: 확인 열쇠
+
+Narrator: 괜찮아요
+
+Grandma: 준호야, 할머니다. 밥은 먹었니?
+
+Grandma: 주말에 놀러 오렴. 할머니가 맛있는 거 해 줄게.
+
+Narrator: 학교 알림장이에요. 내일은 체육복을 입고 와요.
+
+Narrator: 달라는 연락에는 열쇠를 썼어요.
+
+Narrator: 가짜 연락을 하나씩 눌러 가운데에 이어 보세요.
+
+Narrator: 엄마 목소리 전화
+
+Narrator: 엄마 메신저
+
+Narrator: 이모 영상통화
+
+Narrator: 같은 새 번호
+
+Narrator: 번호 달래요
+
+Narrator: 비밀번호 달래요
+
+Narrator: 카드 달래요
+
+Narrator: 번호, 비밀번호, 카드는 누구에게도 안 줘요.
+
+Narrator: 우리 집 확인 약속 카드를 완성해요.
+
+Narrator: 달라고 하면 멈추고 주지 않아요.
+
+Narrator: 저장된 번호로 다시 걸어요.
+
+Narrator: 가족 암호를 물어봐요.
+
+Narrator: 그날 저녁, 준호네 식탁.
+
+Narrator: 며칠 뒤, 엄마에게서 전화가 왔어요.
+
+Narrator: 엄마는 웃으며 암호를 맞혔어요.
+
+Narrator: 다시 탐정 사무소.
+
+Narrator: 확인 열쇠 배지를 받았어요.
+
+Narrator: 선생님 시간이에요.
+
+Narrator: 세 번째 사건 파일

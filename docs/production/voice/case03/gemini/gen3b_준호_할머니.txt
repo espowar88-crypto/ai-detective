@@ -1,0 +1,50 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Junho = 준호, Grandma = 할머니
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Junho: 어... 그게...
+
+Junho: 엄마 목소리였는데, 엄마가 아니래요!
+
+Junho: 엄마 목소리였어요. 엄마 폰이 고장 났대요.
+
+Junho: 제 폰에 문자로 온 번호를 불러 달래요.
+
+Junho: 아니요. 머뭇거리는데 전화가 끊겼어요.
+
+Junho: 처음 보는 번호였어요.
+
+Junho: 나는 바나나 백 개를 먹었어.
+
+Junho: 오늘 숙제는 없어!
+
+Junho: 탐정은 사실 고양이야.
+
+Junho: 나는 춤추는 로봇이야.
+
+Junho: 제 목소리예요! 저는 그런 말 안 했어요!
+
+Junho: 이거... 그때 그 목소리예요!
+
+Junho: 우리 집 진짜 암호는 집에 가서 정할래요. 쉿!
+
+Junho: 잠깐만요.
+
+Junho: 엄마, 우리 집 암호가 뭐예요?
+
+Junho: 반장님, 엄마 목소리 전화가 왔어요.
+
+Junho: 진짜 엄마였어요!
+
+Grandma: 준호야, 할머니다. 밥은 먹었니?
+
+Grandma: 주말에 놀러 오렴. 할머니가 맛있는 거 해 줄게.
+
+Junho: 좋아요! 우리 암호는... 쉿!
+
+Junho: 엄마, 우리 집 암호는요?
+
+Junho: 고마워요! 이제 달라는 연락이 오면 꼭 확인할게요.

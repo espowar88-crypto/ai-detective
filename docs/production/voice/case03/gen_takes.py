@@ -185,3 +185,40 @@ for k,v in by.items():
     with open(os.path.join(OUT,k.replace('.mp3','.txt')),'w',encoding='utf-8') as f: f.write('\n\n'.join(v)+'\n')
 for k in sorted(by): print(k, len(by[k]), sum(len(x) for x in by[k]))
 print('total', len(rows))
+
+# ---- Google AI Studio 2인 생성 묶음 (생성 횟수 최소화) ----
+GEM = os.path.join(OUT, 'gemini')
+os.makedirs(GEM, exist_ok=True)
+LABEL = {'nar':'Narrator','chf':'Chief','deta':'Sherlock','detb':'Bora','jun':'Junho','mom':'Mom','gma':'Grandma','aunt':'Aunt'}
+GROUPS = [
+ ('gen1_설록_보라', ['deta','detb']),
+ ('gen2_엄마_이모', ['mom','aunt']),
+ ('gen3_준호_반장님', ['jun','chf']),
+ ('gen4_안내_할머니', ['nar','gma']),
+ ('gen3b_준호_할머니', ['jun','gma']),  # 안내·반장님을 다른 도구로 만들 때만
+]
+STYLE = ("Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, "
+         "warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. "
+         "Leave a pause of about one second between lines. Do not read the speaker names aloud.")
+# 문장 목록을 (who, id, text) 순서로 다시 펼친다
+flat = []
+cnt2 = {}
+for who,text,scene,d in L:
+    cnt2[who]=cnt2.get(who,0)+1
+    base=f"c03_{pref[who]}{cnt2[who]:03d}"
+    if who=='det':
+        flat.append(('deta',base+'a',text,scene,d)); flat.append(('detb',base+'b',text,scene,d))
+    else:
+        flat.append((who,base,text,scene,d))
+gmap=[]
+for name, spk in GROUPS:
+    lines=[x for x in flat if x[0] in spk]
+    with open(os.path.join(GEM, name+'.txt'),'w',encoding='utf-8') as f:
+        f.write('# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)\n'+STYLE+'\n\n# 화자 설정: '+
+                ', '.join(f"{LABEL[s]} = {TAKES[s][1]}" for s in spk)+'\n\n# 대본 (아래를 본문 칸에 붙여 넣기)\n\n')
+        f.write('\n\n'.join(f"{LABEL[w]}: {t}" for w,i,t,sc,d in lines)+'\n')
+    for n,(w,i,t,sc,d) in enumerate(lines,1):
+        gmap.append((name+'.wav',n,LABEL[w],i,t,'사건 No.03 '+sc,d))
+    print(name, len(lines), sum(len(x[2]) for x in lines))
+with open(os.path.join(GEM,'gemini-map.csv'),'w',encoding='utf-8-sig',newline='') as f:
+    w=csv.writer(f); w.writerow(['생성묶음','순서','화자','파일이름','문장','장면','연기 디렉션']); w.writerows(gmap)
