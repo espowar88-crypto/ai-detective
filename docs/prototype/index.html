@@ -636,18 +636,9 @@ ${sbox(40,376,200,'이상하면 멈추고,<br>내 정보는 지키고,<br>모르
 /* ===== 상태 ===== */
 const $=id=>document.getElementById(id);
 const S={level:'가',rate:.75,sound:true,log:[],help:0,startedAt:null};
-/* 빠르게 모드(12-17 선생님 요청): 미리 보기용. 기다림·연출을 3배 빠르게, 녹음 음성은 1.8배.
-   setTimeout·performance.now·requestAnimationFrame 시각과 CSS 애니메이션 재생 속도를 함께 바꿔 장면 순서는 그대로 둔다 */
-const FASTK=3,VFAST=1.8;S.fast=localStorage.getItem('casefile-fast')==='1';
-(()=>{const rST=window.setTimeout.bind(window),rNow=performance.now.bind(performance),rRAF=window.requestAnimationFrame.bind(window);
-let b0=rNow(),v0=b0;const k=()=>S.fast?FASTK:1;
-const vnow=()=>v0+(rNow()-b0)*k();
-window.__fastRebase=()=>{v0=vnow();b0=rNow()};
-performance.now=vnow;
-window.setTimeout=(f,d,...a)=>rST(f,(+d||0)/k(),...a);
-window.requestAnimationFrame=cb=>rRAF(()=>cb(vnow()));
-setInterval(()=>{if(!document.getAnimations)return;const r=k();document.getAnimations().forEach(a=>{if(a.playbackRate!==r)a.playbackRate=r})},60)})();
-function setFast(v){window.__fastRebase();S.fast=v;localStorage.setItem('casefile-fast',v?'1':'0');document.body.classList.toggle('fast',v)}
+/* 빠르게 모드(12-17 선생님): 미리 보기용. 음성이 끝나기를 기다리지 않고 바로 다음으로 넘어갈 수 있다(속도는 그대로) */
+S.fast=localStorage.getItem('casefile-fast')==='1';
+function setFast(v){S.fast=v;if(v)cutWait(false);localStorage.setItem('casefile-fast',v?'1':'0');document.body.classList.toggle('fast',v)}
 let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setReduce(v){reduce=v;document.body.classList.toggle('rm',v)}
 setReduce(reduce);
@@ -661,12 +652,12 @@ const VO={"누구와함께사건을풀까요?": {"*": "c01_nar001"}, "설록탐�
 function voFile(t){const e=VO[voKey(t)];if(!e)return null;const id=e[typeof H!=='undefined'?H:'hero']||e['*']||e.hero;return id?'voice/'+id+'.mp3':null}
 function voSplit(t){const ps=String(t).split(/(?<=[.!?])\s+/).filter(Boolean),out=[];let i=0;
  while(i<ps.length){let ok=false;for(let j=ps.length;j>i;j--){const f=voFile(ps.slice(i,j).join(' '));if(f){out.push(f);i=j;ok=true;break}}if(!ok)return null}return out}
-let VA=null,VQ=0;const vRate=()=>(S.rate<.8?.92:S.rate<.95?1:1.1)*(S.fast?VFAST:1);
+let VA=null,VQ=0;const vRate=()=>S.rate<.8?.92:S.rate<.95?1:1.1;
 function voStop(){VQ++;if(VA){try{VA.pause()}catch(e){}VA=null}try{speechSynthesis.cancel()}catch(e){}}
 function voPlay(files,onEnd){const q=++VQ;let k=0;const nx=()=>{if(q!==VQ)return;if(k>=files.length){onEnd&&onEnd();return}const a=new Audio(files[k++]);VA=a;a.playbackRate=vRate();a.onended=()=>setTimeout(nx,120);a.onerror=nx;a.play().catch(nx)};nx()}
-function tts(t,v,onEnd){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=Math.min(2,S.rate*((v&&v.rate)||1)*(S.fast?VFAST:1));if(v&&v.pitch)u.pitch=v.pitch;if(onEnd){u.onend=onEnd;u.onerror=onEnd}speechSynthesis.speak(u)}catch(e){onEnd&&onEnd()}}
-function speak(t,onEnd){if(!t){onEnd&&onEnd();return}voStop();let done=false;const fin=()=>{if(done)return;done=true;onEnd&&onEnd()};
- const fs=voSplit(String(t).replace(/^하늘:\s*/,''));if(fs)voPlay(fs,fin);else tts(t,null,onEnd?fin:null);
+function tts(t,v,onEnd){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=S.rate*((v&&v.rate)||1);if(v&&v.pitch)u.pitch=v.pitch;if(onEnd){u.onend=onEnd;u.onerror=onEnd}speechSynthesis.speak(u)}catch(e){onEnd&&onEnd()}}
+function speak(t,onEnd){if(!t){onEnd&&onEnd();return}voStop();let done=false,q0=-1;const fin=()=>{if(done)return;done=true;if(S.fast&&q0!==VQ)return;onEnd&&onEnd()};
+ const fs=voSplit(String(t).replace(/^하늘:\s*/,''));if(fs)voPlay(fs,fin);else tts(t,null,onEnd?fin:null);q0=VQ;
  if(onEnd)setTimeout(fin,(fs?2500*fs.length:900+String(t).length*230/(S.rate/.75))+1500)}
 /* 효과음 두 가지(등장·정답)만, 파일 없이 */
 let AC=null;function tone(fs,dur){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*dur);g.gain.linearRampToValueAtTime(.12,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*dur+dur*1.6);o.connect(g).connect(AC.destination);o.start(t+i*dur);o.stop(t+i*dur+dur*1.8)})}catch(e){}}
@@ -790,9 +781,9 @@ const pn=CUT.pages[s.pi][s.i];pages[s.pi].classList.add('focus');CUT.pages[s.pi]
 pn.el.querySelectorAll('.fx:not(.sp)').forEach(f=>{f.classList.add('sp');f.innerHTML=[...f.textContent].map((c,k)=>`<span style="--i:${k}">${c===' '?'&nbsp;':c}</span>`).join('')});
 pn.fr.setAttribute('opacity','1');pn.fr.classList.add('on');focus(pn.poly,40);sfxWhoosh();if(pn.el.querySelector('.bub,.sbx'))setTimeout(sfxPop,380);next.textContent='다음 ▶';cutWait(true);mark();speak(pn.line,()=>cutWait(false))}
 /* 12-17 선생님: 대사가 다 끝나야 다음으로 넘어감 */
-let cutBusy=false;function cutWait(v){cutBusy=v;next.classList.toggle('wait',v)}
-next.onclick=e=>{e.stopPropagation();if(!cutBusy)step()};
-$('book').onclick=()=>{if(mode==='book'&&!cutBusy)step()};
+let cutBusy=false;function cutWait(v){cutBusy=v&&!S.fast;v=cutBusy;next.classList.toggle('wait',v)}
+next.onclick=e=>{e.stopPropagation();if(!cutBusy){if(S.fast)voStop();step()}};
+$('book').onclick=()=>{if(mode==='book'&&!cutBusy){if(S.fast)voStop();step()}};
 $('skip').onclick=e=>{e.stopPropagation();cutWait(false);finishCut()};
 
 /* ===== 사건 No.01: 6개 장으로 이어지는 이야기 ===== */
@@ -886,7 +877,7 @@ t0+=ln.length*70;at(t0+150,sfxBell);at(t0+600,()=>{if(q('cc3'))q('cc3').style.di
 function chGo(cb){const b=$('nextBtn');b.textContent='시작 ▶';b.style.display='block';b.onclick=()=>{b.onclick=nextStep;b.textContent='다음 ▶';b.style.display='none';chT.forEach(clearTimeout);chT=[];cb()}}
 function runStep(){const Q=FLOW[fi];say(null);$('nextBtn').style.display='none';
 if(Q.ch!==chShown){const prev=chShown;chShown=Q.ch;const go=()=>chapterCard(Q.ch,()=>buildStep(Q));if(prev&&CC[prev])cutThen(prev,go);else go();return}buildStep(Q)}
-function nextStep(){fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){CASE===1?board():finish2();return}runStep()}
+function nextStep(){if(S.fast)voStop();fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){CASE===1?board():finish2();return}runStep()}
 function phoneHTML(m,x,y,clueIdx,show){return `<div class="phone" style="left:${x}px;top:${y}px"><div class="scr2"><div class="pwho"><i></i>${m.who}</div><div class="bb">${m.lines.map((l,i)=>`<span data-i="${i}" class="${show&&clueIdx.includes(i)?'clue':''}">${l}</span>`).join('<br>')}</div><img class="stampMark" id="stampMark" alt=""></div></div>`}
 function buildStep(Q){const lv=S.level,P=$('play');P.innerHTML='';sfxIn();$('actTag').textContent=`${Q.ch}장 · ${CHAP[Q.ch]}`;
 cur={Q,wrong:[],help:false,first:null,done:false,taps:0};
@@ -972,7 +963,7 @@ if(Q.call===1)P.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(cur.done)re
 else setTimeout(()=>$('nextBtn').style.display='block',reduce?0:1200)}
 function buildVoice(Q,lv,P){const c=CALLS[Q.call];$('qtext').textContent=Q.ask;
 P.innerHTML=phoneCall(c,'통화 중 · 스피커')+`<img class="shd" src="art/${Q.call===2?'scam_officer':'scam_courier'}.webp" alt=""><div class="vbub" id="vbub"></div><img class="hn3" src="art/${Q.call===2?'friend_uneasy':'friend_listen'}.webp" alt=""><button class="btnS" id="replay">다시 듣기</button>`;
-const play=()=>{$('vbub').innerHTML='';speakSeq(c.lines,c.voice,(k,t)=>{$('vbub').insertAdjacentHTML('beforeend',`<p>${t}</p>`)},()=>{if(!cur.done){cur.done=true;$('nextBtn').style.display='block'}})};
+const play=()=>{$('vbub').innerHTML='';speakSeq(c.lines,c.voice,(k,t)=>{$('vbub').insertAdjacentHTML('beforeend',`<p>${t}</p>`)},()=>{if(!cur.done){cur.done=true;$('nextBtn').style.display='block'}});if(S.fast)$('nextBtn').style.display='block'};
 $('replay').onclick=play;setTimeout(play,reduce?0:500)}
 function buildSignals(Q,lv,P){const list=lv==='다'?SIGNALS.filter(s=>s.sig||s.id===0):SIGNALS;
 const pos=[[24,10],[652,10],[24,120],[652,120],[338,230]];
@@ -985,7 +976,7 @@ P.querySelectorAll('.sg').forEach(b=>b.onclick=()=>{if(cur.done)return;const s=S
 cur.hint=()=>{const b=[...P.querySelectorAll('.sg')].find(x=>SIGNALS.find(s=>s.id===+x.dataset.v).sig&&!x.classList.contains('ok'));if(b)b.classList.add('hint')}}
 function buildChief(Q,lv,P){$('qtext').textContent=Q.ask;
 P.innerHTML=`<img class="chf" src="art/chief_explain.webp" alt=""><div class="cbub" id="cbub"></div><img class="hn4" src="art/friend_relief.webp" alt="">`;
-speakSeq(Q.lines,{pitch:.9,rate:1},(k,t)=>{$('cbub').insertAdjacentHTML('beforeend',`<p>${t}</p>`)},()=>{if(!cur.done){cur.done=true;$('nextBtn').style.display='block'}})}
+speakSeq(Q.lines,{pitch:.9,rate:1},(k,t)=>{$('cbub').insertAdjacentHTML('beforeend',`<p>${t}</p>`)},()=>{if(!cur.done){cur.done=true;$('nextBtn').style.display='block'}});if(S.fast)$('nextBtn').style.display='block'}
 
 /* ===== 채점하는 장면(첫 시도 기준) ===== */
 function okWhy(){const P=$('play');P.querySelectorAll('.ch').forEach(b=>b.style.visibility='hidden');
@@ -1410,7 +1401,7 @@ cur.hint=()=>{const b=[...P.querySelectorAll('.sg')].find(x=>DMSIG.find(s=>s.id=
 /* 협박 쪽지 뒤 세 카드: 보내지 않아요 → 지우지 않아요 → 어른에게 */
 B2.three=(Q,lv,P)=>{Q.say=false;$('qtext').textContent='무서운 쪽지가 오면?';const cards=[['ic2_giftcard','보내지 않아요','x'],['ic2_chat_lock','지우지 않아요',''],['symbol_show_adult','어른에게','']];
 P.innerHTML=cards.map((c,k)=>`<div class="scard3" id="sc${k}" style="left:${90+k*380}px"><div class="ic">${pic(c[0])}${c[2]?'<svg class="xx" viewBox="0 0 100 100"><path d="M18 18l64 64M82 18L18 82" stroke="#C8554B" stroke-width="12" stroke-linecap="round"/></svg>':''}</div><b>${c[1]}</b>${k<2?'<i class="arr"></i>':''}</div>`).join('');
-const seq=['보내지 않아요','지우지 않아요','어른에게'];seq.forEach((t,k)=>setTimeout(()=>{$('sc'+k).classList.add('on');sfxIn();speak(t)},reduce?k*100:400+k*1700));
+const seq=['보내지 않아요','지우지 않아요','어른에게'];seq.forEach((t,k)=>setTimeout(()=>{$('sc'+k).classList.add('on');sfxIn();speak(t)},reduce?k*100:400+k*1700));if(S.fast)$('nextBtn').style.display='block';
 setTimeout(()=>{cur.done=true;S.log.push({key:'5장 세 카드',info:true});$('nextBtn').style.display='block'},reduce?400:5600)};
 /* 6장: 빨간 칸을 반장님께 가져가기(누르기 → 반장님 누르기) */
 B2.confess=(Q,lv,P)=>{const reds=slotsFor(lv).filter(s=>BD[s.id]&&BD[s.id].includes('taken')).map(s=>s.id);
@@ -1420,7 +1411,7 @@ P.querySelectorAll('#bd2 .slot').forEach(b=>b.onclick=()=>{const k=b.dataset.s;s
  if(!left.has(k)){if(BD[k]==='lock')return;cur.taps++;say('chief','여기는 아까 가렸지?');return}P.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=k});
 $('chiefb').onclick=()=>{if(!sel){say('thinking','먼저 빨간 칸을 눌러요.');return}const k=sel;sel=null;left.delete(k);cur.taps++;setSlot(k,'lock');sfxPin();
  if(left.size===0){cur.done=true;$('dao6').src=art('dao_happy');S.log.push({key:'털어놓기',info:true,taps:cur.taps,help:cur.help});
-  speak('사실은… 이름이랑 학교를 말했어요.',()=>{say('chief','말해 줘서 고마워.');setTimeout(()=>{say('chief','알려 준 건 되돌릴 수 없지만, 어른이랑 같이 지키면 돼.');sfxOk();$('nextBtn').style.display='block'},reduce?300:2600)})}
+  if(S.fast)$('nextBtn').style.display='block';speak('사실은… 이름이랑 학교를 말했어요.',()=>{say('chief','말해 줘서 고마워.');setTimeout(()=>{say('chief','알려 준 건 되돌릴 수 없지만, 어른이랑 같이 지키면 돼.');sfxOk();$('nextBtn').style.display='block'},reduce?300:2600)})}
  else say('chief','고마워. 또 있니?')};
 cur.hint=()=>{const k=[...left][0];if(k)$('sl_'+k).classList.add('hint')}};
 function finish2(){say(null);save(false);$('actTag').textContent='사건 해결';$('qtext').textContent='사건 No.02 해결!';cutThen('end',result)}

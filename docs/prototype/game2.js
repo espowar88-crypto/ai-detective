@@ -260,7 +260,7 @@ cur.hint=()=>{const b=[...P.querySelectorAll('.sg')].find(x=>DMSIG.find(s=>s.id=
 /* 협박 쪽지 뒤 세 카드: 보내지 않아요 → 지우지 않아요 → 어른에게 */
 B2.three=(Q,lv,P)=>{Q.say=false;$('qtext').textContent='무서운 쪽지가 오면?';const cards=[['ic2_giftcard','보내지 않아요','x'],['ic2_chat_lock','지우지 않아요',''],['symbol_show_adult','어른에게','']];
 P.innerHTML=cards.map((c,k)=>`<div class="scard3" id="sc${k}" style="left:${90+k*380}px"><div class="ic">${pic(c[0])}${c[2]?'<svg class="xx" viewBox="0 0 100 100"><path d="M18 18l64 64M82 18L18 82" stroke="#C8554B" stroke-width="12" stroke-linecap="round"/></svg>':''}</div><b>${c[1]}</b>${k<2?'<i class="arr"></i>':''}</div>`).join('');
-const seq=['보내지 않아요','지우지 않아요','어른에게'];seq.forEach((t,k)=>setTimeout(()=>{$('sc'+k).classList.add('on');sfxIn();speak(t)},reduce?k*100:400+k*1700));
+const seq=['보내지 않아요','지우지 않아요','어른에게'];seq.forEach((t,k)=>setTimeout(()=>{$('sc'+k).classList.add('on');sfxIn();speak(t)},reduce?k*100:400+k*1700));if(S.fast)$('nextBtn').style.display='block';
 setTimeout(()=>{cur.done=true;S.log.push({key:'5장 세 카드',info:true});$('nextBtn').style.display='block'},reduce?400:5600)};
 /* 6장: 빨간 칸을 반장님께 가져가기(누르기 → 반장님 누르기) */
 B2.confess=(Q,lv,P)=>{const reds=slotsFor(lv).filter(s=>BD[s.id]&&BD[s.id].includes('taken')).map(s=>s.id);
@@ -270,7 +270,7 @@ P.querySelectorAll('#bd2 .slot').forEach(b=>b.onclick=()=>{const k=b.dataset.s;s
  if(!left.has(k)){if(BD[k]==='lock')return;cur.taps++;say('chief','여기는 아까 가렸지?');return}P.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=k});
 $('chiefb').onclick=()=>{if(!sel){say('thinking','먼저 빨간 칸을 눌러요.');return}const k=sel;sel=null;left.delete(k);cur.taps++;setSlot(k,'lock');sfxPin();
  if(left.size===0){cur.done=true;$('dao6').src=art('dao_happy');S.log.push({key:'털어놓기',info:true,taps:cur.taps,help:cur.help});
-  speak('사실은… 이름이랑 학교를 말했어요.',()=>{say('chief','말해 줘서 고마워.');setTimeout(()=>{say('chief','알려 준 건 되돌릴 수 없지만, 어른이랑 같이 지키면 돼.');sfxOk();$('nextBtn').style.display='block'},reduce?300:2600)})}
+  if(S.fast)$('nextBtn').style.display='block';speak('사실은… 이름이랑 학교를 말했어요.',()=>{say('chief','말해 줘서 고마워.');setTimeout(()=>{say('chief','알려 준 건 되돌릴 수 없지만, 어른이랑 같이 지키면 돼.');sfxOk();$('nextBtn').style.display='block'},reduce?300:2600)})}
  else say('chief','고마워. 또 있니?')};
 cur.hint=()=>{const k=[...left][0];if(k)$('sl_'+k).classList.add('hint')}};
 function finish2(){say(null);save(false);$('actTag').textContent='사건 해결';$('qtext').textContent='사건 No.02 해결!';cutThen('end',result)}
