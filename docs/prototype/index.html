@@ -129,6 +129,13 @@ body.rm .fr{transition:none}
 .mph .vd.bad{border-color:#C8554B}.mph .vd.good{border-color:#5E8C61}
 .spol.xs{width:112px;padding:6px 6px 4px;font-size:17px}.spol.xs img{width:100px;height:66px}
 .mph .vd.bad{right:auto;left:-22px;transform:rotate(-6deg)}
+/* 12-17 선생님: 장 탭이 왼쪽 끝에 붙어 안 보임 → 화면 안으로 */
+.chap .tabs6{left:44px;top:34px;gap:10px}
+.chap .tabs6 i{width:auto;min-width:220px;padding:10px 18px;border:3px solid #000;border-radius:14px;font-size:26px;white-space:nowrap;transform:none;color:#E8ECF1}
+.chap .tabs6 i.done{transform:none;background:#5E8C61}
+.chap .tabs6 i.done svg{width:24px;height:24px;margin-left:auto;align-self:center}
+.chap .tabs6 i.cur{transform:translateX(28px);box-shadow:5px 5px 0 #000}
+@keyframes tabin{from{transform:translateX(0)}}
 
 html,body{margin:0;background:#10141B;overflow:hidden;height:100%}
 body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
@@ -677,7 +684,7 @@ tts(t,v,nxt);setTimeout(nxt,600+t.length*170/(S.rate/.75))};go()}
 let fi=0,cur=null,chShown=0;
 function startGame(){mode='game';voStop();show('game');buildAAC();fi=0;chShown=0;NOTES=[];runStep()}
 function setQ(text){$('qtext').textContent=text;speak(text)}
-function chapterCard(n,cb){const P=$('play');P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i class="${k<n?'done':k===n?'cur':''}"><b>${k}장</b>${CHAP[k]}</i>`).join('')}</div><div class="n">${n}장</div><div class="t">${CHAP[n]}</div></div>`;$('actTag').textContent=`${n}장 · ${CHAP[n]}`;$('qtext').textContent='';sfxIn();speak(`${n}장, ${CHAP[n]}`);setTimeout(cb,reduce?700:2300)}
+function chapterCard(n,cb){const P=$('play');P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i class="${k<n?'done':k===n?'cur':''}"><b>${k}장</b>${CHAP[k]}${k<n?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#F1EEE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i>`).join('')}</div><div class="n">${n}장</div><div class="t">${CHAP[n]}</div></div>`;$('actTag').textContent=`${n}장 · ${CHAP[n]}`;$('qtext').textContent='';sfxIn();speak(`${n}장, ${CHAP[n]}`);setTimeout(cb,reduce?700:2300)}
 function runStep(){const Q=FLOW[fi];say(null);$('nextBtn').style.display='none';
 if(Q.ch!==chShown){const prev=chShown;chShown=Q.ch;const go=()=>chapterCard(Q.ch,()=>buildStep(Q));if(prev&&CUTS[prev])cutThen(prev,go);else go();return}buildStep(Q)}
 function nextStep(){fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){board();return}runStep()}
@@ -735,7 +742,7 @@ ${SPOTS.map(s=>`<div class="spot ${lv==='다'?'glow':''}" id="sp_${s.id}" style=
 <img class="hs" id="hs" src="${hero('search')}" alt="">`;
 const ph=$('sph'),dark=$('dark'),lens=$('lens'),found=new Set();let pos=[310,225],drag=false,start=null,inLens=false,moved=0;
 /* 볼록렌즈 돋보기(12-17): 지름 260, 렌즈 안 1.35배 확대 + 가운데가 부푼 휨. 움직임 줄이기면 휨은 빼고 확대만 */
-const LR=130,LIR=LR-12,ZM=1.35,zoom=$('zoom'),cnt=$('cnt');lensMap(LIR*2);document.querySelector('#sph .bulge').style.filter=reduce?'none':'url(#bulge)';
+const LR=130,LIR=LR-12,ZM=1.2,zoom=$('zoom'),cnt=$('cnt');/* 12-17 선생님: 굴절 빼고 1.2배 확대만 */
 const sync=()=>{zoom.innerHTML=cnt.innerHTML.replace(/ id="[^"]*"/g,'')};sync();
 const put=(p,anim)=>{pos=p;lens.style.transition='none';lens.style.left=(p[0]-LR)+'px';lens.style.top=(p[1]-LR)+'px';dark.style.setProperty('--mx',p[0]+'px');dark.style.setProperty('--my',p[1]+'px');
  zoom.style.transformOrigin=`${p[0]}px ${p[1]}px`;zoom.style.transform=`translate(${-(p[0]-LIR)}px,${-(p[1]-LIR)}px) scale(${ZM})`};
