@@ -154,3 +154,13 @@ body.rm .chap .fold,body.rm .chap .paper,body.rm .chap .tabs6 i.cur{animation:no
 body.rm .chap .tabs6 i.cur{transform:translateX(28px)}
 
 .curl *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+
+/* 12-17 누르는 느낌: 그림자 쪽으로 내려가고 그림자가 줄어듦 */
+button,.ch,.pol,.sg,.part,.card,.tLv{transition:transform .07s ease-out,box-shadow .07s ease-out,filter .07s}
+.press{transform:translate(4px,5px) scale(.97)!important;filter:brightness(.93)}
+.btnY.press,#next.press,#skip.press,.ch.press,.tabs6 i.press{box-shadow:2px 2px 0 #000!important}
+body.rm .press{transform:none!important;filter:brightness(.88)}
+#bar button.press,.who button.press,.nums button.press{box-shadow:1px 1px 0 #000!important}
+#next.wait{opacity:.45;filter:grayscale(.6);cursor:default}#next.wait.press{transform:none!important}
+#next:not(.wait){animation:nready .35s ease-out}@keyframes nready{50%{transform:scale(1.08)}}
+body.rm #next:not(.wait){animation:none}
