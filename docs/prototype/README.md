@@ -5,6 +5,7 @@
 - 온라인 보기: 선생님 아티팩트 「케이스 파일 시험판」(링크는 PR 본문)
 - 로컬 보기: `python3 -m http.server`를 저장소 맨 위에서 띄우고 `/docs/prototype/` 열기. `art/`, `voice/`는 `game/assets/`를 가리키는 링크다.
 - 다시 만들기: 이 폴더에서 `python3 build.py` → `index.html`
+- 이어받기·자동 검사 방법은 `docs/HANDOFF.md`, 검사 스크립트는 `tools/`
 
 | 파일 | 내용 |
 |---|---|

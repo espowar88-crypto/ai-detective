@@ -28,6 +28,9 @@
 ## M3 다음 사건
 | 할 일 | 담당 | 상태 |
 |---|---|---|
-| 사건 No.02 기획안 (Claude Doc, 선생님 확인 대기) | Claude | 끝 |
+| 사건 No.02 기획·시험판·녹음 232개·학습지 (`docs/cases/case-02.md`) | Claude | PR |
+| 사건 No.02 보충 녹음 80개 (`docs/production/voice/takes2/`) | 선생님(생성)·Claude(정리) | 할 일 |
+| 사건 No.03 기획안 (`docs/cases/case-03.md`) | Claude | 끝(남은 결정 4개) |
+| 사건 No.03 그림·음성 목록, 시험판, 학습지 (`docs/HANDOFF.md` 4절) | Claude | 할 일 |
 | 사건 No.01 여는 컷신 고치기(도입만, 10컷 유지) | Claude | 기획 확인 대기 |
 | 하늘이 새 모습 그림(시트 3장) | 선생님 | 할 일 |
