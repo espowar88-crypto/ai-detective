@@ -289,14 +289,14 @@ B2.promise3=(Q,lv,P)=>{Q.say=false;hideNext();const all=[['symbol_stop','달라�
 function finish3(){say(null);save(false);$('actTag').textContent='사건 해결';$('qtext').textContent='사건 No.03 해결!';cutThen('end',result3)}
 function result3(){hideNext();$('qtext').textContent='오늘 지킨 것';
  $('play').innerHTML=`<div class="center" style="position:absolute;inset:0"><div class="badges"><div><img src="art/badge_check.webp" alt="">확인했어요</div><div><img src="art/badge_stop.webp" alt="">멈췄어요</div><div><img src="art/badge_protect.webp" alt="">안 줬어요</div><div><img src="art/badge_ask.webp" alt="">어른에게</div></div>
- <div style="display:flex;gap:30px;align-items:center"><button class="btnY" id="tTime">선생님 시간 ▶</button><button class="btnW" id="again3" style="font-size:34px;padding:12px 30px">처음 화면으로</button></div></div>`;
+ <div style="display:flex;gap:30px;align-items:center"><button class="btnY" id="tTime">선생님 시간 ▶</button><button class="btnW" id="again3" style="font-size:34px;padding:12px 30px">처음 화면으로</button>${wsA('wsEnd3','학습지 받기',3)}</div></div>`;
  speak('확인 열쇠 배지를 받았어요.');sfxFanfare();
  if(!reduce){const bz=document.createElement('div');bz.className='burst';bz.innerHTML=Array.from({length:22},(_,k)=>`<i style="--a:${k*360/22}deg;--d:${180+(k%3)*70}px;--c:${['#D9A43A','#F1EEE6','#C8554B','#4A6FA5'][k%4]}"></i>`).join('');$('play').appendChild(bz)}
  $('again3').onclick=reset;$('tTime').onclick=teacherTime}
 /* 선생님 시간: 음성 버튼 없음. 선생님이 직접 말한다 */
 function teacherTime(){voStop();$('qtext').textContent='선생님 시간';sp3('nar','선생님 시간이에요.');
  $('play').innerHTML=`<div class="tcard"><h2>선생님 시간</h2><p>“사실 이 게임 속 목소리도 AI로 만들었어요. 반장님 목소리도, 엄마 목소리도요.”</p><p>“그래서 오늘 배운 게 중요해요. 목소리가 진짜 같아도, 달라고 하면 확인!”</p>
- <small>선생님이 직접 말해 주세요. 반 분위기에 따라 넘어가도 괜찮아요.</small><div style="margin-top:14px"><button class="btnY" id="again4" style="font-size:34px;padding:10px 30px">처음 화면으로</button></div></div>`;$('again4').onclick=reset}
+ <small>선생님이 직접 말해 주세요. 반 분위기에 따라 넘어가도 괜찮아요.</small><div style="margin-top:14px"><button class="btnY" id="again4" style="font-size:34px;padding:10px 30px">처음 화면으로</button> ${wsA('wsEnd4','학습지 받기',3)}</div></div>`;$('again4').onclick=reset}
 
 /* ===== No.03 컷신 ===== */
 const LIV=`<img src="${art('bg_jun_living')}" onerror="this.remove()" style="left:0;top:0;width:1280px;height:720px;object-fit:cover">`;
