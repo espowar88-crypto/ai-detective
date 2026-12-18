@@ -71,15 +71,15 @@ body.rm .c4card{transition:none}
 /* ===== 흐름 ===== */
 function mkCase4(){const pick=o=>Object.assign({type:'pick3'},o);
 const flow=[
- {ch:1,type:'talk3',key:'1장 인사',left:'both_door',right:'chief_hello',lines:[['nar','탐정은 수상한 사건을 풀어 주는 사람이에요.'],['nar','반장님은 탐정 사무소의 어른이에요. 어려운 일이 생기면 함께 생각해 줘요.'],['det','어서 와. 무슨 일인지 말해 줄래?']],ask:'탐정 이야기를 들어 봐요.'},
+ {ch:1,type:'talk3',key:'1장 인사',left:'both_door',right:'chief_hello',lines:[['nar','탐정은 수상한 사건을 풀어 주는 사람이에요.'],['nar','반장님은 탐정 사무소의 어른이에요. 어려운 일이 생기면 함께 생각해 줘요.'],['chf','어서 오너라, 얘들아. 무슨 일인지 말해 보렴.']],ask:'탐정 이야기를 들어 봐요.'},
  {ch:1,type:'ask',key:'1장',ask:'카드를 눌러서 물어봐요.'},
- {ch:1,type:'talk3',key:'1장 반장님',skip:['다'],left:'min_confess',right:'chief_listen',lines:[['chf','말해 줘서 고마워, 민재야. 같이 해결하자.']],ask:'반장님 이야기를 들어 봐요.'},
- {ch:2,type:'talk3',key:'2장 허락',left:'min_sorry',right:'minmom_phone',lines:[['chf','민재야, 엄마께 전화해서 통장을 같이 봐도 되는지 여쭤보자.'],['mmom','그럼요. 반장님이랑 같이 봐도 돼, 민재야.'],['nar','남의 휴대폰은 허락을 받고 봐요.']],ask:'반장님 이야기를 들어 봐요.'},
- {ch:2,type:'bank4',id:'2장 통장',ask:'민재 통장에서 민재가 하지 않은 일을 찾아봐요.'},
+ {ch:1,type:'talk3',key:'1장 반장님',skip:['다'],left:'min_confess',right:'chief_listen',lines:[['chf','말해 줘서 고맙구나, 민재야. 같이 해결해 보자꾸나.']],ask:'반장님 이야기를 들어 봐요.'},
+ {ch:2,type:'talk3',key:'2장 허락',left:'min_sorry',right:'minmom_phone',lines:[['chf','민재야, 엄마께 전화해서 통장을 같이 봐도 되는지 여쭤보자꾸나.'],['mmom','그럼요. 반장님이랑 같이 봐도 돼, 민재야.'],['nar','남의 휴대폰은 허락을 받고 봐요.']],ask:'반장님 이야기를 들어 봐요.'},
+ {ch:2,type:'bank4',id:'2장 통장',ask:'민재 통장에서 민재가 모르는 일을 찾아봐요.'},
  {ch:2,type:'call4',key:'2장 은행 전화'},
  {ch:2,type:'order4',id:'2장 순서',set:'steps',ask:'일어난 순서대로 사진 카드를 놓아 보자.'},
  pick({ch:2,id:'2장 왜',ask:'범인은 왜 민재 카드가 필요했을까요?',ans:'whyCaught',pool:{'다':['whyCaught','whyFriend'],'나':['whyCaught','whyFriend','whyPretty'],'가':['whyCaught','whyFriend','whyPretty']},
-  ok:[['chf','맞아. 범인은 자기 카드를 쓰면 바로 잡혀. 그래서 남의 카드를 빌리는 거야.'],['chf','할머니 일은 은행과 경찰이 지금 살펴보고 있어. 민재가 말해 줘서 빨리 알 수 있었어.']],
+  ok:[['chf','그렇지. 범인은 자기 카드를 쓰면 바로 잡힌단다. 그래서 남의 카드를 빌리는 거지.'],['chf','할머니 일은 은행과 경찰이 지금 살펴보고 있단다. 민재가 말해 줘서 빨리 알 수 있었지.']],
   wrong:{whyFriend:'친해서 빌린 게 아니야. 범인은 자기 카드를 안 썼어.',whyPretty:'카드 모양은 상관없어. 범인은 자기 카드를 안 썼어.'}}),
  {ch:3,type:'sort4',id:'3장 나누기',ask:'빌려줘도 되는 물건은 바구니에, 빌려주면 안 되는 물건은 비밀 상자에 넣어요.'},
  {ch:4,type:'msg4',key:'4장 메시지1',m:1},
@@ -90,14 +90,14 @@ const flow=[
  {ch:4,type:'opt4',id:'4장 답장',ask:'어떻게 답장할까요?',ans:'rNo',pool:{'다':['rNo','rThink'],'나':['rNo','rThink'],'가':['rNo','rThink','rFriend']},
   ok:[['nae','안 빌려줘요. 어른께 말할게요.'],['dp','에이, 치사하다.']],wrong:{rThink:'생각해 보는 사이에 또 부탁해. 바로 거절해요.',rFriend:'친구까지 위험해져. 다른 답장을 골라 봐요.'},after:'reply'},
  {ch:4,type:'opt4',id:'4장 지우기',ask:'이 대화는 어떻게 할까요?',ans:'dShow',pool:{'다':['dShow'],'나':['dShow','dDel'],'가':['dShow','dDel']},
-  ok:[['chf','거절 잘했어. 대화는 지우지 말자. 증거야.']],wrong:{dDel:'지우면 증거가 없어져. 어른에게 보여 줘요.'},after:'show'},
- {ch:5,type:'talk3',key:'5장 민재',left:'min_sorry',right:'chief_listen',lines:[['chf','이번에는 민재 차례야. 이미 빌려줬으면 어떻게 하면 될까?']],ask:'반장님 이야기를 들어 봐요.'},
+  ok:[['chf','거절 잘했구나. 대화는 지우지 말거라. 증거란다.']],wrong:{dDel:'지우면 증거가 없어져. 어른에게 보여 줘요.'},after:'show'},
+ {ch:5,type:'talk3',key:'5장 민재',left:'min_sorry',right:'chief_listen',lines:[['chf','이번에는 민재 차례란다. 이미 빌려줬다면 어떻게 하면 좋을까?']],ask:'반장님 이야기를 들어 봐요.'},
  {ch:5,type:'order4',id:'5장 순서',set:'undo',ask:'민재가 할 일을 순서대로 놓아 봐요.'},
- {ch:6,type:'talk3',key:'6장 보고',left:'dp_silhouette',right:'chief_explain',lines:[['chf','경찰에서 연락이 왔어. 딥페이커가 잡혔대.'],['chf','그런데 같은 조직이 한 일이 더 있었어. 이 역할표를 보자.']],ask:'반장님 이야기를 들어 봐요.'},
+ {ch:6,type:'talk3',key:'6장 보고',left:'dp_silhouette',right:'chief_explain',lines:[['chf','경찰에서 연락이 왔단다. 딥페이커가 잡혔다는구나.'],['chf','그런데 같은 조직이 한 일이 더 있었단다. 이 역할표를 보자꾸나.']],ask:'반장님 이야기를 들어 봐요.'},
  {ch:6,type:'org4',id:'6장 역할표',ask:'증거 카드를 맞는 칸에 놓아 봐요.'},
  pick({ch:6,id:'6장 결론',skip:['다','나'],ask:'네 사건의 범인은 어떤 사이일까요?',ans:'cSame',pool:{'가':['cSame','cDiff']},
   ok:[['det','하늘이, 다온이, 준호 사건이 모두 같은 조직이었어!']],wrong:{cDiff:'실이 모두 한곳으로 모였어. 다시 볼까?'}}),
- {ch:6,type:'talk3',key:'6장 결론',left:'dp_silhouette',right:'chief_explain',lines:[['chf','범인들은 일을 나눠서 해. 그런데 마지막에는 꼭 누군가의 카드가 있어야 돈을 가져갈 수 있어.'],['chf','우리가 빌려주지 않으면 거기서 막혀.'],['chf','게임 속 형이 누군지는 아무도 몰랐어. 닉네임만 보고는 알 수 없어.']],ask:'반장님 이야기를 들어 봐요.'},
+ {ch:6,type:'talk3',key:'6장 결론',left:'dp_silhouette',right:'chief_explain',lines:[['chf','범인들은 일을 나눠서 한단다. 그런데 마지막에는 꼭 누군가의 카드가 있어야 돈을 가져갈 수 있지.'],['chf','우리가 빌려주지 않으면 거기서 막힌단다.'],['chf','게임 속 형이 누군지는 아무도 몰랐지. 닉네임만 보고는 알 수 없단다.']],ask:'반장님 이야기를 들어 봐요.'},
  {ch:6,type:'habit4',key:'6장 약속',ask:'네 사건의 약속 카드를 모아요.'}];
 return {n:4,pages:PAGES4,cuts:CUTS4,flow,chap:{1:'의뢰 듣기',2:'통장 수사',3:'빌려줘도 될까',4:'또 온 부탁',5:'민재 돕기',6:'네 사건 정리'},
  chline:{1:'나래와 민재 이야기를 들어 보자.',2:'민재 통장을 살펴보자.',3:'빌려줘도 되는 물건은?',4:'띵동! 또 부탁이 왔다.',5:'민재를 도와주자.',6:'네 사건의 범인을 잡자.'},
@@ -116,11 +116,11 @@ B2.bank4=(Q,lv,P)=>{Q.say=false;hideNext();const found=new Set();let busy=false;
  P.innerHTML=`<div class="c4bank"><div class="hd">○○은행 <small>민재 통장 · 입출금</small></div><div class="c4stop" id="stp"><img src="art/symbol_secret_box.webp" alt="">거래 정지 · 사기 신고</div>
  ${LEDGER.map((r,k)=>`<button class="c4row${lv==='다'&&r.clue?' clue':''}" data-k="${k}"><span class="d">${r.d}</span><span class="t">${r.t}</span><span class="m ${r.in?'in':'out'}">${r.m}</span></button>`).join('')}</div>
  <img class="c3i" id="mj" src="${art('min_shocked')}" style="right:60px;top:0;height:220px" alt=""><div class="c3tb" id="tb" style="left:846px;right:16px;top:226px"></div>`;
- setQ3('민재가 하지 않은 일을 찾아요.',Q.ask);
+ setQ3('민재가 모르는 일을 찾아요.',Q.ask);
  const showClue=()=>P.querySelectorAll('.c4row').forEach(b=>{if(LEDGER[+b.dataset.k].clue)b.classList.add('clue')});
  P.querySelectorAll('.c4row').forEach(b=>b.onclick=()=>{if(busy||cur.done)return;const k=+b.dataset.k,r=LEDGER[k];cur.taps++;
   if(!r.clue){if(cur.first===null)cur.first=false;const nm=r.t;if(!cur.wrong.includes(nm))cur.wrong.push(nm);b.classList.add('no');
-   busy=true;seq3([['min','그건 제가 한 거예요.']],(w,t)=>tbSet('tb',w,t),()=>{busy=false});if(lv==='나')showClue();if(cur.wrong.length>=HINT_AT[lv])cur.hint();return}
+   busy=true;seq3([['min','그건 제가 아는 거예요.']],(w,t)=>tbSet('tb',w,t),()=>{busy=false});if(lv==='나')showClue();if(cur.wrong.length>=HINT_AT[lv])cur.hint();return}
   if(found.has(k)){speak(r.say);return}if(cur.first===null)cur.first=true;found.add(k);b.classList.add('ok');b.classList.remove('hint');b.insertAdjacentHTML('afterbegin',`<img class="mk" src="art/magnifier.webp" alt="">`);sfxOk();
   busy=true;seq3([['nar',r.say]],(w,t)=>tbSet('tb',w,t),()=>{busy=false;if(found.size<2)return;
    record();cur.done=true;if(lv==='가')showClue();$('mj').src=art('min_shocked');
@@ -135,7 +135,7 @@ B2.call4=(Q,lv,P)=>{Q.say=false;hideNext();
  <img class="c3i" src="${art('chief_listen')}" style="left:470px;top:0;height:280px" alt=""><img class="c3i" id="mj" src="${art('min_sorry')}" style="right:16px;top:20px;height:260px" alt="">
  <div class="c3tb" id="tb" style="left:470px;right:300px;top:290px"></div>`;
  $('qtext').textContent='반장님이 은행에 전화해요.';
- seq3([['chf','은행에 물어보자.']],(w,t)=>tbSet('tb',w,t),()=>{if(cur.Q!==Q)return;sfxPop();$('cst').textContent='통화 중 · 스피커';
+ seq3([['chf','은행에 물어보자꾸나.']],(w,t)=>tbSet('tb',w,t),()=>{if(cur.Q!==Q)return;sfxPop();$('cst').textContent='통화 중 · 스피커';
   seq3([['bnk','네, 은행입니다. 무엇을 도와드릴까요?'],['bnk','어떤 할머니께서 검찰이라는 전화를 받고, 이 통장으로 돈을 보내셨어요.'],['bnk','그리고 같은 날, 누군가 이 카드로 돈을 뽑아 갔어요.'],['bnk','할머니께서 신고하셔서 통장을 멈췄어요.'],['min','그럼... 딥페이커 형이...?']],
    (w,t)=>{tbSet('tb',w,t);if(w==='min')$('mj').src=art('min_shocked')},()=>infoDone(null))});
  if(S.fast)showNext()};
@@ -146,7 +146,7 @@ const ORD={steps:{all:[{id:'lend',img:'step_lend',w:'카드를 빌려줘요',t:'
   ok:[['det','범인은 민재 카드로 할머니 돈을 가져갔어.'],['min','그럼... 제 카드가 나쁜 일에 쓰인 거예요?']]},
  undo:{all:[{id:'tell',img:'symbol_show_adult',w:'어른에게 말해요',t:'숨기지 않고 어른에게 말해요.'},{id:'stop',img:'minmom_phone',w:'카드를 멈춰요',t:'어른과 함께 은행에 전화해서 카드를 멈춰요.'},{id:'keep',img:'ic2_chat_lock',w:'대화를 남겨요',t:'대화를 지우지 않아요.'},{id:'rep',img:'ic4_police',w:'112에 알려요',t:'어른과 함께 112에 알려요.'}],
   lv:{'다':['tell','stop'],'나':['tell','stop','keep'],'가':['tell','stop','keep','rep']},first:'첫 번째는 언제나 말하기예요.',
-  ok:[['mmom','민재야, 말해 줘서 고마워. 엄마랑 같이 은행 가자.'],['chf','민재가 나쁜 사람이 된 게 아니야. 속인 사람이 가장 나빠.'],['chf','지금 말한 건 정말 잘한 일이야.'],['min','고맙습니다. 이제 아무한테도 카드 안 빌려줄게요.']]}};
+  ok:[['mmom','민재야, 말해 줘서 고마워. 엄마랑 같이 은행 가자.'],['chf','민재가 나쁜 사람이 된 게 아니란다. 속인 사람이 가장 나쁘지.'],['chf','지금 말한 건 정말 잘한 일이란다.'],['min','고맙습니다. 이제 아무한테도 카드 안 빌려줄게요.']]}};
 B2.order4=(Q,lv,P)=>{Q.say=false;hideNext();const D=ORD[Q.set],ids=D.lv[lv],cards=ids.map(id=>D.all.find(c=>c.id===id)),n=cards.length;
  const w=n===4?280:300,gap=n===4?36:56,x0=(1280-(n*w+(n-1)*gap))/2,h=196,tray=shuffle(cards.map((c,k)=>k),n*13+5);let nx=0,busy=false;
  P.innerHTML=cards.map((c,k)=>`<div class="c4slot" style="left:${x0+k*(w+gap)}px;top:6px;width:${w}px;height:${h}px"><span class="n">${k+1}</span></div>`).join('')+
@@ -216,7 +216,7 @@ function bigStop(Q,lv,P){P.querySelectorAll('.c4res').forEach(e=>e.style.visibil
 /* 답장·지우기: 긴 보기는 가로 줄로 */
 B2.opt4=(Q,lv,P)=>{Q.say=false;hideNext();const ids=shuffle(Q.pool[lv],fi*5+2),n=ids.length,gap=20,h=n===1?200:n===2?170:136,top0=n===1?110:(466-(n*h+(n-1)*gap))/2;
  P.innerHTML=chat4HTML(lv)+ids.map((id,k)=>`<button class="c4opt" data-v="${id}" style="top:${top0+k*(h+gap)}px;height:${h}px">${pic(C[id].img)}<span>${C[id].w}</span></button>`).join('')+
-  `<div class="c3tb" id="tb" style="left:480px;right:24px;top:340px"></div>`;
+  `<div class="c3tb" id="tb" style="left:480px;right:260px;top:330px"></div>`;
  setQ3(Q.ask);if(lv==='다')P.querySelector(`.c4opt[data-v="${Q.ans}"]`).classList.add('clue');
  const ms=()=>$('cms');
  P.querySelectorAll('.c4opt').forEach(b=>b.onclick=()=>{if(cur.done)return;const v=b.dataset.v;cur.taps++;
@@ -270,7 +270,7 @@ function finish4(){say(null);save(false);$('actTag').textContent='사건 해결'
 function result4(){hideNext();$('qtext').textContent='오늘 지킨 것';
  $('play').innerHTML=`<div class="center" style="position:absolute;inset:0;gap:14px"><div style="display:flex;gap:40px;align-items:center"><div style="text-align:center;font:400 40px 'Black Han Sans';color:#F1EEE6"><img src="art/badge_nolend.webp" alt="" style="height:230px;display:block;margin:0 auto">빌려주지 않아요</div>
  <div class="c4cert"><h3>케이스 파일 수료증</h3><p>네 사건을 모두 해결했어요.</p><div class="bs"><img src="art/badge_stop.webp" alt=""><img src="art/badge_protect.webp" alt=""><img src="art/badge_check.webp" alt=""><img src="art/badge_nolend.webp" alt=""><img src="art/badge_ask.webp" alt=""></div></div></div>
- <button class="btnW" id="again5" style="font-size:34px;padding:12px 30px">처음 화면으로</button></div>`;
+ <div style="display:flex;gap:30px;align-items:center"><button class="btnW" id="again5" style="font-size:34px;padding:12px 30px">처음 화면으로</button>${wsA('wsEnd4','학습지 받기')}</div></div>`;
  sp3('nar','빌려주지 않아요 배지를 받았어요!',()=>sp3('nar','케이스 파일 네 사건을 모두 해결했어요. 수료증을 받아요!'));sfxFanfare();
  if(!reduce){const bz=document.createElement('div');bz.className='burst';bz.innerHTML=Array.from({length:22},(_,k)=>`<i style="--a:${k*360/22}deg;--d:${180+(k%3)*70}px;--c:${['#D9A43A','#F1EEE6','#C8554B','#4A6FA5'][k%4]}"></i>`).join('');$('play').appendChild(bz)}
  $('again5').onclick=reset}
@@ -307,13 +307,13 @@ const STEPROW=(x,y,list,hh)=>list.map((s,k)=>`<img src="art/${s}.webp" style="le
 const CUTS4={
 1:()=>two3({line:'나래와 민재 이야기를 수첩에 적었어요.',html:()=>`<div style="position:absolute;inset:0;${LINED}"></div><div class="cap" style="left:44px;top:40px;font-size:30px">나래와 민재 이야기를 수첩에 적었어요.</div>
 ${nrows(70,150,[['dp_avatar','딥페이커'],['ic4_card','카드 빌려 달래'],['ic4_money','2만 원 준대']].concat(S.level==='다'?[]:[['step_blocked','민재 카드 막힘']]),46,96)}`},
- {line:'카드를 빌리는데 왜 돈을 줄까? 민재 통장을 같이 살펴보자.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
+ {line:'카드를 빌리는데 왜 돈을 줄까? 민재 통장을 같이 살펴보자꾸나.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${hero('thinking')}" style="left:700px;top:330px;height:360px"><img src="art/chief_think.webp" style="left:1000px;top:300px;height:400px">
-${sbox(720,60,330,'카드를 빌리는데<br>왜 돈을 줄까?',32,'bl')}${sbox(990,170,250,'민재 통장을<br>같이 살펴보자.',30,'br')}`}),
+${sbox(720,60,330,'카드를 빌리는데<br>왜 돈을 줄까?',32,'bl')}${sbox(990,170,250,'민재 통장을<br>같이 살펴보자꾸나.',30,'br')}`}),
 2:()=>two3({line:'범인은 민재 카드로 할머니 돈을 가져갔어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
 <div class="cap" style="left:44px;top:40px;font-size:30px">범인은 민재 카드로<br>할머니 돈을 가져갔어요.</div>${STEPROW(50,200,['step_lend','step_send'],150)}${STEPROW(50,420,['step_withdraw','step_blocked'],150)}`},
- {line:'범인은 자기 카드를 쓰면 바로 잡혀. 그래서 남의 카드를 빌리는 거야.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
-<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(700,60,500,'범인은 자기 카드를 쓰면<br>바로 잡혀. 그래서<br><b style="color:#C8554B">남의 카드를 빌리는 거야.</b>',32,'br')}`}),
+ {line:'범인은 자기 카드를 쓰면 바로 잡힌단다. 그래서 남의 카드를 빌리는 거지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
+<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(700,60,500,'범인은 자기 카드를 쓰면<br>바로 잡힌단다. 그래서<br><b style="color:#C8554B">남의 카드를 빌리는 거지.</b>',32,'br')}`}),
 3:()=>two3({line:'빌려줘도 되는 물건과 비밀 상자에 넣을 물건을 나눴어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <div class="cap" style="left:44px;top:40px;font-size:28px">빌려줘도 되는 물건과<br>비밀 상자 물건을 나눴어요.</div>
 <img src="art/ic4_basket.webp" style="left:60px;top:250px;height:200px"><img src="art/ic4_pencil.webp" style="left:110px;top:470px;height:110px"><img src="art/ic4_book.webp" style="left:230px;top:470px;height:110px">
@@ -326,8 +326,8 @@ ${sbox(720,60,330,'카드를 빌리는데<br>왜 돈을 줄까?',32,'bl')}${sbox
 <img src="${hero('found')}" style="left:880px;top:320px;height:380px"><div class="bub shout" style="left:660px;top:80px;width:460px;font-size:44px;--px:980;--py:330">쉽게 버는 돈<br>이야기가 나오면,<br>멈춰!</div>`}),
 5:()=>two3({line:'민재는 숨기지 않고 어른에게 말했어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <div class="cap" style="left:44px;top:40px;font-size:30px">민재는 숨기지 않고<br>어른에게 말했어요.</div><img src="${art('min_smile')}" style="left:80px;top:230px;height:300px"><img src="art/minmom_smile.webp" style="left:360px;top:200px;height:330px">`},
- {line:'엄마가 심부름으로 카드를 주시는 건 괜찮아. 모르는 사람이 내 카드를 빌려 달라는 게 문제야.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
-<img src="art/chief_explain.webp" style="left:880px;top:300px;height:400px">${sbox(690,60,520,'엄마가 심부름으로 카드를<br>주시는 건 괜찮아.<br><b style="color:#C8554B">모르는 사람이 내 카드를<br>빌려 달라는 게 문제야.</b>',30,'br')}`}),
+ {line:'엄마가 심부름으로 카드를 주시는 건 괜찮단다. 모르는 사람이 내 카드를 빌려 달라는 게 문제지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
+<img src="art/chief_explain.webp" style="left:880px;top:300px;height:400px">${sbox(690,60,520,'엄마가 심부름으로 카드를<br>주시는 건 괜찮단다.<br><b style="color:#C8554B">모르는 사람이 내 카드를<br>빌려 달라는 게 문제지.</b>',30,'br')}`}),
 end:()=>[[
 {poly:L3[0],line:'며칠 뒤, 민재는 엄마와 은행에서 카드를 새로 만들었어요. 이제 이 카드는 민재만 쓰는 거야. 네, 약속해요!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div><img src="${art('end_newcard')}" style="left:90px;top:40px;height:360px">
 <div class="cap" style="left:44px;top:36px;font-size:22px">며칠 뒤, 은행에서 새 카드를 만들었어요.</div>${sbox(440,100,230,'이제 이 카드는<br>민재만 쓰는 거야.',22,'bl')}${sbox(470,260,180,'네, 약속해요!',24,'tl')}`},
@@ -336,7 +336,7 @@ end:()=>[[
 {poly:L3[2],line:'탐정 사무소 벽에 사건 파일 네 개가 나란히 걸렸어요.',html:()=>`<img src="art/bg_office_day.webp" style="left:0;top:414px;width:1280px;height:300px;object-fit:cover">
 <div style="position:absolute;left:360px;top:460px;width:560px;height:180px;background:rgba(58,44,30,.55);border-radius:8px"></div>${FOLD(380,475,1)}${FOLD(515,475,2)}${FOLD(650,475,3)}${FOLD(785,475,4)}
 <div class="cap" style="left:44px;top:436px;font-size:24px">사건 파일 네 개가 나란히 걸렸어요.</div>`}],[
-{poly:L2[0],line:'멈추고, 주지 않고, 확인하고, 빌려주지 않기. 그리고 어른에게 말하기. 모두 정말 잘했어.',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(320,460,130,110,'rgba(16,20,27,.6)')}
+{poly:L2[0],line:'멈추고, 주지 않고, 확인하고, 빌려주지 않기. 그리고 어른에게 말하기. 모두 정말 잘했구나.',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(320,460,130,110,'rgba(16,20,27,.6)')}
 <img src="${hero('bye')}" style="left:60px;top:330px;height:360px"><img src="art/chief_cheer.webp" style="left:330px;top:390px;height:300px">
 ${sbox(60,50,520,'멈추고, 주지 않고,<br>확인하고, 빌려주지 않기.<br>그리고 어른에게 말하기.',34,'bl')}`},
 {poly:L2[1],line:'네 번째 사건 해결!',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>${speed(960,360,130,100,'rgba(241,238,230,.35)')}

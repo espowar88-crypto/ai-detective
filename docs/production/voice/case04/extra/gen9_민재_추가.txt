@@ -1,0 +1,10 @@
+# 스타일 안내 (스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Minjae = 민재(Umbriel), 사건04와 같은 목소리
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Minjae: 그건 제가 아는 거예요.
+
+Minjae: 그럼... 제 카드가 나쁜 일에 쓰인 거예요?
