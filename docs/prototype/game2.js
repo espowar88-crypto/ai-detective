@@ -43,7 +43,7 @@ const art=k=>`art/${k}.webp`;
 /* ===== 사건별 설정 ===== */
 const CS1={n:1,pages:PAGES,cuts:CUTS,flow:FLOW,chap:CHAP,chline:CHLINE,ask:ASK,askImg:p=>art('friend_'+p),askDone:'정보를 모았어요! 하늘이는 택배를 시키지 않았어요.'};
 let CS=CS1;
-function setCase(n){CASE=n;CS=n===1?CS1:mkCase2();CC=CS.cuts;FLOW=CS.flow;CHAP=CS.chap;CHLINE=CS.chline;ASK=CS.ask;
+function setCase(n){CASE=n;document.body.dataset.cs=n;CS=n===1?CS1:n===3?mkCase3():mkCase2();CC=CS.cuts;FLOW=CS.flow;CHAP=CS.chap;CHLINE=CS.chline;ASK=CS.ask;
 $('ttlT').innerHTML=`사건 No.0${n}<br><b>시작!</b>`}
 
 /* ===== No.02 데이터 ===== */

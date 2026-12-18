@@ -1,0 +1,100 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Junho = 준호, Chief = 반장님
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Junho: 어... 그게...
+
+Junho: 엄마 목소리였는데, 엄마가 아니래요!
+
+Chief: 어서 와, 준호야. 무슨 일인지 천천히 말해 줄래?
+
+Junho: 엄마 목소리였어요. 엄마 폰이 고장 났대요.
+
+Junho: 제 폰에 문자로 온 번호를 불러 달래요.
+
+Junho: 아니요. 머뭇거리는데 전화가 끊겼어요.
+
+Junho: 처음 보는 번호였어요.
+
+Chief: 돼. 내가 보여 줄게.
+
+Chief: 창고에서 꺼내 왔어. 목소리 흉내 기계야.
+
+Chief: 이 기계는 짧은 목소리만 들어도 그 사람처럼 말할 수 있어.
+
+Chief: 안녕, 나는 반장이야. 반가워.
+
+Chief: 나는 바나나 백 개를 먹었어.
+
+Chief: 오늘 숙제는 없어!
+
+Chief: 탐정은 사실 고양이야.
+
+Chief: 나는 춤추는 로봇이야.
+
+Chief: 내가 언제 그런 말을 했어!
+
+Junho: 나는 바나나 백 개를 먹었어.
+
+Junho: 오늘 숙제는 없어!
+
+Junho: 탐정은 사실 고양이야.
+
+Junho: 나는 춤추는 로봇이야.
+
+Junho: 제 목소리예요! 저는 그런 말 안 했어요!
+
+Junho: 이거... 그때 그 목소리예요!
+
+Chief: 기계가 흉내 낸 거야. 엄마는 여기 없어. 괜찮아.
+
+Chief: 맞아. 목소리만 듣고는 몰라. 그러니까 확인해야 해.
+
+Chief: 맞아. 몇 초만 있어도 돼. 영상 속 목소리도 쓸 수 있어.
+
+Chief: 얼굴도 같은 방법으로 흉내 낼 수 있어. 이 버튼은 잠가 둘게.
+
+Chief: 그리고 남의 목소리로 장난치는 건 허락 없이 하면 안 돼.
+
+Chief: 누구 목소리든 아무 말이나 하게 할 수 있어. 목소리만 듣고는 몰라.
+
+Chief: 우리 집 진짜 암호는 쉿! 집에서만 정하는 거야.
+
+Chief: 여기서는 준호네 연습 암호를 만들어 보자.
+
+Chief: 좋아! 우리 가족만 아는 엉뚱한 말이 좋아.
+
+Chief: 노란 펭귄은 연습용이야. 다 같이 들었으니까 우리 집 암호로는 쓰지 마.
+
+Junho: 우리 집 진짜 암호는 집에 가서 정할래요. 쉿!
+
+Junho: 잠깐만요.
+
+Junho: 엄마, 우리 집 암호가 뭐예요?
+
+Junho: 반장님, 엄마 목소리 전화가 왔어요.
+
+Chief: 말해 줘서 고마워. 같이 저장된 엄마 번호로 걸어 보자.
+
+Junho: 진짜 엄마였어요!
+
+Chief: 진짜 가족도 확인하면 좋아해.
+
+Chief: 같이 저장된 이모 번호로 걸어 보자.
+
+Chief: 정리판에 붙여 보자.
+
+Chief: 목소리가 같아도, 얼굴이 같아도 확인하면 돼.
+
+Chief: 잘했어. 이 약속은 집에 가서 가족과 함께 정해 보자.
+
+Junho: 좋아요! 우리 암호는... 쉿!
+
+Junho: 엄마, 우리 집 암호는요?
+
+Junho: 고마워요! 이제 달라는 연락이 오면 꼭 확인할게요.
+
+Chief: 확인!

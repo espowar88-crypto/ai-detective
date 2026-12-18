@@ -1,0 +1,130 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Sherlock = 설록 탐정, Bora = 보라 탐정
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Sherlock: 목소리가 똑같았다고? 사건이다!
+
+Bora: 목소리가 똑같았다고? 사건이다!
+
+Sherlock: 수첩에 적어 둘게.
+
+Bora: 수첩에 적어 둘게.
+
+Sherlock: 엄마 목소리인데 엄마가 아니라니, 그게 돼?
+
+Bora: 엄마 목소리인데 엄마가 아니라니, 그게 돼?
+
+Sherlock: 나는 바나나 백 개를 먹었어.
+
+Bora: 나는 바나나 백 개를 먹었어.
+
+Sherlock: 오늘 숙제는 없어!
+
+Bora: 오늘 숙제는 없어!
+
+Sherlock: 탐정은 사실 고양이야.
+
+Bora: 탐정은 사실 고양이야.
+
+Sherlock: 나는 춤추는 로봇이야.
+
+Bora: 나는 춤추는 로봇이야.
+
+Sherlock: 내 목소리다! 나는 그런 말 안 했어!
+
+Bora: 내 목소리다! 나는 그런 말 안 했어!
+
+Sherlock: 기계도 똑같이 말했잖아. 다시 생각해 보자.
+
+Bora: 기계도 똑같이 말했잖아. 다시 생각해 보자.
+
+Sherlock: 아무리 잘 들어도 똑같았어. 귀로는 몰라.
+
+Bora: 아무리 잘 들어도 똑같았어. 귀로는 몰라.
+
+Sherlock: 강아지 사진에 이름이 보이네. 다른 사람도 볼 수 있어.
+
+Bora: 강아지 사진에 이름이 보이네. 다른 사람도 볼 수 있어.
+
+Sherlock: 생일은 친구들도 알 수 있어.
+
+Bora: 생일은 친구들도 알 수 있어.
+
+Sherlock: 이름은 누구나 알아.
+
+Bora: 이름은 누구나 알아.
+
+Sherlock: 맞아. 인증번호를 달래. 이건 누구에게도 안 줘.
+
+Bora: 맞아. 인증번호를 달래. 이건 누구에게도 안 줘.
+
+Sherlock: 다시 들어 볼까? 문자로 온 번호를 달랬어.
+
+Bora: 다시 들어 볼까? 문자로 온 번호를 달랬어.
+
+Sherlock: 암호를 못 대네. 수상해.
+
+Bora: 암호를 못 대네. 수상해.
+
+Sherlock: 목소리만 듣고는 몰라. 기계도 똑같이 말했잖아.
+
+Bora: 목소리만 듣고는 몰라. 기계도 똑같이 말했잖아.
+
+Sherlock: 잠깐! 번호는 아무에게도 안 줘.
+
+Bora: 잠깐! 번호는 아무에게도 안 줘.
+
+Sherlock: 새 번호라면서 비밀번호를 달래. 확인 열쇠!
+
+Bora: 새 번호라면서 비밀번호를 달래. 확인 열쇠!
+
+Sherlock: 엄마 이름이어도 새 번호야. 비밀번호를 달라고 했지?
+
+Bora: 엄마 이름이어도 새 번호야. 비밀번호를 달라고 했지?
+
+Sherlock: 저장된 할머니 번호고, 아무것도 달라지 않아. 괜찮아요!
+
+Bora: 저장된 할머니 번호고, 아무것도 달라지 않아. 괜찮아요!
+
+Sherlock: 할머니는 아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.
+
+Bora: 할머니는 아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.
+
+Sherlock: 얼굴은 이모 같아도, 카드를 달래. 확인 열쇠!
+
+Bora: 얼굴은 이모 같아도, 카드를 달래. 확인 열쇠!
+
+Sherlock: 얼굴도 흉내 낼 수 있어. 카드를 달라고 했지?
+
+Bora: 얼굴도 흉내 낼 수 있어. 카드를 달라고 했지?
+
+Sherlock: 아무것도 달라지 않아. 괜찮아요!
+
+Bora: 아무것도 달라지 않아. 괜찮아요!
+
+Sherlock: 달라는 연락이 오면, 확인!
+
+Bora: 달라는 연락이 오면, 확인!
+
+Sherlock: 반장님, 준호 휴대폰에 온 가짜 연락을 모았어요.
+
+Bora: 반장님, 준호 휴대폰에 온 가짜 연락을 모았어요.
+
+Sherlock: 세 연락이 모두 같은 번호에서 왔어요. 같은 사람!
+
+Bora: 세 연락이 모두 같은 번호에서 왔어요. 같은 사람!
+
+Sherlock: 모두 무언가를 달랬어요. 흉내 도둑!
+
+Bora: 모두 무언가를 달랬어요. 흉내 도둑!
+
+Sherlock: 목소리가 같아도, 얼굴이 같아도,
+
+Bora: 목소리가 같아도, 얼굴이 같아도,
+
+Sherlock: 세 번째 사건 해결! 다음 사건에서 또 만나!
+
+Bora: 세 번째 사건 해결! 다음 사건에서 또 만나!

@@ -105,7 +105,7 @@ P.append(page('sp-da', 1, 2, '내 정보는 비밀 상자에 넣고, 모르는 �
     f'<div class="row c g24">{opt("ic2_home","사는 곳",120,190)}{opt("ic2_color","좋아하는 색",120,190)}{box("비밀 상자","symbol_secret_box",230,196,"ic2_home")}</div>',
     methods('circle', 'cut', 'point', 'say')) +
   q(2, '모르는 사람이 쪽지로 물어요. 어떻게 답해요?',
-    f'<div class="row">{dm(["날개를 보내려면", "전화번호가 필요해요."], w=290, fs=21)}<div class="col"><div class="row g24">{opt("symbol_secret_box","비밀이에요",112,190)}{opt("ic2_phone","번호 보내기",112,190)}</div>{paste("답을 붙여요", 404, 84, "symbol_secret_box")}</div></div>',
+    f'<div class="row">{dm(["날개를 보내려면", "전화번호가 필요해요."], w=284, fs=21)}<div class="col"><div class="row g24">{opt("symbol_secret_box","비밀이에요",112,180)}{opt("ic2_phone","번호 보내기",112,180)}</div>{paste("답을 붙여요", 384, 84, "symbol_secret_box")}</div></div>',
     methods('circle', 'cut', 'point', 'say')) + AAC, sp=True, gfs=24))
 P.append(page('sp-da', 2, 2, '내 얼굴 대신 캐릭터를 쓰고, 무서운 쪽지는 어른에게 보여 줘요.',
   q(3, '게임 프로필에 무엇을 올려요?',

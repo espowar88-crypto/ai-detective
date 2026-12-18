@@ -1,0 +1,46 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Mom = 엄마, Aunt = 이모
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Mom: 준호야, 엄마야. 엄마 폰이 고장 나서 다른 전화로 거는 거야.
+
+Mom: 급해서 그래. 네 폰에 문자로 온 번호 좀 불러 줄래?
+
+Mom: 엄마 오늘 전화 안 했는데? 계속 회의 중이었어.
+
+Mom: 준호야, 엄마야. 네 폰에 온 번호 불러 줘.
+
+Mom: 준호야, 엄마야. 엄마 폰이 고장 나서 다른 전화로 거는 거야.
+
+Mom: 네 폰에 문자로 온 번호 좀 불러 줘. 급해!
+
+Mom: 지금 그럴 시간 없어! 빨리 번호 불러 줘!
+
+Mom: 여보세요? 준호야, 엄마 회의 중이었어.
+
+Mom: 엄마는 전화로 번호 달라고 안 해.
+
+Mom: 이런 전화가 오면 지금처럼 끊고 엄마한테 걸어. 확인해 줘서 고마워.
+
+Mom: 엄마 폰 고장 나서 새 번호야.
+
+Mom: 아이템 사 줄게. 게임 아이디랑 비밀번호 보내.
+
+Mom: 엄마 번호 안 바뀌었어. 비밀번호는 엄마한테도 보내지 마.
+
+Aunt: 준호야, 이모야! 이모가 폰을 두고 나와서 친구 폰으로 거는 거야.
+
+Aunt: 이모 얼굴 맞지?
+
+Aunt: 엄마 카드 사진 좀 찍어서 보내 줄래?
+
+Aunt: 여보세요? 이모 폰 여기 있는데?
+
+Aunt: 그건 이모 아니었어. 물어봐 줘서 고마워.
+
+Mom: 우리 가족 암호를 정하자.
+
+Mom: 확인해 줘서 고마워, 우리 아들.
