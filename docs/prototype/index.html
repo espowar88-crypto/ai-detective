@@ -1950,7 +1950,7 @@ return {n:4,pages:PAGES4,cuts:CUTS4,flow,chap:{1:'의뢰 듣기',2:'통장 수�
  askImg:p=>art(p==='show'?'nae_worried':p),askDone:null}}
 
 /* pick3 옆 그림: 4장 채팅 */
-const _side3=sideHTML;sideHTML=function(Q,lv){if(Q.side==='chat')return chatHTML(lv,false);return _side3(Q,lv)};
+const _side3=sideHTML;sideHTML=function(Q,lv){if(Q.side==='chat')return chat4HTML(lv,false);return _side3(Q,lv)};
 
 /* ===== 2장: 민재 통장 ===== */
 const LEDGER=[{d:'12월 3일',t:'엄마',m:'+ 1만 원',in:1},{d:'12월 5일',t:'편의점',m:'- 3천 원'},{d:'12월 10일',t:'박○○',m:'+ 30만 원',in:1,clue:1,say:'12월 10일, 30만 원이 들어왔어요.'},{d:'12월 10일',t:'ATM 출금',m:'- 30만 원',clue:1,say:'같은 날, 에이티엠에서 30만 원이 나갔어요.'}];
@@ -2038,11 +2038,11 @@ const josa=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%2
 const DPMSG={1:'나래야, 용돈 벌래? 카드 하루만 빌려주면 2만 원!',2:'다들 하는 거야. 민재도 했잖아. 비밀로만 해.',3:'그럼 택배 하나만 받아서 놀이터에서 전해 줘. 5천 원.'};
 const RES={1:{img:'res_bank',t:'카드가 막혀서 엄마와 은행에 가야 해요.'},2:{img:'res_money',t:'내 통장으로 모르는 할머니 돈이 들어왔다 나가요.'},3:{img:'res_police_call',t:'경찰이 집에 전화해서 물어봐요.'}};
 let CHAT4=[];
-function chatHTML(lv,left){const easy=lv==='다';return `<div class="c4chat"${left===false?'':''}><div class="hd"><img src="${art('dp_avatar')}" alt=""><div>딥페이커<small>게임 친구 · 대화</small></div></div><div class="ms" id="cms">${CHAT4.slice(-4).map(m=>`<div class="b ${m.w}${easy&&m.clue?' clue':''}">${m.t}</div>`).join('')}</div></div>`}
+function chat4HTML(lv,left){const easy=lv==='다';return `<div class="c4chat"${left===false?'':''}><div class="hd"><img src="${art('dp_avatar')}" alt=""><div>딥페이커<small>게임 친구 · 대화</small></div></div><div class="ms" id="cms">${CHAT4.slice(-4).map(m=>`<div class="b ${m.w}${easy&&m.clue?' clue':''}">${m.t}</div>`).join('')}</div></div>`}
 const resHTML=(k,x)=>`<div class="c4res pop" style="left:${x}px"><img src="${art(RES[k].img)}" alt="">${RES[k].t}</div>`;
 B2.msg4=(Q,lv,P)=>{Q.say=false;hideNext();if(Q.m===1)CHAT4=[];const m=Q.m;CHAT4.push({w:'dp',t:DPMSG[m],clue:m===2});
  const resK=[1,2,3].filter(k=>k<=m&&!(lv==='다'&&k===3));
- P.innerHTML=chatHTML(lv)+`<div class="c4rest">빌려주면 생기는 일</div>`+resK.map((k,i)=>resHTML(k,470+i*268)).join('')+
+ P.innerHTML=chat4HTML(lv)+`<div class="c4rest">빌려주면 생기는 일</div>`+resK.map((k,i)=>resHTML(k,470+i*268)).join('')+
   `<img class="c3i" id="nr" src="${art('nae_surprised')}" style="right:16px;top:54px;height:${resK.length>2?0:270}px" alt=""><div class="c3tb" id="tb" style="left:470px;right:300px;top:336px"></div>`;
  P.querySelectorAll('.c4res').forEach((e,i)=>{if(i<resK.length-1)e.classList.remove('pop')});
  sfxIn();const lines=(m===1?[['nar','띵동! 나래 휴대폰에 메시지가 왔어요.']]:[]).concat([['dp',DPMSG[m]],['nar','빌려주면 생기는 일'],['nar',RES[m].t]]);
@@ -2057,7 +2057,7 @@ function bigStop(Q,lv,P){P.querySelectorAll('.c4res').forEach(e=>e.style.visibil
  $('bs').onclick=()=>{if(cur.done)return;cur.taps++;$('bs').classList.remove('clue','hint');$('bs').classList.add('ok');sfxStamp();infoDone('잘 멈췄어. 다음 메시지도 보자.')};cur.hint=()=>$('bs').classList.add('hint')}
 /* 답장·지우기: 긴 보기는 가로 줄로 */
 B2.opt4=(Q,lv,P)=>{Q.say=false;hideNext();const ids=shuffle(Q.pool[lv],fi*5+2),n=ids.length,gap=20,h=n===1?200:n===2?170:136,top0=n===1?110:(466-(n*h+(n-1)*gap))/2;
- P.innerHTML=chatHTML(lv)+ids.map((id,k)=>`<button class="c4opt" data-v="${id}" style="top:${top0+k*(h+gap)}px;height:${h}px">${pic(C[id].img)}<span>${C[id].w}</span></button>`).join('')+
+ P.innerHTML=chat4HTML(lv)+ids.map((id,k)=>`<button class="c4opt" data-v="${id}" style="top:${top0+k*(h+gap)}px;height:${h}px">${pic(C[id].img)}<span>${C[id].w}</span></button>`).join('')+
   `<div class="c3tb" id="tb" style="left:480px;right:24px;top:340px"></div>`;
  setQ3(Q.ask);if(lv==='다')P.querySelector(`.c4opt[data-v="${Q.ans}"]`).classList.add('clue');
  const ms=()=>$('cms');
