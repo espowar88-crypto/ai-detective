@@ -49,7 +49,7 @@ def q(n, title, body, m, fs=26):
     return f'<section class="q"><div class="qh"><span class="qn">{n}</span><h3 style="font-size:{fs}px">{title}</h3></div>{body}{m}</section>'
 
 LV = {
- 'sp-da': ('특수 다', '기초', '#5E8C61'), 'sp-na': ('특수 나', '중간', '#4A6FA5'), 'sp-ga': ('특수 가', '도전', '#B07F1E'),
+ 'sp-da': ('특수 다', '기초', '#3F6B43'), 'sp-na': ('특수 나', '중간', '#4A6FA5'), 'sp-ga': ('특수 가', '도전', '#8A6216'),
  'g12': ('1~2학년군', '', '#7A5C9E'), 'g34': ('3~4학년군', '', '#3F7F86'), 'g56': ('5~6학년군', '', '#9A4F43'),
 }
 

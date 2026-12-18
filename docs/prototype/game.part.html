@@ -188,7 +188,7 @@ body.rm .sph .spot.glow{animation:none}
 .file .fimg{position:absolute;left:30px;top:92px;width:190px;height:112px;object-fit:contain;object-position:50% 0}
 .file .ftt{position:absolute;left:10px;right:10px;top:208px;font-family:'Black Han Sans';font-size:30px;line-height:1.05;color:#10141B;text-align:center}
 .file.lock .ftt{top:110px;color:#56657B}
-.file:not(.lock):hover{transform:rotate(0deg) translateY(-14px)}
+@media (hover:hover) and (pointer:fine){.file:not(.lock):hover{transform:rotate(0deg) translateY(-14px)}}
 .file.open{transform:rotate(0) translateY(-20px) scale(1.06);z-index:3}
 .file.away{opacity:0;transform:rotate(var(--r)) translateY(60px)}
 .file.nope{animation:nope .4s}

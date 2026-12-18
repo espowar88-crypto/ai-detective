@@ -61,6 +61,11 @@ body.rm .c4card{transition:none}
 .c4hab img{height:130px}.c4hab .no{font:900 22px 'Noto Sans KR';color:#56657B}.c4hab.ok{box-shadow:0 0 0 8px #5E8C61,6px 6px 0 #000}.c4hab.hint{animation:hint 1.2s ease-in-out infinite}.c4hab.wide{flex-direction:row;gap:24px;font-size:44px}.c4hab.wide img{height:110px}
 .c4cert{position:relative;width:620px;box-sizing:border-box;background:#F6F3EC;border:8px double #B07F1E;border-radius:18px;padding:16px 24px;color:#2B3A55;text-align:center}
 .c4cert h3{margin:0;font:400 46px 'Black Han Sans'}.c4cert p{margin:4px 0 8px;font:900 26px 'Noto Sans KR'}.c4cert .bs{display:flex;justify-content:center;gap:14px}.c4cert .bs img{height:84px}
+/* 12-18 검수(emil-design-eng): 누르는 것은 모두 눌림 반응(0.97, 160ms 감속) */
+.ch:active,.c3prom:active,.c3dial:active,.c4row:active,.c4bin:active,.c4card:active,.c4opt:active,.c4hab:active,.c4big:active,.c4ev:active,.c4role:active,#aac button:active,.btnS:active,.btnY:active,.btnW:active,#nextBtn:active{transform:scale(.97)}
+.c3prom,.c3dial,.c4row,.c4bin,.c4opt,.c4hab,.c4big,.c4ev,.c4role,#aac button,.btnY,.btnW,#nextBtn{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.c4card{transition:left .45s cubic-bezier(.23,1,.32,1),top .45s cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1),box-shadow .2s}
+body.rm .c4card{transition:none}
 </style>`);
 
 /* ===== 흐름 ===== */
