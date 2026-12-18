@@ -229,7 +229,7 @@ const CT={
  gma:{who:'gma',lines:[['gma','준호야, 할머니다. 밥은 먹었니?'],['gma','주말에 놀러 오렴. 할머니가 맛있는 거 해 줄게.']],ans:'ok',ok:[['det','저장된 할머니 번호고, 아무것도 달라지 않아. 괜찮아요!']],wrong:'할머니는 아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.'},
  video:{who:'faunt',lines:[['faunt','준호야, 이모야! 이모가 폰을 두고 나와서 친구 폰으로 거는 거야.'],['faunt','이모 얼굴 맞지?'],['faunt','엄마 카드 사진 좀 찍어서 보내 줄래?']],ans:'key',
   ok:[['det','얼굴은 이모 같아도, 카드를 달래. 확인 열쇠!'],['aunt','여보세요? 이모 폰 여기 있는데?'],['aunt','그건 이모 아니었어. 물어봐 줘서 고마워.']],okEasy:['chf','같이 저장된 이모 번호로 걸어 보자.'],okImg:'aunt_laugh',wrong:'얼굴도 흉내 낼 수 있어. 카드를 달라고 했지?'},
- notice:{who:'nar',lines:[['nar','학교 알림장이에요. 내일은 체육복을 입고 와요.']],ans:'ok',ok:[['det','아무것도 달라지 않아. 괜찮아요!']],wrong:'아무것도 달라지 않아. 괜찮아요!'}};
+ notice:{who:'nar',lines:[['nar','학교 알림장이에요. 내일은 체육복을 입고 와요.']],ans:'ok',ok:[['det','아무것도 달라지 않아. 괜찮아요!']],wrong:'알림장은 아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.'}};
 function ctPhone(c,lv){const clue=lv==='다'?' clue':'';
  if(c==='msg')return `<div class="c3ph"><div class="hd">메신저</div><div class="nm">${NEWNUM}</div><div class="tg">새 번호</div><div class="ms" id="l0"></div><div class="ms${clue}" id="l1"></div></div>`;
  if(c==='gma')return `<div class="c3ph"><div class="hd">할머니</div><div class="nm">저장된 번호</div><img class="face" src="${art('grandma_call')}" alt=""><div class="ms" id="l0" style="font-size:24px"></div></div>`;
