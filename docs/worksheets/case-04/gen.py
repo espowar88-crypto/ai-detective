@@ -187,7 +187,7 @@ P.append(page('sp-ga', 3, 3, '수상한 부탁은 거절하고, 이미 빌려줬
     methods('number', 'cut', 'say')) +
   q(7, '약속을 따라 해요', '<div class="row c habit">' + ''.join(f'<div class="hz">{img(i,70)}<b class="trace">{t}</b></div>' for i, t in [('badge_nolend', '안 빌려줘요'), ('symbol_show_adult', '어른에게')]) + '</div>',
     methods('write', 'say')), sp=True, gfs=21))
-P.append(cutpage('sp-ga', '특수 가 붙임 카드.', [(STEP[k][0], STEP[k][1]) for k in ['lend', 'send', 'wd', 'blk']] + [(UNDO[k][0], UNDO[k][1]) for k in ['tell', 'stop', 'keep', 'rep']], 170, 200, 18))
+P.append(cutpage('sp-ga', '특수 가 붙임 카드.', [(STEP[k][0], STEP[k][1]) for k in ['lend', 'send', 'wd', 'blk']] + [(UNDO[k][0], UNDO[k][1]) for k in ['tell', 'stop', 'keep', 'rep']], 182, 250, 21))
 
 # ───────── 1~2학년군 ─────────
 P.append(page('g12', 1, 2, '빌려줘도 되는 물건과 빌려주면 안 되는 물건을 나눠요.',

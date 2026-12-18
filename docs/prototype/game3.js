@@ -313,15 +313,15 @@ ${RINGP(240,400,240,280,'처음 보는 번호',NEWNUM,'전화가 왔어요')}<di
 <img src="${art('jun_call')}" style="left:900px;top:420px;height:270px">${sbox(600,390,300,'준호야, 엄마야.<br>엄마 폰이 고장 나서<br>다른 전화로 거는 거야.',24,'tr')}
 <div class="cap" style="left:600px;top:620px;font-size:24px">엄마랑 똑같은 목소리였어요.</div>`}],[
 {poly:L4[0],line:'급해서 그래. 네 폰에 문자로 온 번호 좀 불러 줄래? 어... 그게... 준호가 머뭇거리는 사이, 전화가 뚝 끊겼어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
-<img src="${art('jun_hesitant')}" style="left:300px;top:110px;height:240px">${sbox(40,40,300,'급해서 그래.<br>네 폰에 문자로 온 번호<br>좀 불러 줄래?',24,'br')}
-<div class="bub" style="left:400px;top:40px;width:170px;font-size:28px;padding:10px;--px:470;--py:150">어… 그게…</div>
+<img src="${art('jun_hesitant')}" style="left:300px;top:110px;height:240px">${sbox(40,40,300,'급해서 그래.<br>네 폰에 문자로 온 번호<br>좀 불러 줄래?',24,'br',[518,222])}
+<div class="bub" style="left:400px;top:40px;width:170px;font-size:28px;padding:10px;--px:470;--py:215;--tl:26">어… 그게…</div>
 <div class="fx" style="left:60px;top:200px;font-size:64px;transform:rotate(6deg)">뚝!</div><div class="cap" style="left:40px;top:296px;font-size:22px">준호가 머뭇거리는 사이, 전화가 뚝 끊겼어요.</div>`},
 {poly:L4[1],line:'저녁이 되어 엄마가 집에 왔어요. 엄마 오늘 전화 안 했는데? 계속 회의 중이었어.',html:()=>`${LIV}<div style="position:absolute;inset:0;background:rgba(43,58,85,.35)"></div>
 <img src="${art('mom_home')}" style="left:1010px;top:90px;height:260px"><img src="${art('jun_surprised')}" style="left:700px;top:180px;height:170px">
 <div class="cap" style="left:680px;top:36px;font-size:24px">저녁이 되어 엄마가 집에 왔어요.</div>${sbox(700,90,290,'엄마 오늘 전화 안 했는데?<br>계속 회의 중이었어.',22,'tr')}`},
 {poly:L4[2],line:'그리고 오늘, 준호가 사무소 문을 두드렸어요. 엄마 목소리였는데, 엄마가 아니래요!',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>${DOOR}
 <img src="${art('jun_door')}" style="left:200px;top:440px;height:250px"><div class="fx" style="left:120px;top:440px;font-size:50px;transform:rotate(10deg)">똑똑!</div>
-<div class="cap" style="left:40px;top:380px;font-size:22px">그리고 오늘, 준호가 사무소 문을 두드렸어요.</div>${sbox(280,600,250,'엄마 목소리였는데,<br>엄마가 아니래요!',24,'tl')}`},
+<div class="cap" style="left:40px;top:380px;font-size:22px">그리고 오늘, 준호가 사무소 문을 두드렸어요.</div>${sbox(30,560,250,'엄마 목소리였는데,<br>엄마가 아니래요!',24,'tr',[405,545,48])}`},
 {poly:L4[3],line:'목소리가 똑같았다고? 사건이다!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>${speed(1000,560,110,110)}
 <img src="${hero('surprised')}" style="left:930px;top:400px;height:300px"><div class="tag" style="left:950px;top:640px">${H==='hero'?'홍설록 탐정':'허보라 탐정'}</div>
 <div class="bub shout" style="left:620px;top:440px;width:280px;font-size:34px;--px:1010;--py:520">목소리가<br>똑같았다고?<br>사건이다!</div>`}]];
@@ -345,7 +345,7 @@ ${RINGP(60,200,240,260,'처음 보는 번호',NEWNUM,'번호 달래요')}${RINGP
 <div class="cap" style="left:44px;top:40px;font-size:26px">엄마 목소리가 번호를 달라고 했어요.<br>저장된 번호로 걸어 진짜 엄마를 찾았어요.</div>`},
  {line:'진짜 엄마였어요! 진짜 가족도 확인하면 좋아한단다.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${art('jun_relieved')}" style="left:680px;top:350px;height:300px"><img src="art/chief_praise.webp" style="left:1000px;top:300px;height:400px">
-${sbox(700,80,250,'진짜 엄마였어요!',30,'bl')}${sbox(960,170,270,'진짜 가족도<br>확인하면 좋아한단다.',30,'br')}`}),
+${sbox(700,250,250,'진짜 엄마였어요!',30,'bl',[880,455,34])}${sbox(960,170,270,'진짜 가족도<br>확인하면 좋아한단다.',30,'br')}`}),
 5:()=>two3({line:'달라는 연락에는 열쇠를 썼어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <div class="cap" style="left:44px;top:40px;font-size:30px">달라는 연락에는 열쇠를 썼어요.</div>${nrows(70,170,[['ic3_game','엄마 메신저'],['aunt_video','이모 영상통화']],44,110)}
 <img src="art/ic2_key.webp" style="left:430px;top:420px;height:180px">`},
