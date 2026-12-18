@@ -12,6 +12,7 @@
 | 6 | 아이콘 4×3 | 꼭 | ic3_… (아래) |
 | 7 | 엔딩 식탁 1×2 | 꼭 | end_table_shh, end_family_call |
 | 8 | 준호네 거실 배경 16:9 | 있으면 좋음 | bg_jun_living |
+| 9 | 확인 열쇠 배지 (12-18 추가) | 꼭 | badge_check |
 
 **공통 규칙**
 - 화풍은 지금까지와 같게: 굵은 잉크 선, 단색 채색, 옅은 망점, 코믹·그래픽 노블 느낌.
@@ -174,3 +175,20 @@ A 16:9 background illustration, same ink comic style (bold outlines, flat colors
 ## 다시 쓰는 그림 (만들지 않아요)
 - 탐정 둘(hero_*, hero2_*), 반장님(chief_*), 사무소·창고 배경(bg_office_*, bg_storage_* — 2장 창고), 상징 넷(symbol_*), 도장(stamp_*), 압정(pin_*), 수첩, 돋보기, AAC.
 - 2장 '진짜예요/확인해요' 보기의 열쇠: `ic2_key`.
+
+---
+
+## 시트 9. 확인 열쇠 배지 (2026-12-18 추가, 기존 배지 넷 첨부)
+
+엔딩 배지예요. `badge_stop`, `badge_find`, `badge_protect`, `badge_ask` 네 장을 함께 첨부해 주세요.
+
+```
+A single badge icon in EXACTLY the same design as the four attached badges: a golden-yellow five-pointed star with a thick dark navy outline and rounded points, and a cream-colored circle in the center with a dark navy outline. Same proportions, same line thickness, same flat colors and soft shading as the attached badges.
+
+Inside the cream circle: one simple old-fashioned key, tilted diagonally (handle at the upper left, teeth at the lower right), filled in muted blue (#4A6FA5) with a dark navy outline, with a small round hole in the handle. Nothing else inside the circle.
+
+Background: fully transparent (or solid flat green #00FF00). No text, no letters, no numbers, no ribbon, no sparkles, no cast shadows.
+Square 1024x1024, the badge centered with a little empty space around it.
+```
+
+파일 이름: badge_check. 쓰는 곳: 엔딩 배지(확인 열쇠 배지), 사건 파일 고르기의 No.03 완료 표시.
