@@ -4,11 +4,11 @@
    =================================================================== */
 const NEWNUM='010-0000-1234',MOMNUM='010-0000-5678',AUNTNUM='010-0000-7890';
 /* 사람별 임시 목소리(녹음 전). 녹음이 오면 voice/에서 '3|사람:문장' 키를 먼저 찾는다 */
-const V3={chf:{pitch:.8,rate:.95},jun:{pitch:1.15,rate:1},mom:{pitch:1.3,rate:1},aunt:{pitch:1.5,rate:1.05},gma:{pitch:1.05,rate:.85}};
-const WHO3=w=>({chf:'반장님',jun:'준호',mom:'엄마',fmom:'엄마 목소리',aunt:'이모',faunt:'영상 속 이모',gma:'할머니',mach:'흉내 기계',det:H==='hero'?'설록 탐정':'보라 탐정'}[w]||'');
-function sp3(who,text,done){const w=who==='fmom'?'mom':who==='faunt'?'aunt':who;const e=VO['3|'+w+':'+voKey(text)];
+const V3={chf:{pitch:.8,rate:.95},jun:{pitch:1.15,rate:1},mom:{pitch:1.3,rate:1},aunt:{pitch:1.5,rate:1.05},gma:{pitch:1.05,rate:.85},nae:{pitch:1.4,rate:1.02},min:{pitch:1.05,rate:1},mmom:{pitch:1.25,rate:.98},bnk:{pitch:1.1,rate:1.05}};
+const WHO3=w=>({chf:'반장님',jun:'준호',mom:'엄마',fmom:'엄마 목소리',aunt:'이모',faunt:'영상 속 이모',gma:'할머니',mach:'흉내 기계',nae:'나래',min:'민재',mmom:'민재 엄마',bnk:'은행 직원',dp:'딥페이커',det:H==='hero'?'설록 탐정':'보라 탐정'}[w]||'');
+function sp3(who,text,done){const w=who==='fmom'?'mom':who==='faunt'?'aunt':who;const e=VO[CASE+'|'+w+':'+voKey(text)]||VO['3|'+w+':'+voKey(text)];
  if(e){const id=e[H]||e['*'];if(id){voStop();voPlay(['voice/'+id+'.mp3'],done);return}}
- if(!w||w==='nar'||w==='det')speak(text,done);else speakSeq([text],V3[w],null,done)}
+ if(!w||w==='nar'||w==='det'||w==='dp')speak(text,done);else speakSeq([text],V3[w],null,done)}
 /* 여러 사람이 차례로 말하기. 장면을 떠나면 멈춤 */
 function seq3(lines,onLine,onDone){const tok=cur;let k=0;const go=()=>{if(cur!==tok)return;if(k>=lines.length){onDone&&onDone();return}const [w,t]=lines[k++];onLine&&onLine(w,t);sp3(w,t,()=>setTimeout(go,220))};go()}
 const tbSet=(id,w,t)=>{const e=$(id);if(!e)return;e.innerHTML=(WHO3(w)?`<span class="who">${WHO3(w)}</span>`:'')+t;e.classList.add('on')};
