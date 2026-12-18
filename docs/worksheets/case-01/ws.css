@@ -1,7 +1,7 @@
-@font-face{font-family:'Black Han Sans';src:url(fonts/black-han-sans.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Black Han Sans';font-weight:100 900;src:url(fonts/black-han-sans.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Noto Sans KR';src:url(fonts/noto-sans-kr.woff2) format('woff2');font-weight:100 900;font-display:block}
-@font-face{font-family:'CF Pen';src:url(fonts/cf-pen.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-display:block}
+@font-face{font-family:'CF Pen';font-weight:100 900;src:url(fonts/cf-pen.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Anton';font-weight:100 900;src:url(fonts/anton.woff2) format('woff2');font-display:block}
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html{background:#10141B}
@@ -148,3 +148,10 @@ footer span{display:flex;align-items:center;gap:6px}
 .mth{padding-top:4px}
 .bc img.pin{height:22px!important;width:auto}
 #nav #dl{margin-left:auto;font:700 16px 'Noto Sans KR';background:#D9A43A;color:#10141B;border:2px solid #10141B;border-radius:8px;padding:7px 14px;text-decoration:none}#nav #pr{margin-left:0}
+
+/* 12-18 여백 정리: 문제 상자가 쪽 높이를 나눠 채우고, 내용은 상자 가운데, 풀이 방법 줄은 맨 아래 */
+*{font-synthesis:none}
+main>.q{flex:1 1 auto}
+.q{justify-content:space-between}
+.q>.mth{margin-top:4px}
+.q>.tbl{flex:0 0 auto}

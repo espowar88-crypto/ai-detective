@@ -72,14 +72,14 @@ P = []
 # ───────── 특수 다 ─────────
 P.append(page('sp-da', 1, 2, '이상한 문자를 보면 멈추고, 어른에게 보여 줘요.',
   q(1, '이 문자, 이상해요?',
-    f'<div class="row">{phone(BAD, w=300, fs=21, cue=(2,3))}<div class="col"><div class="row g24">{opt("symbol_unusual","이상해요",112,190)}{opt("stamp_green","괜찮아요",112,190)}</div>{paste("답을 붙여요", 404, 84, "symbol_unusual")}</div></div>',
+    f'<div class="row">{phone(BAD, w=284, fs=21, cue=(2,3))}<div class="col"><div class="row g24">{opt("symbol_unusual","이상해요",112,180)}{opt("stamp_green","괜찮아요",112,180)}</div>{paste("답을 붙여요", 384, 84, "symbol_unusual")}</div></div>',
     methods('circle', 'cut', 'point', 'say')) +
   q(2, '아빠가 보낸 문자는 어때요?',
-    f'<div class="row">{phone(OK, w=300, fs=23)}<div class="col"><div class="row g24">{opt("stamp_green","괜찮아요",112,190)}{opt("symbol_unusual","이상해요",112,190)}</div>{paste("답을 붙여요", 404, 84, "stamp_green")}</div></div>',
+    f'<div class="row">{phone(OK, w=284, fs=23)}<div class="col"><div class="row g24">{opt("stamp_green","괜찮아요",112,180)}{opt("symbol_unusual","이상해요",112,180)}</div>{paste("답을 붙여요", 384, 84, "stamp_green")}</div></div>',
     methods('circle', 'cut', 'point', 'say')) + AAC, sp=True, gfs=24))
 P.append(page('sp-da', 2, 2, '전화로 번호를 달라고 하면 끊고, 어른에게 말해요.',
   q(3, '전화가 왔어요. 어떻게 해요?',
-    f'<div class="row">{call("모르는 번호","010-0000-0000",["문자로 보낸 번호","여섯 자리를 불러 주세요."],fs=24,w=300)}<div class="row g24">{opt("friend_hangup","전화를 끊어요",130,190,24)}{opt("friend_listen","번호를 말해요",130,190,24)}</div></div>',
+    f'<div class="row">{call("모르는 번호","010-0000-0000",["문자로 보낸 번호","여섯 자리를 불러 주세요."],fs=24,w=284)}<div class="row g24">{opt("friend_hangup","전화를 끊어요",130,180,24)}{opt("friend_listen","번호를 말해요",130,180,24)}</div></div>',
     methods('circle', 'cut', 'point', 'say')) +
   q(4, '이상한 문자는 누구에게 보여 줘요?',
     f'<div class="row c">{opt("shadow_call","모르는 사람",130,210)}{opt("symbol_show_adult","어른에게",130,210)}{paste("답을 붙여요", 200, 196, "symbol_show_adult")}</div>',
