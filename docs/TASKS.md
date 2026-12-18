@@ -33,5 +33,7 @@
 | 사건 No.03 기획안 (`docs/cases/case-03.md`) | Claude | 끝(선생님 결정 반영) |
 | 사건 No.03 그림·음성 목록, 시험판, 학습지 (`docs/HANDOFF.md` 4절) | Claude | 끝(PR #3 합침, 12-18) |
 | 사건 No.04 기획·그림 44장·녹음 216개·시험판·학습지, 반장님 말투 01~04 (`docs/cases/case-04.md`) | Claude | PR 검토 중 |
+| 최종 엔딩 수료식 1번 시안: 움직이는 만화 3쪽 9칸·수료증 (`docs/cases/ending.md`, `docs/prototype/game5.js`) | Claude | PR 검토 중 |
+| 최종 엔딩 녹음 8개 (`docs/production/voice/ending/`) | 선생님(생성)·Claude(연결) | 할 일 |
 | 사건 No.01 여는 컷신 고치기(도입만, 10컷 유지) | Claude | 기획 확인 대기 |
 | 하늘이 새 모습 그림(시트 3장) | 선생님 | 할 일 |
