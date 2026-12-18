@@ -14,6 +14,8 @@ function seq3(lines,onLine,onDone){const tok=cur;let k=0;const go=()=>{if(cur!==
 const tbSet=(id,w,t)=>{const e=$(id);if(!e)return;e.innerHTML=(WHO3(w)?`<span class="who">${WHO3(w)}</span>`:'')+t;e.classList.add('on')};
 const showNext=()=>{$('nextBtn').style.display='block'};
 const hideNext=()=>{$('nextBtn').style.display='none'};
+/* 질문 줄에는 짧게 보이고, 소리는 대본 문장 그대로 */
+const setQ3=(show,said)=>{$('qtext').textContent=show;speak(said||show)};
 
 /* 그림 기호(글꼴 대신 SVG) */
 Object.assign(SVG,{
@@ -38,9 +40,10 @@ Object.assign(C,{chk:{img:'ic2_key',w:'확인해요'},real:{img:'svg:heart',w:'�
 
 /* 사건 No.03 화면 모양 */
 document.head.insertAdjacentHTML('beforeend',`<style>
+#root{overflow:clip}
 body[data-cs="3"] .hn{height:250px;top:0;left:10px}
 .c3i{position:absolute;object-fit:contain}
-.c3tb{position:absolute;box-sizing:border-box;padding:14px 22px;background:#F1EEE6;border:5px solid #000;border-radius:20px;font:900 34px/1.3 'Noto Sans KR';color:#2B3A55;box-shadow:6px 6px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .25s;z-index:8;text-wrap:balance}
+.c3tb{position:absolute;box-sizing:border-box;padding:14px 22px;background:#F1EEE6;border:5px solid #000;border-radius:20px;font:900 30px/1.28 'Noto Sans KR';color:#2B3A55;box-shadow:6px 6px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .25s;z-index:8;text-wrap:balance}
 .c3tb.on{opacity:1}.c3tb .who{display:block;font:400 26px 'Black Han Sans';color:#4A6FA5;margin-bottom:2px}
 .c3ph{position:absolute;left:40px;top:6px;width:400px;height:466px;box-sizing:border-box;background:#1D2733;border:6px solid #000;border-radius:34px;padding:18px 16px;color:#F1EEE6;overflow:hidden}
 .c3ph .hd{text-align:center;font:400 34px 'Black Han Sans'}.c3ph .nm{text-align:center;font:700 28px 'Noto Sans KR';color:#C9D1DB}
@@ -71,8 +74,8 @@ body[data-cs="3"] .hn{height:250px;top:0;left:10px}
 .c3prom img{height:130px}.c3prom .n{font:400 40px 'Black Han Sans';color:#B07F1E}.c3prom.ok{box-shadow:0 0 0 8px #5E8C61,7px 7px 0 #000}.c3prom .ck{position:absolute;right:10px;top:10px;display:none}.c3prom.ok .ck{display:block}
 .c3prom.hint{animation:hint 1.2s ease-in-out infinite}
 .c3num{display:block;margin-top:2px;font:900 22px 'Noto Sans KR';color:#10141B;background:#E9C46A;border-radius:8px;padding:0 6px}
-.tcard{position:absolute;left:140px;right:140px;top:20px;bottom:20px;background:#F6F3EC;border:6px solid #000;border-radius:24px;box-shadow:8px 8px 0 #000;padding:24px 40px;box-sizing:border-box;color:#2B3A55}
-.tcard h2{margin:0 0 10px;font:400 52px 'Black Han Sans'}.tcard p{margin:0 0 10px;font:900 34px/1.4 'Noto Sans KR'}.tcard small{font:700 22px 'Noto Sans KR';color:#56657B}
+.tcard{position:absolute;left:120px;right:120px;top:8px;bottom:8px;background:#F6F3EC;border:6px solid #000;border-radius:24px;box-shadow:8px 8px 0 #000;padding:24px 40px;box-sizing:border-box;color:#2B3A55}
+.tcard h2{margin:0 0 6px;font:400 44px 'Black Han Sans'}.tcard p{margin:0 0 8px;font:900 30px/1.35 'Noto Sans KR'}.tcard small{font:700 22px 'Noto Sans KR';color:#56657B}
 </style>`);
 
 /* ===== 흐름 ===== */
@@ -109,7 +112,7 @@ return {n:3,pages:PAGES3,cuts:CUTS3,flow,chap:{1:'의뢰 듣기',2:'흉내 기�
  ask:[{id:'what',img:'jun_call',w:'무슨 전화였어?',a:'엄마 목소리였어요. 엄마 폰이 고장 났대요.',img2:'worried',reply:'수첩에 적어 둘게.',note:'엄마 목소리'},
   {id:'want',img:'ic3_otp',w:'뭘 달래?',a:'제 폰에 문자로 온 번호를 불러 달래요.',img2:'hesitant',reply:'수첩에 적어 둘게.',note:'번호 달래'},
   {id:'told',img:'symbol_secret_box',w:'불러 줬어?',a:'아니요. 머뭇거리는데 전화가 끊겼어요.',img2:'relieved',reply:'수첩에 적어 둘게.',note:'안 불러 줌'},
-  {id:'who',img:'ic_question',w:'누구 번호였어?',a:'처음 보는 번호였어요.',lv:'나가',img2:'surprised',reply:'수첩에 적어 둘게.',note:'새 번호'}],
+  {id:'who',img:'ic_question',w:'누구 번호였어?',a:'처음 보는 번호였어요.',lv:'나가',img2:'surprised',reply:'수첩에 적어 둘게.'}],
  askImg:p=>art('jun_'+({show:'worried'}[p]||p)),askDone:null}}
 
 /* ===== 공통: 이야기 듣기 ===== */
@@ -134,8 +137,8 @@ function sideHTML(Q,lv){
  return ''}
 B2.pick3=(Q,lv,P)=>{const ids=shuffle(Q.pool[lv],fi*7+3),n=ids.length,x0=Q.side?480:24,W=1256-x0,w=n===4?(W-60)/4:n===3?(W-80)/3:Math.min(300,(W-60)/2),gap=n===2?Math.min(60,W-2*w):(W-n*w)/(n-1);
  const xs=n===2?(x0+(W-(2*w+gap))/2):x0;
- P.innerHTML=sideHTML(Q,lv)+ids.map((id,k)=>`<button class="ch" data-v="${id}" style="left:${xs+k*(w+gap)}px;top:20px;width:${w}px;height:300px;font-size:${n===4?30:36}px">${pic(C[id].img)}${C[id].h||C[id].w}</button>`).join('')+
-  `<div class="c3tb" id="tb" style="left:${x0}px;right:24px;top:350px"></div>`;
+ P.innerHTML=sideHTML(Q,lv)+ids.map((id,k)=>`<button class="ch" data-v="${id}" style="left:${xs+k*(w+gap)}px;top:16px;width:${w}px;height:260px;font-size:${n===4?30:36}px">${pic(C[id].img)}${C[id].h||C[id].w}</button>`).join('')+
+  `<div class="c3tb" id="tb" style="left:${x0}px;right:300px;top:296px"></div>`;
  if(lv==='다')P.querySelector(`.ch[data-v="${Q.ans}"]`).classList.add('clue');
  P.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(cur.done)return;const v=b.dataset.v;answer(v,b);
   if(v===Q.ans){hideNext();seq3(Q.ok,(w,t)=>tbSet('tb',w,t),()=>{say(null);showNext()});if(S.fast)showNext()}
@@ -148,21 +151,21 @@ B2.mach3=(Q,lv,P)=>{Q.say=false;hideNext();const nC={'다':2,'나':3,'가':4}[lv
  const st={fed:false,vo:'chf',usedC:new Set(),usedV:new Set(),reacted:new Set(),busy:false,dialSaid:false};
  P.innerHTML=`<img class="c3i" src="${art('machine')}" style="left:10px;top:10px;height:460px" alt="">
  <div class="c3scr" id="mscr" style="left:76px;top:200px;width:238px;height:144px"><div class="c3wave" id="wave">${'<i></i>'.repeat(18)}</div><div id="mtx">목소리 없음</div></div>
- <div id="mr" style="position:absolute;left:520px;top:0;right:0;bottom:0"></div><div class="c3tb" id="tb" style="left:520px;right:24px;top:350px"></div>`;
+ <div id="mr" style="position:absolute;left:520px;top:0;right:0;bottom:0"></div><div class="c3tb" id="tb" style="left:520px;right:300px;top:322px"></div>`;
  const R2=$('mr'),wave=$('wave'),mtx=$('mtx');
  const vName=()=>MVOICE.find(v=>v.id===st.vo).w;
  const waveOn=v=>wave.classList.toggle('on',v);
  /* ① 재료 넣기 */
  R2.innerHTML=`<button class="ch" id="mic" style="left:40px;top:20px;width:320px;height:320px;font-size:40px"><img src="${art('machine_mic')}" alt="">목소리 넣기</button><img class="c3i" src="${art('chief_hello')}" style="right:16px;top:0;height:340px" alt="">`;
- setQ('마이크 버튼을 눌러 목소리를 넣어 보세요.');
+ setQ3('마이크를 눌러 목소리를 넣어요.','마이크 버튼을 눌러 목소리를 넣어 보세요.');
  if(lv==='다')$('mic').classList.add('clue');
  $('mic').onclick=()=>{if(st.fed||st.busy)return;st.busy=true;cur.taps++;$('mic').classList.add('ok');waveOn(true);mtx.textContent='듣는 중…';
   seq3([['chf','안녕, 나는 반장이야. 반가워.']],(w,t)=>tbSet('tb',w,t),()=>{waveOn(false);st.fed=true;st.busy=false;sfxOk();
    [...wave.children].forEach((b,k)=>b.style.height=(10+((k*37)%40))+'px');mtx.textContent='반장님 목소리 배움!';
-   setTimeout(()=>{if(cur.Q!==Q)return;$('tb').classList.remove('on');phase2();setQ('목소리가 들어갔어요. 이제 문장 카드를 넣어 보세요.')},reduce?100:700)})};
+   setTimeout(()=>{if(cur.Q!==Q)return;$('tb').classList.remove('on');phase2();setQ3('문장 카드를 넣어 보세요.','목소리가 들어갔어요. 이제 문장 카드를 넣어 보세요.')},reduce?100:700)})};
  /* ② 문장 카드 + 목소리 다이얼 */
- function phase2(){const two=nV>1,cw=two?230:300,ch=two?160:300;
-  R2.innerHTML=cards.map((c,k)=>`<button class="ch mc" data-k="${k}" style="left:${two?(k%2)*(cw+20):k*(cw+40)+20}px;top:${two?10+Math.floor(k/2)*(ch+16):20}px;width:${cw}px;height:${ch}px;font-size:${two?28:36}px">${pic(c.ic)}${c.w}</button>`).join('')+
+ function phase2(){const two=nV>1,cw=two?230:300,ch=two?150:290;
+  R2.innerHTML=cards.map((c,k)=>`<button class="ch mc" data-k="${k}" style="left:${two?(k%2)*(cw+20):k*(cw+40)+20}px;top:${two?6+Math.floor(k/2)*(ch+12):16}px;width:${cw}px;height:${ch}px;font-size:${two?28:36}px">${pic(c.ic)}${c.w}</button>`).join('')+
    (two?voices.map((v,k)=>`<button class="c3dial${v.id===st.vo?' on':''}" data-v="${v.id}" style="left:${2*(cw+20)+10}px;top:${6+k*140}px"><img src="${typeof v.img==='function'?v.img():art(v.img)}" alt="">${v.w}</button>`).join(''):'');
   if(two)R2.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${2*(cw+20)+10}px;top:${6+nV*140}px;width:210px;text-align:center;font:400 28px 'Black Han Sans';color:#F1EEE6">목소리 다이얼</div>`);
   mtx.textContent=vName()+' 목소리';if(two)$('tb').style.right='250px';
@@ -174,11 +177,11 @@ B2.mach3=(Q,lv,P)=>{Q.say=false;hideNext();const nC={'다':2,'나':3,'가':4}[lv
   R2.querySelectorAll('.c3dial').forEach(b=>b.onclick=()=>{if(st.busy)return;cur.taps++;st.vo=b.dataset.v;R2.querySelectorAll('.c3dial').forEach(x=>x.classList.toggle('on',x===b));b.classList.remove('hint');sfxPop();mtx.textContent=vName()+' 목소리'})}
  function marks(){R2.querySelectorAll('.c3dial').forEach(x=>x.classList.toggle('used',st.usedV.has(x.dataset.v)))}
  function check(){marks();const allC=st.usedC.size>=cards.length,allV=st.usedV.size>=voices.length;
-  if(!allV&&!st.dialSaid&&st.usedV.size>=1&&nV>1){st.dialSaid=true;setQ('다이얼을 돌려 다른 목소리로 바꿔 보세요.');const d=[...R2.querySelectorAll('.c3dial')].find(x=>!st.usedV.has(x.dataset.v));if(d)d.classList.add('hint');return}
+  if(!allV&&!st.dialSaid&&st.usedV.size>=1&&nV>1){st.dialSaid=true;setQ3('다이얼로 목소리를 바꿔 보세요.','다이얼을 돌려 다른 목소리로 바꿔 보세요.');const d=[...R2.querySelectorAll('.c3dial')].find(x=>!st.usedV.has(x.dataset.v));if(d)d.classList.add('hint');return}
   if(allC&&allV)phase3()}
  /* ③ 반전: 회색 물음표 카드 */
  function phase3(){$('tb').classList.remove('on');R2.innerHTML=`<button class="ch" id="qc" style="left:40px;top:20px;width:300px;height:300px;font-size:36px;background:#C9D1DB">${SVG.qcard}물음표 카드</button><img class="c3i" id="jn" src="${art('jun_worried')}" style="left:360px;top:30px;height:260px" alt="">`;
-  setQ('회색 물음표 카드가 남았어요. 넣어 볼까요?');if(lv==='다')$('qc').classList.add('clue');
+  setQ3('물음표 카드를 넣어 볼까요?','회색 물음표 카드가 남았어요. 넣어 볼까요?');if(lv==='다')$('qc').classList.add('clue');
   $('qc').onclick=()=>{if(st.busy)return;st.busy=true;cur.taps++;$('qc').classList.add('ok');waveOn(true);mtx.innerHTML='엄마 목소리<br>“네 폰에 온 번호 불러 줘.”';
    seq3([['mom','준호야, 엄마야. 네 폰에 온 번호 불러 줘.']],(w,t)=>tbSet('tb','fmom',t),()=>{waveOn(false);$('jn').src=art('jun_surprised');
     seq3([['jun','이거... 그때 그 목소리예요!'],['chf','기계가 흉내 낸 거야. 엄마는 여기 없어. 괜찮아.']],(w,t)=>{tbSet('tb',w,t);if(w==='chf')$('jn').src=art('jun_relieved')},()=>{infoDone(null)})})}}
@@ -187,7 +190,7 @@ B2.mach3=(Q,lv,P)=>{Q.say=false;hideNext();const nC={'다':2,'나':3,'가':4}[lv
 /* ===== 4장: 엄마 목소리 전화 ===== */
 B2.call3=(Q,lv,P)=>{Q.say=false;hideNext();sfxRing();
  P.innerHTML=`<div class="ringwrap ${reduce?'':'shake'}"><div class="c3ph" id="cph"><div class="hd">처음 보는 번호</div><div class="nm">${NEWNUM}</div><div class="nm" id="cst" style="margin-top:6px">전화가 왔어요</div><div class="face" style="background:#6B7688"></div></div></div>
- <img class="c3i" id="jn" src="${art('jun_call')}" style="right:16px;top:0;height:300px" alt=""><div class="c3tb" id="tb" style="left:470px;right:24px;top:300px"></div><button class="btnS" id="replay" style="left:470px;top:20px;display:none">다시 듣기</button>`;
+ <img class="c3i" id="jn" src="${art('jun_call')}" style="right:16px;top:0;height:300px" alt=""><div class="c3tb" id="tb" style="left:470px;right:300px;top:300px"></div><button class="btnS" id="replay" style="left:470px;top:20px;display:none">다시 듣기</button>`;
  const play=()=>{$('replay').style.display='none';seq3([['fmom','준호야, 엄마야. 엄마 폰이 고장 나서 다른 전화로 거는 거야.'],['fmom','네 폰에 문자로 온 번호 좀 불러 줘. 급해!']],(w,t)=>tbSet('tb',w,t),()=>{$('replay').style.display='block';
   const ph=$('cph');if(!ph.querySelector('.sms'))ph.insertAdjacentHTML('beforeend',`<div class="sms">[문자] 인증번호 <b>●●●●●●</b><br>다른 사람에게 알려 주지 마세요.</div>`);ph.querySelector('.face').style.display='none';
   if(!cur.done)infoDone(null)})};
@@ -200,21 +203,21 @@ B2.keys3=(Q,lv,P)=>{Q.say=false;hideNext();const real=['kAdult','kCode','kCall']
  P.innerHTML=`<div class="c3ph" id="cph" style="height:340px"><div class="hd">처음 보는 번호</div><div class="nm">${NEWNUM}</div><div class="nm" style="margin-top:6px">통화 중</div><div class="sms">[문자] 인증번호 <b>●●●●●●</b><br>다른 사람에게 알려 주지 마세요.</div></div>
  <svg class="c3ring" viewBox="0 0 786 40"><path d="M${x0-470+w/2} 30 Q393 -10 ${x0-470+(n-1)*(w+gap)+w/2} 30" fill="none" stroke="#C9D1DB" stroke-width="6"/></svg>`+
  keys.map((k,i)=>`<button class="ch key" data-v="${k}" style="left:${x0+i*(w+gap)}px;top:40px;width:${w}px;height:250px">${pic(C[k].img)}${C[k].w}</button>`).join('')+
- `<div class="c3tb" id="tb" style="left:470px;right:24px;top:316px"></div>`;
+ `<div class="c3tb" id="tb" style="left:470px;right:300px;top:304px"></div>`;
  if(lv==='다')P.querySelector('.ch[data-v="kAdult"]').classList.add('clue');
- setQ(Q.ask);let codeDone=false,busy=false;
+ setQ3('열쇠를 골라 확인해요.',Q.ask);let codeDone=false,busy=false;
  const toReal=(how)=>{busy=true;P.querySelectorAll('.ch').forEach(b=>b.classList.add('dim'));record();
   const pre=how==='kAdult'?[['jun','반장님, 엄마 목소리 전화가 왔어요.'],['chf','말해 줘서 고마워. 같이 저장된 엄마 번호로 걸어 보자.']]:[['nar','전화를 끊고, 연락처에 저장된 엄마 번호로 걸어요.']];
-  if(how==='kAdult')P.insertAdjacentHTML('beforeend',`<img class="c3i" src="${art('chief_listen')}" style="left:300px;top:150px;height:330px;z-index:9" alt="">`);
+  if(how==='kAdult')P.insertAdjacentHTML('beforeend',`<img class="c3i" id="chf3" src="${art('chief_listen')}" style="right:16px;top:20px;height:280px;z-index:9" alt="">`);
   seq3(pre,(w,t)=>tbSet('tb',w,t),()=>{sfxPop();$('cph').innerHTML=`<div class="hd">엄마</div><div class="nm">${MOMNUM} · 저장됨</div><div class="nm" style="margin-top:6px">거는 중…</div><img class="face" src="${art('mom_meeting')}" alt="">`;
-   setTimeout(()=>{if(cur.Q!==Q)return;$('cph').querySelectorAll('.nm')[1].textContent='통화 중';P.querySelectorAll('.ch,.c3ring').forEach(e=>e.style.visibility='hidden');
+   setTimeout(()=>{if(cur.Q!==Q)return;$('cph').querySelectorAll('.nm')[1].textContent='통화 중';P.querySelectorAll('.ch,.c3ring,#chf3').forEach(e=>e.style.visibility='hidden');
     P.insertAdjacentHTML('beforeend',`<img class="c3i" src="${art('mom_meeting')}" style="left:520px;top:10px;height:290px" alt=""><img class="c3i" src="${art('jun_phone_smile')}" style="right:16px;top:40px;height:250px" alt="">`);
     seq3([['mom','여보세요? 준호야, 엄마 회의 중이었어.'],['mom','엄마는 전화로 번호 달라고 안 해.'],['mom','이런 전화가 오면 지금처럼 끊고 엄마한테 걸어. 확인해 줘서 고마워.']],(w,t)=>tbSet('tb',w,t),()=>{cur.done=true;sfxOk();showNext()})},reduce?200:1200)})};
  P.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(busy||cur.done||b.classList.contains('used'))return;const v=b.dataset.v;cur.taps++;
   if(!real.includes(v)){if(cur.first===null)cur.first=false;if(!cur.wrong.includes(C[v].w))cur.wrong.push(C[v].w);b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),420);
    say('thinking',v==='tEar'?'목소리만 듣고는 몰라. 기계도 똑같이 말했잖아.':'잠깐! 번호는 아무에게도 안 줘.');if(cur.wrong.length>=HINT_AT[lv])cur.hint();return}
   if(cur.first===null)cur.first=true;b.classList.add('ok','used');b.classList.remove('hint','clue');sfxOk();
-  if(v==='kCode'){busy=true;seq3([['jun','엄마, 우리 집 암호가 뭐예요?'],['fmom','지금 그럴 시간 없어! 빨리 번호 불러 줘!'],['det','암호를 못 대네. 수상해.']],(w,t)=>tbSet('tb',w,t),()=>{busy=false;codeDone=true;setQ('진짜 엄마인지 어떻게 확인할까요? 열쇠를 골라 보세요.');
+  if(v==='kCode'){busy=true;seq3([['jun','엄마, 우리 집 암호가 뭐예요?'],['fmom','지금 그럴 시간 없어! 빨리 번호 불러 줘!'],['det','암호를 못 대네. 수상해.']],(w,t)=>tbSet('tb',w,t),()=>{busy=false;codeDone=true;setQ3('열쇠를 하나 더 골라요.','진짜 엄마인지 어떻게 확인할까요? 열쇠를 골라 보세요.');
    const a=P.querySelector('.ch[data-v="kAdult"]');if(a)a.classList.add('clue')});return}
   toReal(v)});
  cur.hint=()=>{const a=P.querySelector('.ch[data-v="kAdult"]');if(a)a.classList.add('hint')}};
@@ -234,26 +237,26 @@ function ctPhone(c,lv){const clue=lv==='다'?' clue':'';
  return `<div class="c3ph" style="background:#F6F3EC;color:#2B3A55"><div class="hd">학교 알림장</div><img src="${art('ic3_notice')}" style="display:block;width:200px;margin:14px auto" alt=""><div class="ms" id="l0" style="background:#fff;border:3px solid #2B3A55"></div></div>`}
 B2.ct3=(Q,lv,P)=>{Q.say=false;hideNext();const c=CT[Q.c],keyId=lv==='다'?'sKeyA':'sKey';Q.ans=c.ans==='key'?keyId:'sOk';
  P.innerHTML=ctPhone(Q.c,lv)+`<div class="c3rule"><img src="${art('symbol_secret_box')}" alt="">번호·비밀번호·카드는 누구에게도 안 줘요</div>`+
-  [keyId,'sOk'].map((id,k)=>`<button class="ch" data-v="${id}" style="left:${520+k*360}px;top:76px;width:300px;height:250px;display:none">${pic(C[id].img)}${C[id].w}</button>`).join('')+
-  `<div class="c3tb" id="tb" style="left:470px;right:24px;top:340px"></div>`;
+  [keyId,'sOk'].map((id,k)=>`<button class="ch" data-v="${id}" style="left:${520+k*360}px;top:66px;width:300px;height:226px;display:none">${pic(C[id].img)}${C[id].w}</button>`).join('')+
+  `<div class="c3tb" id="tb" style="left:470px;right:300px;top:306px"></div>`;
  sfxIn();
  const first=Q.c==='msg';const intro=first?[['nar','준호 휴대폰에 온 연락이에요.']]:[];
  const lineEl=k=>Q.c==='gma'||Q.c==='video'||Q.c==='notice'?$('l0'):$('l'+k);
  let li=0;seq3([...intro,...c.lines],(w,t)=>{if(w==='nar'&&first&&t.startsWith('준호 휴대폰')){$('qtext').textContent=t;return}const e=lineEl(li);if(e){e.textContent=t;if(Q.c==='video'&&lv==='다'&&/카드/.test(t))e.classList.add('clue')}if(Q.c!=='msg')li=0;else li++;
   if(Q.c==='notice'){$('l0').textContent='내일은 체육복을 입고 와요.'}},
-  ()=>{if(cur.Q!==Q)return;P.querySelectorAll('.ch').forEach(b=>b.style.display='flex');if(lv==='다')P.querySelector(`.ch[data-v="${Q.ans}"]`).classList.add('clue');setQ('달라는 연락에는 열쇠, 괜찮은 연락에는 괜찮아요 도장을 찍어요.')});
+  ()=>{if(cur.Q!==Q)return;P.querySelectorAll('.ch').forEach(b=>b.style.display='flex');if(lv==='다')P.querySelector(`.ch[data-v="${Q.ans}"]`).classList.add('clue');setQ3('어떤 도장을 찍을까요?','달라는 연락에는 열쇠, 괜찮은 연락에는 괜찮아요 도장을 찍어요.')});
  P.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(cur.done)return;const v=b.dataset.v;answer(v,b);
   if(v!==Q.ans){say('thinking',c.wrong);return}
   hideNext();let ok=c.ok.slice();if(c.okEasy&&lv==='다')ok.splice(1,0,c.okEasy);
-  seq3(ok,(w,t)=>{tbSet('tb',w,t);if(c.okImg&&(w==='mom'||w==='aunt')){if(Q.c==='video'){$('vimg').src=art(c.okImg);P.querySelector('.vh').textContent='이모 · 저장된 번호'}else P.insertAdjacentHTML('beforeend',`<img class="c3i" src="${art(c.okImg)}" style="left:300px;top:120px;height:220px;z-index:9" alt="">`)}},()=>{say(null);showNext()});if(S.fast)showNext()});
+  seq3(ok,(w,t)=>{tbSet('tb',w,t);if(c.okImg&&(w==='mom'||w==='aunt')){if(Q.c==='video'){$('vimg').src=art(c.okImg);P.querySelector('.vh').textContent='이모 · 저장된 번호'}else{const ph=P.querySelector('.c3ph');ph.innerHTML=`<div class="hd">엄마</div><div class="nm">${MOMNUM} · 저장됨</div><img class="face" src="${art(c.okImg)}" alt="">`}}},()=>{say(null);showNext()});if(S.fast)showNext()});
  if(S.fast)setTimeout(()=>P.querySelectorAll('.ch').forEach(b=>b.style.display='flex'),300)};
 
 /* ===== 6장: 정리판 ===== */
 B2.board3=(Q,lv,P)=>{Q.say=false;hideNext();const easy=lv==='다';
  const CARDS=[{id:'c',x:520,y:120,r:-1.5,img:'shadow_phone',cap:'누가 했을까?',bg:'#2B3A55'},
-  {id:'a',x:40,y:20,r:-4,img:easy?'ic3_otp':'jun_call',cap:easy?'번호 달래요':'엄마 목소리 전화',clue:1},
-  {id:'b',x:60,y:228,r:3,img:easy?'ic3_game':'ic3_game',cap:easy?'비밀번호 달래요':'엄마 메신저',clue:1},
-  {id:'d',x:980,y:130,r:-3,img:easy?'ic3_card':'aunt_video',cap:easy?'카드 달래요':'이모 영상통화',clue:1}];
+  {id:'a',x:40,y:16,r:-4,img:easy?'ic3_otp':'jun_call',cap:easy?'번호 달래요':'엄마 목소리 전화',clue:1},
+  {id:'b',x:250,y:222,r:3,img:easy?'ic3_game':'ic3_game',cap:easy?'비밀번호 달래요':'엄마 메신저',clue:1},
+  {id:'d',x:960,y:60,r:-3,img:easy?'ic3_card':'aunt_video',cap:easy?'카드 달래요':'이모 영상통화',clue:1}];
  P.innerHTML=`<div class="board" id="bd"></div><svg id="str" viewBox="0 0 1252 480" style="position:absolute;left:24px;top:10px;width:1252px;height:480px;pointer-events:none;z-index:6"></svg><div id="pins" style="position:absolute;left:24px;top:10px;width:1252px;height:480px;pointer-events:none;z-index:7"></div>`;
  const B={CARDS,sel:null,done:new Set(),el:{},pin:{}};
  CARDS.forEach(c=>{const d=document.createElement('button');d.className='pol';d.style.cssText=`left:${c.x}px;top:${c.y}px;transform:rotate(${c.r}deg);${c.cap.length>6?'width:240px':''}`;
@@ -269,7 +272,7 @@ B2.board3=(Q,lv,P)=>{Q.say=false;hideNext();const easy=lv==='다';
   if(c.id==='c'){if(B.sel)link(B.sel);else{B.el.c.classList.add('sel')}return}
   if(B.done.has(c.id))return;if(B.el.c.classList.contains('sel')){B.el.c.classList.remove('sel');link(c.id);return}
   Object.values(B.el).forEach(n=>n.classList.remove('sel'));B.sel=c.id;B.el[c.id].classList.add('sel');pins()}
-setQ(Q.ask);cur.hint=()=>{const n=CARDS.find(c=>c.clue&&!B.done.has(c.id));if(n)B.el[n.id].classList.add('hint')};
+setQ3('가짜 연락을 가운데에 이어요.',Q.ask);cur.hint=()=>{const n=CARDS.find(c=>c.clue&&!B.done.has(c.id));if(n)B.el[n.id].classList.add('hint')};
  if(lv==='다')cur.hint()};
 
 /* ===== 6장: 우리 집 확인 약속 ===== */
@@ -304,7 +307,7 @@ const PAGES3=[[
 {poly:L4[1],line:'어제 오후, 준호는 혼자 거실에서 숙제를 하고 있었어요.',html:()=>`${LIV}<img src="${art('jun_homework')}" style="left:830px;top:120px;height:230px">
 <div class="cap" style="left:680px;top:40px;font-size:26px">어제 오후, 준호는 혼자<br>거실에서 숙제를 하고 있었어요.</div>`},
 {poly:L4[2],line:'따르릉, 휴대폰이 울렸어요. 처음 보는 번호예요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>${speed(300,540,110,90,'rgba(241,238,230,.3)')}
-${RINGP(170,400,240,280,'처음 보는 번호',NEWNUM,'전화가 왔어요')}<div class="fx" style="left:60px;top:390px;font-size:60px;transform:rotate(-8deg)">따르릉!</div>
+${RINGP(240,400,240,280,'처음 보는 번호',NEWNUM,'전화가 왔어요')}<div class="fx" style="left:40px;top:560px;font-size:60px;transform:rotate(-8deg)">따르릉!</div>
 <div class="cap" style="left:300px;top:620px;font-size:24px">처음 보는 번호예요.</div>`},
 {poly:L4[3],line:'준호야, 엄마야. 엄마 폰이 고장 나서 다른 전화로 거는 거야. 엄마랑 똑같은 목소리였어요.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${art('jun_call')}" style="left:900px;top:420px;height:270px">${sbox(600,390,300,'준호야, 엄마야.<br>엄마 폰이 고장 나서<br>다른 전화로 거는 거야.',24,'tr')}
@@ -336,7 +339,7 @@ ${sbox(720,60,330,'엄마 목소리인데<br>엄마가 아니라니,<br>그게 �
 3:()=>two3({line:'가족만 아는 암호를 골랐어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('ic3_penguin')}" style="left:150px;top:200px;height:320px"><div class="cap" style="left:44px;top:40px;font-size:30px">가족만 아는 암호를 골랐어요.</div>`},
  {line:'우리 집 진짜 암호는 집에 가서 정할래요. 쉿!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
-<img src="${art('jun_phone_smile')}" style="left:760px;top:330px;height:320px">${sbox(740,70,440,'우리 집 진짜 암호는<br>집에 가서 정할래요. 쉿!',36,'br')}`}),
+<img src="${art('jun_relieved')}" style="left:760px;top:330px;height:320px">${sbox(740,70,440,'우리 집 진짜 암호는<br>집에 가서 정할래요. 쉿!',36,'br')}`}),
 4:()=>two3({line:'엄마 목소리가 번호를 달라고 했어요. 저장된 번호로 걸어 진짜 엄마를 찾았어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
 ${RINGP(60,200,240,260,'처음 보는 번호',NEWNUM,'번호 달래요')}${RINGP(330,200,240,260,'엄마',MOMNUM,'저장된 번호')}
 <div class="cap" style="left:44px;top:40px;font-size:26px">엄마 목소리가 번호를 달라고 했어요.<br>저장된 번호로 걸어 진짜 엄마를 찾았어요.</div>`},

@@ -5,7 +5,7 @@ const b=await chromium.launch({args:["--autoplay-policy=no-user-gesture-required
 await p.addInitScript(()=>{try{speechSynthesis.speak=u=>setTimeout(()=>{u.onend&&u.onend()},300);speechSynthesis.cancel=()=>{}}catch(e){}});
 const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error')er.push(m.text())});
 const lv=process.argv[2]||'가',HR=process.argv[3]||'hero',D='/tmp/c3'+lv;require('fs').rmSync(D,{recursive:true,force:true});require('fs').mkdirSync(D,{recursive:true});let n=0;const W=t=>p.waitForTimeout(t);
-const shot=async(t)=>{await p.screenshot({path:`${D}/${String(n++).padStart(3,'0')}_${t||''}.png`})};
+const scw=new Set();const shot=async(t)=>{(await p.evaluate(()=>{const o=[];document.querySelectorAll('*').forEach(e=>{if(e.scrollTop||e.scrollLeft){o.push(e.id||e.className);e.scrollTop=0;e.scrollLeft=0}});if(scrollX||scrollY){o.push('window');scrollTo(0,0)}return o})).forEach(x=>scw.add(x));await p.screenshot({path:`${D}/${String(n++).padStart(3,'0')}_${t||''}.png`})};
 const drain=async(tag)=>{await W(900);for(let g=0;g<60;g++){const vis=await p.evaluate(()=>!document.getElementById('book').classList.contains('hide'));if(!vis)break;await W(1200);await shot('cut'+(tag||''));await p.click('#next',{timeout:3000}).catch(()=>{});}await W(1200)};
 const nextVisible=()=>p.evaluate(()=>getComputedStyle(document.getElementById('nextBtn')).display!=='none'&&document.getElementById('nextBtn').textContent.includes('다음'));
 const waitNext=async(ms)=>{for(let t=0;t<(ms||40000);t+=300){if(await nextVisible())return true;await W(300)}er.push('다음 버튼이 안 나옴: '+await p.evaluate(()=>FLOW[fi].type+' '+(FLOW[fi].id||FLOW[fi].key)));return false};
@@ -37,5 +37,5 @@ while(guard++<60){const st=await p.evaluate(()=>({fi,n:FLOW.length,mode,t:FLOW[f
  er.push('모르는 장면 '+JSON.stringify(st));break}
 await W(1500);await shot('result');if(await p.$('#tTime')){await cl('#tTime',800);await shot('teacher')}else er.push('결과 화면이 안 나옴');
 const log=await p.evaluate(()=>JSON.parse(localStorage.getItem('casefile-proto-results')||'[]').pop());
-console.log(lv,HR,'오류',er.length,er.slice(0,8));console.log(JSON.stringify(log&&log.log.filter(x=>!x.info)));
+console.log(lv,HR,'오류',er.length,er.slice(0,8),'스크롤된 곳(검사 도구 클릭 탓)',[...scw]);console.log(JSON.stringify(log&&log.log.filter(x=>!x.info)));
 await b.close()})();
