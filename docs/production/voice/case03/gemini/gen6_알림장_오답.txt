@@ -1,0 +1,11 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Sherlock = 설록 탐정(Puck), Bora = 보라 탐정(Leda)
+# 받으면 c03_det032a(설록), c03_det032b(보라)로 자른다. 사건 No.03 5장 연락 목록 알림장 오답.
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Sherlock: 알림장은 아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.
+
+Bora: 알림장은 아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.
