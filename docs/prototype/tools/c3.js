@@ -2,7 +2,7 @@
    브라우저 음성은 0.3초 뒤 끝난 것으로 바꿔 빨리 돈다. 장면마다 /tmp/c3<단계>/에 화면을 찍는다 */
 const {chromium}=require('playwright');const path=require('path');(async()=>{
 const b=await chromium.launch({args:["--autoplay-policy=no-user-gesture-required"]});const p=await b.newPage({viewport:{width:1280,height:720}});
-await p.addInitScript(()=>{try{speechSynthesis.speak=u=>setTimeout(()=>{u.onend&&u.onend()},300);speechSynthesis.cancel=()=>{}}catch(e){}});
+await p.addInitScript(()=>{try{speechSynthesis.speak=u=>(window.__tts=window.__tts||[]).push(u.text)&&setTimeout(()=>{u.onend&&u.onend()},300);speechSynthesis.cancel=()=>{};HTMLMediaElement.prototype.play=function(){(window.__au=window.__au||[]).push(this.getAttribute('src')||this.src);setTimeout(()=>{this.onended&&this.onended()},300);return Promise.resolve()};HTMLMediaElement.prototype.pause=function(){}}catch(e){}});
 const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error')er.push(m.text())});
 const lv=process.argv[2]||'가',HR=process.argv[3]||'hero',D='/tmp/c3'+lv;require('fs').rmSync(D,{recursive:true,force:true});require('fs').mkdirSync(D,{recursive:true});let n=0;const W=t=>p.waitForTimeout(t);
 const scw=new Set();const shot=async(t)=>{(await p.evaluate(()=>{const o=[];document.querySelectorAll('*').forEach(e=>{if(e.scrollTop||e.scrollLeft){o.push(e.id||e.className);e.scrollTop=0;e.scrollLeft=0}});if(scrollX||scrollY){o.push('window');scrollTo(0,0)}return o})).forEach(x=>scw.add(x));await p.screenshot({path:`${D}/${String(n++).padStart(3,'0')}_${t||''}.png`})};
@@ -38,4 +38,6 @@ while(guard++<60){const st=await p.evaluate(()=>({fi,n:FLOW.length,mode,t:FLOW[f
 await W(1500);await shot('result');if(await p.$('#tTime')){await cl('#tTime',800);await shot('teacher')}else er.push('결과 화면이 안 나옴');
 const log=await p.evaluate(()=>JSON.parse(localStorage.getItem('casefile-proto-results')||'[]').pop());
 console.log(lv,HR,'오류',er.length,er.slice(0,8),'스크롤된 곳(검사 도구 클릭 탓)',[...scw]);console.log(JSON.stringify(log&&log.log.filter(x=>!x.info)));
+const tts=await p.evaluate(()=>[...new Set(window.__tts||[])]);console.log('녹음 없이 기계음으로 읽은 문장',tts.length);tts.forEach(t=>console.log('  TTS:',t));
+const au=await p.evaluate(()=>[...new Set(window.__au||[])]);const fs=require('fs');const bad=au.filter(s=>/voice\//.test(s)&&!fs.existsSync(require('path').join(__dirname,'..',decodeURI(s.replace(/^.*?(voice\/)/,'$1')))));console.log('녹음 재생',au.filter(s=>/voice\//.test(s)).length,'개, 없는 파일',bad);
 await b.close()})();

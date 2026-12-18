@@ -229,7 +229,7 @@ const CT={
  gma:{who:'gma',lines:[['gma','준호야, 할머니다. 밥은 먹었니?'],['gma','주말에 놀러 오렴. 할머니가 맛있는 거 해 줄게.']],ans:'ok',ok:[['det','저장된 할머니 번호고, 아무것도 달라지 않아. 괜찮아요!']],wrong:'할머니는 아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.'},
  video:{who:'faunt',lines:[['faunt','준호야, 이모야! 이모가 폰을 두고 나와서 친구 폰으로 거는 거야.'],['faunt','이모 얼굴 맞지?'],['faunt','엄마 카드 사진 좀 찍어서 보내 줄래?']],ans:'key',
   ok:[['det','얼굴은 이모 같아도, 카드를 달래. 확인 열쇠!'],['aunt','여보세요? 이모 폰 여기 있는데?'],['aunt','그건 이모 아니었어. 물어봐 줘서 고마워.']],okEasy:['chf','같이 저장된 이모 번호로 걸어 보자.'],okImg:'aunt_laugh',wrong:'얼굴도 흉내 낼 수 있어. 카드를 달라고 했지?'},
- notice:{who:'nar',lines:[['nar','학교 알림장이에요. 내일은 체육복을 입고 와요.']],ans:'ok',ok:[['det','아무것도 달라지 않아. 괜찮아요!']],wrong:'아무것도 달라지 않았어. 괜찮아요 도장을 찍어도 돼.'}};
+ notice:{who:'nar',lines:[['nar','학교 알림장이에요. 내일은 체육복을 입고 와요.']],ans:'ok',ok:[['det','아무것도 달라지 않아. 괜찮아요!']],wrong:'아무것도 달라지 않아. 괜찮아요!'}};
 function ctPhone(c,lv){const clue=lv==='다'?' clue':'';
  if(c==='msg')return `<div class="c3ph"><div class="hd">메신저</div><div class="nm">${NEWNUM}</div><div class="tg">새 번호</div><div class="ms" id="l0"></div><div class="ms${clue}" id="l1"></div></div>`;
  if(c==='gma')return `<div class="c3ph"><div class="hd">할머니</div><div class="nm">저장된 번호</div><img class="face" src="${art('grandma_call')}" alt=""><div class="ms" id="l0" style="font-size:24px"></div></div>`;
@@ -359,7 +359,7 @@ end:()=>[[
 ${sbox(980,90,240,'엄마,<br>우리 집 암호는요?',24,'bl')}<img src="${art('mom_thanks')}" style="left:1080px;top:200px;height:190px">${sbox(1000,330,240,'확인해 줘서 고마워,<br>우리 아들.',20,'tr')}`},
 {poly:L3[2],line:'다시 탐정 사무소. 고마워요! 이제 달라는 연락이 오면 꼭 확인할게요.',html:()=>`<img src="art/bg_office_day.webp" style="left:0;top:414px;width:1280px;height:300px;object-fit:cover">
 <img src="${art('jun_relieved')}" style="left:150px;top:440px;height:250px"><div class="cap" style="left:44px;top:436px;font-size:22px">다시 탐정 사무소.</div>${sbox(560,470,440,'고마워요! 이제 달라는 연락이 오면<br>꼭 확인할게요.',30,'tl')}`}],[
-{poly:L2[0],line:'목소리가 같아도, 얼굴이 같아도, 확인!',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(320,460,130,110,'rgba(16,20,27,.6)')}
+{poly:L2[0],line:'목소리가 같아도, 얼굴이 같아도. 확인!',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(320,460,130,110,'rgba(16,20,27,.6)')}
 <img src="${hero('bye')}" style="left:60px;top:330px;height:360px"><img src="art/chief_cheer.webp" style="left:330px;top:390px;height:300px">
 ${sbox(60,60,520,'목소리가 같아도,<br>얼굴이 같아도,',40,'bl')}<div class="fx" style="left:300px;top:250px;font-size:96px;transform:rotate(-6deg)">확인!</div>`},
 {poly:L2[1],line:'세 번째 사건 해결! 다음 사건에서 또 만나!',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>${speed(960,360,130,100,'rgba(241,238,230,.35)')}

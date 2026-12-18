@@ -230,10 +230,10 @@ P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i cla
 <div class="cpn"><span id="cfn"></span><i class="caret" id="cc1"></i></div><div class="cpt" style="font-size:${t.length>4?108:128}px"><i class="hl" id="chl">${[...t].map(c=>`<span>${c}</span>`).join('')}</i></div><div class="cps"><span id="cfs"></span><i class="caret" id="cc3" style="display:none"></i></div></div></div>
 <svg class="fr" viewBox="0 0 760 462"><path d="M4 372L756 352V446q0 12-12 12H16q-12 0-12-12Z" fill="#E7BC6C" stroke="#10141B" stroke-width="7" stroke-linejoin="round"/><path d="M420 362L756 353V446q0 12-12 12H520Z" fill="url(#ht)"/><path d="M24 392L380 383" stroke="#F6DFA6" stroke-width="6" stroke-linecap="round"/></svg></div></div>`;
 $('actTag').textContent=`${n}장 · ${t}`;$('qtext').textContent='';const q=s=>document.getElementById(s);
-if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq([`${n}장, ${t}`,ln]);chGo(cb);return}
+if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq(CASE===3?[`${n}장. ${ln}`]:[`${n}장, ${t}`,ln]);chGo(cb);return}
 at(200,sfxWhoosh);at(950,()=>noise(.3,2200,700,.07,1));
 let t0=1500;[...nn].forEach((c,i)=>at(t0+i*130,()=>{if(!q('cfn'))return;q('cfn').textContent+=c;sfxKey()}));
-t0+=nn.length*130+250;at(t0,()=>{if(!q('cc1'))return;q('cc1').style.display='none';speakSeq([`${n}장, ${t}`,ln])});
+t0+=nn.length*130+250;at(t0,()=>{if(!q('cc1'))return;q('cc1').style.display='none';speakSeq(CASE===3?[`${n}장. ${ln}`]:[`${n}장, ${t}`,ln])});
 [...t].forEach((c,i)=>at(t0+i*170,()=>{const e=P.querySelectorAll('#chl span')[i];if(!e)return;e.classList.add('on');c===' '?sfxSpace():sfxKey()}));
 t0+=t.length*170+120;at(t0,()=>{if(!q('chl'))return;q('chl').classList.add('go');noise(.4,900,2500,.05,1)});
 t0+=600;at(t0,()=>{if(q('cc3'))q('cc3').style.display='inline-block'});
