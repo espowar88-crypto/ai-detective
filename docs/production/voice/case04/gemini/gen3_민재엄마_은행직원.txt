@@ -1,0 +1,20 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: MinjaeMom = 민재 엄마(새 인물), Bank = 은행 직원(새 인물)
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+MinjaeMom: 그럼요. 반장님이랑 같이 봐도 돼, 민재야.
+
+Bank: 네, 은행입니다. 무엇을 도와드릴까요?
+
+Bank: 어떤 할머니께서 검찰이라는 전화를 받고, 이 통장으로 돈을 보내셨어요.
+
+Bank: 그리고 같은 날, 누군가 이 카드로 돈을 뽑아 갔어요.
+
+Bank: 할머니께서 신고하셔서 통장을 멈췄어요.
+
+MinjaeMom: 민재야, 말해 줘서 고마워. 엄마랑 같이 은행 가자.
+
+MinjaeMom: 이제 이 카드는 민재만 쓰는 거야.

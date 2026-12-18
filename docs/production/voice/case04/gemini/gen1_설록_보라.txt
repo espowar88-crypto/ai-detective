@@ -1,0 +1,38 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Sherlock = 설록 탐정(Puck), Bora = 보라 탐정(Leda)
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Sherlock: 카드를 빌리는데 돈을 준다고? 사건이다!
+
+Bora: 카드를 빌리는데 돈을 준다고? 사건이다!
+
+Sherlock: 어서 와. 무슨 일인지 말해 줄래?
+
+Bora: 어서 와. 무슨 일인지 말해 줄래?
+
+Sherlock: 카드를 빌리는데 왜 돈을 줄까?
+
+Bora: 카드를 빌리는데 왜 돈을 줄까?
+
+Sherlock: 일어난 순서대로 사진 카드를 놓아 보자.
+
+Bora: 일어난 순서대로 사진 카드를 놓아 보자.
+
+Sherlock: 카드는 누가 부탁해도 비밀 상자야.
+
+Bora: 카드는 누가 부탁해도 비밀 상자야.
+
+Sherlock: 모르는 사람 물건을 대신 받아서 전해 주는 것도 범인의 일을 돕는 거야.
+
+Bora: 모르는 사람 물건을 대신 받아서 전해 주는 것도 범인의 일을 돕는 거야.
+
+Sherlock: 하늘이, 다온이, 준호 사건이 모두 같은 조직이었어!
+
+Bora: 하늘이, 다온이, 준호 사건이 모두 같은 조직이었어!
+
+Sherlock: 네 번째 사건 해결!
+
+Bora: 네 번째 사건 해결!

@@ -9,7 +9,7 @@ const lensAt=async(sel)=>{const bb=await p.locator(sel).boundingBox();const x=bb
 await p.goto('file:///home/user/work/proto/index.html');await p.evaluate(()=>setInterval(()=>{const b=document.getElementById('nextBtn');if(b&&b.textContent.includes('시작')&&b.style.display==='block')b.click()},400));await W(1200);
 await p.click('#gear');await W(300);await p.click(`.tLv[data-l="${lv}"]`);await W(200);await p.click('#tX');
 await p.click('#startBtn');await W(700);await p.click('#pick button[data-h="hero"]');await W(1200);await shot('files');
-await cl('.file[data-n="3"]',600);await cl('.file[data-n="2"]',1800);await shot('open');
+await cl('.file[data-n="2"]',1800);await shot('open');
 // 여는 컷신을 한 컷씩 넘기며 찍기
 await drain('op');
 await p.waitForSelector('#play .ch.ask',{timeout:20000});await W(800);await shot('ask');for(const a of await p.$$('#play .ch.ask')){await a.click();await W(3500)}await W(6000);await shot('ask2');await nxt();

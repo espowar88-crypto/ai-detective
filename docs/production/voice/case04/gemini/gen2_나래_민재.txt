@@ -1,0 +1,34 @@
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Narae = 나래(새 인물, 6학년 여자아이), Minjae = 민재(새 인물, 6학년 남자아이)
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Narae: 카드 빌려주는 게 뭐 어때서...?
+
+Minjae: 카드가 안 된다고요?
+
+Minjae: 나도 딥페이커 형한테 카드 빌려줬었어...
+
+Narae: 카드를 빌려 달래요. 그리고 민재 카드가 막혔어요!
+
+Narae: 게임에서 만난 딥페이커라는 형이요. 아이템도 줬어요.
+
+Narae: 제 카드요. 하루만요. 비밀번호도 같이요.
+
+Narae: 2만 원이요. 친구 데려오면 만 원 더 준대요.
+
+Minjae: 지난주에 빌려줬다가 돌려받았는데, 오늘 편의점에서 안 된대요.
+
+Minjae: 저 30만 원 받은 적도, 뽑은 적도 없어요!
+
+Minjae: 그럼... 딥페이커 형이...?
+
+Narae: 연필은 빌려줘도 되지만, 카드는 안 돼요!
+
+Minjae: 고맙습니다. 이제 아무한테도 카드 안 빌려줄게요.
+
+Minjae: 네, 약속해요!
+
+Narae: 엄마한테 말하길 정말 잘했어요.

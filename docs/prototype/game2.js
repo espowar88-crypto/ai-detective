@@ -43,7 +43,7 @@ const art=k=>`art/${k}.webp`;
 /* ===== 사건별 설정 ===== */
 const CS1={n:1,pages:PAGES,cuts:CUTS,flow:FLOW,chap:CHAP,chline:CHLINE,ask:ASK,askImg:p=>art('friend_'+p),askDone:'정보를 모았어요! 하늘이는 택배를 시키지 않았어요.'};
 let CS=CS1;
-function setCase(n){CASE=n;document.body.dataset.cs=n;CS=n===1?CS1:n===3?mkCase3():mkCase2();CC=CS.cuts;FLOW=CS.flow;CHAP=CS.chap;CHLINE=CS.chline;ASK=CS.ask;
+function setCase(n){CASE=n;document.body.dataset.cs=n;CS=n===1?CS1:n===4?mkCase4():n===3?mkCase3():mkCase2();CC=CS.cuts;FLOW=CS.flow;CHAP=CS.chap;CHLINE=CS.chline;ASK=CS.ask;
 $('ttlT').innerHTML=`사건 No.0${n}<br><b>시작!</b>`}
 
 /* ===== No.02 데이터 ===== */
@@ -76,7 +76,7 @@ const flow=[
  {ch:1,type:'ask',key:'1장',ask:'다온이에게 물어봐요. 카드를 눌러요.'},
  {ch:1,type:'stopsig',key:'1장 멈춤 신호',ask:'쪽지에서 이상한 곳을 찾아 눌러요.'},
  {ch:1,type:'boardq',id:'1-판',ask:'범인이 알고 싶은 것은 무엇일까요?',ans:'home',pool:{'다':['home','color'],'나':['home','color','chara'],'가':['home','color','chara','food']}},
- {ch:1,type:'chief',ask:'반장님 이야기를 들어 봐요.',lines:['반장님은 탐정 사무소의 어른이에요. 어려운 일이 생기면 함께 생각해 줘요.','다온이 태블릿을 같이 살펴보자.'],img:'chief_hello'},
+ {ch:1,type:'chief',ask:'반장님 이야기를 들어 봐요.',lines:['반장님은 탐정 사무소의 어른이에요. 어려운 일이 생기면 함께 생각해 줘요.','다온이 태블릿을 같이 살펴보자꾸나.'],img:'chief_hello'},
  {ch:1,type:'hub'}];
 return {n:2,pages:PAGES2,cuts:CUTS2,flow,chap:{1:'의뢰 듣기',5:'쪽지',6:'반장님 보고'},chline:{1:'다온이 이야기를 들어 보자.',5:'쪽지가 왔어. 먼저 멈추자!',6:'반장님께 말씀드리자.'},
  ask:[{id:'got',img:'ic2_gift',w:'뭘 받았어?',a:'공짜 황금 날개를 준대요!',img2:'show',reply:'그랬구나. 적어 둘게.'},
@@ -131,8 +131,8 @@ else{Q.say=false;setQ(done.length?'다음에는 어디를 볼까요?':'다온이
 cur.done=true;cur.hint=()=>{const b=P.querySelector('.appb:not(.did):not(.lock)');if(b)b.classList.add('hint')}};
 function openApp(a){if(a==='dm'){const st=[];DMS.forEach(d=>{st.push({ch:5,type:'dm',id:'쪽지'+d.n,dm:d,skip:d.skip,ask:'어떻게 답장할까요?'});if(d.n===3)st.push({ch:5,type:'dmsig',key:'5장 이상한 말',skip:['다'],ask:'쪽지에서 이상한 말을 찾아 눌러요.'})});
  st.push({ch:5,type:'three',key:'5장 세 카드'});
- st.push({ch:6,type:'card',id:'6-1',ask:'반장님: 모르는 사람이 내 정보를 물으면?',ans:'secretA',pool:{'다':['secretA','tellA'],'나':['secretA','tellA'],'가':['secretA','tellA','tellBit']},praise:'맞아! 비밀이야.',praiseBy:'chief'});
- st.push({ch:6,type:'card',id:'6-2',ask:'반장님: 벌써 알려 준 게 있으면?',ans:'adultSay',pool:{'다':['adultSay','hideA'],'나':['adultSay','hideA'],'가':['adultSay','hideA','fixAlone']},praise:'말해 줘서 고마워.',praiseBy:'chief'});
+ st.push({ch:6,type:'card',id:'6-1',ask:'반장님: 모르는 사람이 내 정보를 물으면?',ans:'secretA',pool:{'다':['secretA','tellA'],'나':['secretA','tellA'],'가':['secretA','tellA','tellBit']},praise:'그렇지! 비밀이란다.',praiseBy:'chief'});
+ st.push({ch:6,type:'card',id:'6-2',ask:'반장님: 벌써 알려 준 게 있으면?',ans:'adultSay',pool:{'다':['adultSay','hideA'],'나':['adultSay','hideA'],'가':['adultSay','hideA','fixAlone']},praise:'말해 줘서 고맙구나.',praiseBy:'chief'});
  st.push({ch:6,type:'confess',key:'털어놓기',ask:'빨간 칸을 눌러서 반장님께 가져가요.'});
  FLOW.splice(fi+1,FLOW.length,...st);nextStep();return}
 const ord=APPORD.length+1,ch=ord+1;APPORD.push({app:a,ord});CHAP[ch]=APPS[a].w;CHLINE[ch]=APPS[a].line;S.log.push({key:'앱 순서',info:true,order:APPORD.map(x=>APPS[x.app].w).join('→')});
@@ -253,7 +253,7 @@ const showReplies=()=>{const ids=shuffle(d.pool[lv],d.n*3+1);$('rp').innerHTML=i
   if(v!==d.ans){sayOff();setTimeout(()=>say('thinking',{r1b:'번호는 비밀이야. 다시 해 볼까요?',r1c:'엄마 번호도 내 정보만큼 소중해.',r2b:'비밀번호는 아무에게도 안 알려 줘.',r2c:'힌트도 알려 주면 안 돼.',r3b:'서두르라는 말에 멈춰야 해.',r3c:'사진도 내 정보야.',r4b:'보내면 또 달라고 해. 보내지 않아요.',r4c:'지우면 증거가 사라져. 지우지 말자.'}[v]||'다시 해 볼까요?'),40);return}
   if(d.reply){DMLOG.push({t:txt});DMLOG.push({t:d.reply,me:1});ms.insertAdjacentHTML('beforeend',`<p class="me">${d.reply}</p>`);ms.scrollTop=9999;{const pr=d.reply==='비밀이에요.'?'잘했어! 내 정보는 비밀이야.':'잘했어! 비밀번호는 나만 알아.';voStop();voPlay(['voice/'+(d.reply==='비밀이에요.'?'c02_dao008':'c02_dao009')+'.mp3'],()=>say('happy',pr))}}
   else if(d.n===3){DMLOG.push({t:txt});say('happy','맞아! 답장하지 않고 어른에게.')}
-  else{say('chief','잘 골랐어.');}})};
+  else{say('chief','잘 골랐구나.');}})};
 cur.hint=()=>{const b=$('rp').querySelector(`[data-v="${d.ans}"]`);if(b)b.classList.add('hint')};Q.ans=d.ans};
 B2.dmsig=(Q,lv,P)=>{P.innerHTML=`<img class="shd2b" src="${art('op_laptop')}" alt="">`+DMSIG.map((s,k)=>`<button class="part sg" data-v="${s.id}" style="left:${k<3?24:652}px;top:${k<3?10+k*112:66+(k-3)*112}px;width:604px;height:100px"><em><img src="${art(s.ic)}" alt=""></em><span>${s.t}</span></button>`).join('')+nbHTML(DMSIG.filter(s=>s.sig).map(s=>s.note));
 const got=new Set();P.querySelectorAll('.sg').forEach(b=>b.onclick=()=>{if(cur.done)return;const s=DMSIG.find(x=>x.id===b.dataset.v);cur.taps++;if(!s.sig){say('thinking','이 말만으로는 알 수 없어. 다른 말을 찾아봐요.');return}
@@ -272,8 +272,8 @@ P.querySelectorAll('#bd2 .slot').forEach(b=>b.onclick=()=>{const k=b.dataset.s;s
  if(!left.has(k)){if(BD[k]==='lock')return;cur.taps++;say('chief','여기는 아까 가렸지?');return}P.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=k});
 $('chiefb').onclick=()=>{if(!sel){say('thinking','먼저 빨간 칸을 눌러요.');return}const k=sel;sel=null;left.delete(k);cur.taps++;setSlot(k,'lock');sfxPin();
  if(left.size===0){cur.done=true;$('dao6').src=art('dao_happy');S.log.push({key:'털어놓기',info:true,taps:cur.taps,help:cur.help});
-  if(S.fast)$('nextBtn').style.display='block';speak('사실은… 이름이랑 학교를 말했어요.',()=>{say('chief','말해 줘서 고마워.');setTimeout(()=>{say('chief','알려 준 건 되돌릴 수 없지만, 어른이랑 같이 지키면 돼.');sfxOk();$('nextBtn').style.display='block'},reduce?300:2600)})}
- else say('chief','고마워. 또 있니?')};
+  if(S.fast)$('nextBtn').style.display='block';speak('사실은… 이름이랑 학교를 말했어요.',()=>{say('chief','말해 줘서 고맙구나.');setTimeout(()=>{say('chief','알려 준 건 되돌릴 수 없지만, 어른이랑 같이 지키면 된단다.');sfxOk();$('nextBtn').style.display='block'},reduce?300:2600)})}
+ else say('chief','고맙구나. 또 있니?')};
 cur.hint=()=>{const k=[...left][0];if(k)$('sl_'+k).classList.add('hint')}};
 function finish2(){say(null);save(false);$('actTag').textContent='사건 해결';$('qtext').textContent='사건 No.02 해결!';cutThen('end',result)}
 
@@ -311,10 +311,10 @@ const CUTS2={
 5:()=>[[
 {poly:L2[0],line:'반장님, 이것 좀 보세요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('dao_show')}" style="left:60px;top:250px;height:400px"><div class="bub" style="left:300px;top:120px;width:260px;font-size:32px;padding:16px;--px:200;--py:330">반장님,<br>이것 좀 보세요.</div>`},
-{poly:L2[1],line:'무서웠지. 보여 줘서 고마워. 협박당한 건 네 잘못이 아니야. 대화는 지우지 말고 그대로 두자. 어른이랑 같이 차단하고 신고하면 돼.',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
+{poly:L2[1],line:'무서웠겠구나. 보여 줘서 고맙다. 협박당한 건 네 잘못이 아니란다. 대화는 지우지 말고 그대로 두자꾸나. 어른이랑 같이 차단하고 신고하면 된단다.',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
 <img src="${art('chief_listen')}" style="left:960px;top:330px;height:370px">
 <div style="position:absolute;left:700px;top:430px;width:230px;height:250px;background:#10141B;border-radius:24px;border:5px solid #000"><div style="position:absolute;inset:10px;background:#F1EEE6;border-radius:14px"></div><div style="position:absolute;left:40px;top:150px;width:150px;height:56px;background:#C8554B;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">차단</div><div style="position:absolute;left:40px;top:40px;width:150px;height:56px;background:#4A6FA5;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">신고</div></div>
-${sbox(716,40,500,'무서웠지. 보여 줘서 고마워.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니야.</b><br>대화는 지우지 말고 그대로 두자.<br>어른이랑 같이 차단하고 신고하면 돼.',28,'br')}`}]],
+${sbox(716,40,500,'무서웠겠구나. 보여 줘서 고맙다.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니란다.</b><br>대화는 지우지 말고 그대로 두자꾸나.<br>어른이랑 같이 차단하고 신고하면 된단다.',28,'br')}`}]],
 end:()=>[[
 {poly:L4[0],line:'범인은 더 알아내지 못했어요. 이미 가져간 건 어른들이 함께 지키고 있어요.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <div style="position:absolute;left:50px;top:110px;display:grid;grid-template-columns:repeat(3,170px);gap:12px">${slotsFor(S.level).map(s=>`<div class="eslot ${BD&&BD[s.id]==='lock'?'lock':''}"><img src="${art(s.ic)}" alt="">${s.w}</div>`).join('')}</div>
@@ -324,7 +324,7 @@ end:()=>[[
 {poly:L4[2],line:'고마워요! 이제 제 정보는 제가 지킬게요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('dao_happy')}" style="left:280px;top:420px;height:280px"><img src="${art('avatar_dragon')}" style="left:60px;top:500px;width:150px">
 <div class="bub" style="left:44px;top:380px;width:260px;font-size:26px;padding:14px;--px:370;--py:500">고마워요!<br>이제 제 정보는<br>제가 지킬게요.</div>`},
-{poly:L4[3],line:'게임에서도, 메신저나 문자에서도 똑같아. 이상하면 멈추고, 내 정보는 지키고, 모르면 어른에게! 두 번째 사건 해결! 다음 사건에서 또 만나!',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(900,560,130,110,'rgba(16,20,27,.6)')}
+{poly:L4[3],line:'게임에서도, 메신저나 문자에서도 똑같단다. 이상하면 멈추고, 내 정보는 지키고, 모르면 어른에게! 두 번째 사건 해결! 다음 사건에서 또 만나!',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(900,560,130,110,'rgba(16,20,27,.6)')}
 <img src="art/chief_cheer.webp" style="left:600px;top:470px;height:230px"><img src="${hero('bye')}" style="left:960px;top:400px;height:300px">
-${sbox(590,374,340,'게임에서도, 메신저나 문자에서도<br>똑같아. 이상하면 멈추고, 내 정보는<br>지키고, 모르면 어른에게!',20,'bl')}
+${sbox(590,374,340,'게임에서도, 메신저나 문자에서도<br>똑같단다. 이상하면 멈추고, 내 정보는<br>지키고, 모르면 어른에게!',20,'bl')}
 <div class="fx" style="left:930px;top:370px;font-size:44px;transform:rotate(-6deg)">사건 No.02 해결!</div>`}]]};

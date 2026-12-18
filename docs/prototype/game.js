@@ -76,7 +76,7 @@ $('startBtn').onclick=()=>{sfxIn();show('pick');setTimeout(()=>speak('누구와 
 document.querySelectorAll('#pick .who button').forEach(b=>b.onclick=()=>{H=b.dataset.h;$('deskHero').src=hero('happy');buildFiles();show('desk');speak((H==='hero'?'설록':'보라')+' 탐정과 함께해요! 사건 파일을 열어 볼까요?',()=>{if(mode!=='opening')speak('사건 파일을 골라요.')})});
 
 /* ===== 12-17 선생님: 세 번째 화면 = 사건 파일 고르기 (4개. No.01·No.02, No.03·No.04는 준비 중) ===== */
-const FILES=[{n:1,t:'수상한<br>택배 문자',img:'friend_worried'},{n:2,t:'공짜 날개의<br>비밀',img:'dao_worried'},{n:3,t:'수상한<br>엄마의 전화',img:'jun_worried'},{n:4,t:'준비 중'}];
+const FILES=[{n:1,t:'수상한<br>택배 문자',img:'friend_worried'},{n:2,t:'공짜 날개의<br>비밀',img:'dao_worried'},{n:3,t:'수상한<br>엄마의 전화',img:'jun_worried'},{n:4,t:'수상한<br>심부름',img:'nae_worried'}];
 function folderSVG(f){const lock=!f.img;return `<svg viewBox="0 0 250 300" width="250" height="300"><path d="M8 40V22q0-10 10-10h70q8 0 12 8l6 12h126q10 0 10 10v232q0 10-10 10H18q-10 0-10-10Z" fill="${lock?'#B9A57E':'#C99A3E'}" stroke="#10141B" stroke-width="6" stroke-linejoin="round"/>
 <rect x="22" y="26" width="206" height="40" rx="4" fill="#F6F3EC" stroke="#10141B" stroke-width="4" transform="rotate(-2 125 46)"/>
 <path d="M8 70h234v196q0 10-10 10H18q-10 0-10-10Z" fill="${lock?'#CDBB92':'#E7BC6C'}" stroke="#10141B" stroke-width="6" stroke-linejoin="round"/>
@@ -141,7 +141,7 @@ function mark(){let n=0;steps.slice(0,si+1).forEach(s=>{if(s.i!==undefined)n++})
 function step(){si++;if(si>=steps.length){finishCut();return}
 const s=steps[si];
 if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else curl(pg,1050,()=>setTimeout(step,80));return}
-if(s.title){$('ttlL').innerHTML=speed(640,360,260,120,'rgba(241,238,230,.5)').replace('class="lines"','class="lines" style="opacity:1;transform:none"');$('ttl').classList.add('on');next.textContent='활동 시작 ▶';cutWait(true);speak(CASE===1?'첫 번째 사건, 시작!':CASE===3?'세 번째 사건, 수상한 엄마의 전화.':'두 번째 사건, 시작!',()=>cutWait(false));sfxIn();return}
+if(s.title){$('ttlL').innerHTML=speed(640,360,260,120,'rgba(241,238,230,.5)').replace('class="lines"','class="lines" style="opacity:1;transform:none"');$('ttl').classList.add('on');next.textContent='활동 시작 ▶';cutWait(true);speak(CASE===1?'첫 번째 사건, 시작!':CASE===3?'세 번째 사건, 수상한 엄마의 전화.':CASE===4?'네 번째 사건, 시작!':'두 번째 사건, 시작!',()=>cutWait(false));sfxIn();return}
 if(s.over!==undefined){pages[s.over].classList.remove('focus');focus(null);next.textContent=s.over<CUT.pages.length-1?'다음 쪽 ▶':(CUT.title?'다음 ▶':'계속 ▶');mark();return}
 const pn=CUT.pages[s.pi][s.i];pages[s.pi].classList.add('focus');CUT.pages[s.pi].forEach(q=>q.el.classList.remove('cur'));pn.el.classList.add('on','cur');
 pn.el.querySelectorAll('.fx:not(.sp)').forEach(f=>{f.classList.add('sp');f.innerHTML=[...f.textContent].map((c,k)=>`<span style="--i:${k}">${c===' '?'&nbsp;':c}</span>`).join('')});
@@ -199,14 +199,14 @@ let FLOW=[
  {ch:3,type:'stamp',id:'3-2',msg:MSG_OK,ask:'아빠가 보낸 문자는 어때요?',ans:'ok',clue:[]},
  {ch:4,type:'ring',call:1,ask:'하늘이에게 전화가 왔어요! 받을까요?'},
  {ch:4,type:'voice',call:1,ask:'스피커로 들어 봐요.'},
- {ch:4,type:'card',id:'4-1',ask:'하늘이는 어떻게 해야 해요?',ans:'hangup',pool:{'다':['hangup','tellcode'],'나':['hangup','tellcode'],'가':['hangup','tellcode','tellinfo']},praise:'잘했어! 번호는 절대 말하면 안 돼.',praiseBy:'chief'},
+ {ch:4,type:'card',id:'4-1',ask:'하늘이는 어떻게 해야 해요?',ans:'hangup',pool:{'다':['hangup','tellcode'],'나':['hangup','tellcode'],'가':['hangup','tellcode','tellinfo']},praise:'잘했구나! 번호는 절대 말하면 안 된단다.',praiseBy:'chief'},
  {ch:4,type:'pick',key:'4장',skip:['다'],ask:'문자를 보낸 번호와 같은 번호를 찾아 눌러요.',ans:'010-0000-0000',pool:{'다':['010-0000-0000','02-000-0000'],'나':['010-0000-0000','02-000-0000','010-0000-1111'],'가':['010-0000-0000','02-000-0000','010-0000-1111']},note:'같은 번호!'},
  {ch:4,type:'ring',call:2,ask:'또 전화가 왔어요! 이번에는 수사팀이래요.'},
  {ch:4,type:'voice',call:2,ask:'무슨 말을 하는지 들어 봐요.'},
  {ch:4,type:'signals',key:'4장',ask:'이상한 말 세 가지를 찾아 눌러요.'},
- {ch:4,type:'card',id:'4-2',ask:'하늘이는 어떻게 해야 해요?',ans:'adult2',pool:{'다':['adult2','install'],'나':['adult2','install'],'가':['adult2','install','secret2']},praise:'맞아! 끊고 어른에게 말하는 거야.',praiseBy:'chief'},
- {ch:5,type:'card',id:'5-1',ask:'반장님: 이런 문자를 받으면 어떻게 해요?',ans:'stop',pool:{'다':['stop','click'],'나':['stop','click','reply'],'가':['stop','click','reply','send']},praise:'잘 멈췄어!',praiseBy:'chief'},
- {ch:5,type:'card',id:'5-2',ask:'반장님: 누구에게 보여 줘요?',ans:'adult',pool:{'다':['adult','stranger'],'나':['adult','stranger','secret'],'가':['adult','stranger','secret']},praise:'어른에게 보여 주는 거야!',praiseBy:'chief'}];
+ {ch:4,type:'card',id:'4-2',ask:'하늘이는 어떻게 해야 해요?',ans:'adult2',pool:{'다':['adult2','install'],'나':['adult2','install'],'가':['adult2','install','secret2']},praise:'그렇지! 끊고 어른에게 말하는 거란다.',praiseBy:'chief'},
+ {ch:5,type:'card',id:'5-1',ask:'반장님: 이런 문자를 받으면 어떻게 해요?',ans:'stop',pool:{'다':['stop','click'],'나':['stop','click','reply'],'가':['stop','click','reply','send']},praise:'잘 멈췄구나!',praiseBy:'chief'},
+ {ch:5,type:'card',id:'5-2',ask:'반장님: 누구에게 보여 줘요?',ans:'adult',pool:{'다':['adult','stranger'],'나':['adult','stranger','secret'],'가':['adult','stranger','secret']},praise:'어른에게 보여 주는 거란다!',praiseBy:'chief'}];
 const NAMES={bad:'이상해요',ok:'괜찮아요'};
 const HINT_AT={'다':1,'나':2,'가':3};
 let NOTES=[];
@@ -230,10 +230,10 @@ P.innerHTML=`<div class="chap"><div class="tabs6">${[1,2,3,4,5,6].map(k=>`<i cla
 <div class="cpn"><span id="cfn"></span><i class="caret" id="cc1"></i></div><div class="cpt" style="font-size:${t.length>4?108:128}px"><i class="hl" id="chl">${[...t].map(c=>`<span>${c}</span>`).join('')}</i></div><div class="cps"><span id="cfs"></span><i class="caret" id="cc3" style="display:none"></i></div></div></div>
 <svg class="fr" viewBox="0 0 760 462"><path d="M4 372L756 352V446q0 12-12 12H16q-12 0-12-12Z" fill="#E7BC6C" stroke="#10141B" stroke-width="7" stroke-linejoin="round"/><path d="M420 362L756 353V446q0 12-12 12H520Z" fill="url(#ht)"/><path d="M24 392L380 383" stroke="#F6DFA6" stroke-width="6" stroke-linecap="round"/></svg></div></div>`;
 $('actTag').textContent=`${n}장 · ${t}`;$('qtext').textContent='';const q=s=>document.getElementById(s);
-if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq(CASE===3?[`${n}장. ${ln}`]:[`${n}장, ${t}`,ln]);chGo(cb);return}
+if(reduce){q('cfn').textContent=nn;q('cfs').textContent=ln;q('cc1').style.display='none';P.querySelectorAll('#chl span').forEach(e=>e.classList.add('on'));q('chl').classList.add('go');speakSeq(CASE>=3?[`${n}장. ${ln}`]:[`${n}장, ${t}`,ln]);chGo(cb);return}
 at(200,sfxWhoosh);at(950,()=>noise(.3,2200,700,.07,1));
 let t0=1500;[...nn].forEach((c,i)=>at(t0+i*130,()=>{if(!q('cfn'))return;q('cfn').textContent+=c;sfxKey()}));
-t0+=nn.length*130+250;at(t0,()=>{if(!q('cc1'))return;q('cc1').style.display='none';speakSeq(CASE===3?[`${n}장. ${ln}`]:[`${n}장, ${t}`,ln])});
+t0+=nn.length*130+250;at(t0,()=>{if(!q('cc1'))return;q('cc1').style.display='none';speakSeq(CASE>=3?[`${n}장. ${ln}`]:[`${n}장, ${t}`,ln])});
 [...t].forEach((c,i)=>at(t0+i*170,()=>{const e=P.querySelectorAll('#chl span')[i];if(!e)return;e.classList.add('on');c===' '?sfxSpace():sfxKey()}));
 t0+=t.length*170+120;at(t0,()=>{if(!q('chl'))return;q('chl').classList.add('go');noise(.4,900,2500,.05,1)});
 t0+=600;at(t0,()=>{if(q('cc3'))q('cc3').style.display='inline-block'});
@@ -243,7 +243,7 @@ t0+=ln.length*70;at(t0+150,sfxBell);at(t0+600,()=>{if(q('cc3'))q('cc3').style.di
 function chGo(cb){const b=$('nextBtn');b.textContent='시작 ▶';b.style.display='block';b.onclick=()=>{b.onclick=nextStep;b.textContent='다음 ▶';b.style.display='none';chT.forEach(clearTimeout);chT=[];cb()}}
 function runStep(){const Q=FLOW[fi];say(null);$('nextBtn').style.display='none';
 if(Q.ch!==chShown){const prev=chShown;chShown=Q.ch;const go=()=>chapterCard(Q.ch,()=>buildStep(Q));if(prev&&CC[prev])cutThen(prev,go);else go();return}buildStep(Q)}
-function nextStep(){if(S.fast)voStop();fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){CASE===1?board():CASE===3?finish3():finish2();return}runStep()}
+function nextStep(){if(S.fast)voStop();fi++;while(fi<FLOW.length&&FLOW[fi].skip&&FLOW[fi].skip.includes(S.level))fi++;if(fi>=FLOW.length){CASE===1?board():CASE===4?finish4():CASE===3?finish3():finish2();return}runStep()}
 function phoneHTML(m,x,y,clueIdx,show){return `<div class="phone" style="left:${x}px;top:${y}px"><div class="scr2"><div class="pwho"><i></i>${m.who}</div><div class="bb">${m.lines.map((l,i)=>`<span data-i="${i}" class="${show&&clueIdx.includes(i)?'clue':''}">${l}</span>`).join('<br>')}</div><img class="stampMark" id="stampMark" alt=""></div></div>`}
 function buildStep(Q){const lv=S.level,P=$('play');P.innerHTML='';sfxIn();$('actTag').textContent=`${Q.ch}장 · ${CHAP[Q.ch]}`;
 cur={Q,wrong:[],help:false,first:null,done:false,taps:0};
@@ -351,7 +351,7 @@ P.insertAdjacentHTML('beforeend',`<div class="why"><div class="t">괜찮은 까�
 <div class="r"><span class="no"><img src="art/ic_tap_link.webp" alt=""></span>링크가 없어요</div>
 <div class="r"><span class="no"><img src="art/symbol_secret_box.webp" alt=""></span>정보를 안 물어요</div>
 <div class="r q"><img src="art/hand_phone.webp" alt="">아빠에게 전화해 봐요</div></div>`);
-say('chief','괜찮은 문자야!');setTimeout(()=>speak('아빠 번호이고, 링크도 없고, 내 정보도 묻지 않아. 그래도 헷갈리면 아빠에게 직접 전화해서 물어보렴.'),1600)}
+say('chief','괜찮은 문자란다!');setTimeout(()=>speak('아빠 번호이고, 링크도 없고, 내 정보도 묻지 않는구나. 그래도 헷갈리면 아빠에게 직접 전화해서 물어보렴.'),1600)}
 function nameOf(v){const Q=cur.Q;if(Q.type==='stamp')return NAMES[v];if(Q.type==='pick')return v;return C[v].w}
 function answer(v,el){if(cur.done)return;const Q=cur.Q,lv=S.level;cur.taps++;
 if(v===Q.ans){cur.done=true;if(cur.first===null)cur.first=true;el.classList.add('ok');el.classList.remove('hint','spark');sfxOk();
@@ -485,9 +485,9 @@ $('deskCam').style.transform='';['deskCap','deskHero'].forEach(i=>$(i).style.opa
 const KEY='casefile-proto-results';
 /* 학습지: 선생님 아티팩트(인쇄·PDF). 실제 게임에서는 같은 파일을 함께 넣는다 */
 /* 12-18 선생님: claude.ai 아티팩트 링크는 다른 사람에게 '페이지를 찾을 수 없음'으로 떠서, 시험판 안 worksheets/ 폴더로 바꿈 */
-const WS_URL='worksheets/case-01/',WS_URLS={1:WS_URL,2:'worksheets/case-02/',3:'worksheets/case-03/'};const wsA=(id,t,c)=>`<a class="btnW" id="${id}" href="${WS_URLS[c||CASE]||WS_URL}" target="_blank" rel="noopener">${t}</a>`;
+const WS_URL='worksheets/case-01/',WS_URLS={1:WS_URL,2:'worksheets/case-02/',3:'worksheets/case-03/',4:'worksheets/case-04/'};const wsA=(id,t,c)=>`<a class="btnW" id="${id}" href="${WS_URLS[c||CASE]||WS_URL}" target="_blank" rel="noopener">${t}</a>`;
 function save(stopped){const all=JSON.parse(localStorage.getItem(KEY)||'[]');all.push({cs:CASE,lv:S.level,hero:H,at:(S.startedAt||new Date()).toLocaleString('ko-KR'),stopped,log:S.log.filter(x=>!x.aac),aac:S.log.filter(x=>x.aac).map(x=>x.aac)});localStorage.setItem(KEY,JSON.stringify(all))}
-const QS={1:['1장','2장','3-1','3-2','4-1','4장 번호','4장','4-2','5-1','5-2'],2:['앱 순서','1장 멈춤 신호','1-판','프로필 찾기','프로필 도구','프로필 그림','프로필 별명','사진첩 찾기','사진첩 도구','사진 가리기','게시판 찾기','게시판 도구','게시판 지우기','쪽지1','쪽지2','쪽지3','5장 이상한 말','쪽지4','6-1','6-2','털어놓기'],3:['2장 확인','2장 덤','3장 암호','4장 멈춤','4장 요구','4장 열쇠','5장 메신저','5장 할머니','5장 영상통화','5장 알림장']};let TCASE=1;
+const QS={1:['1장','2장','3-1','3-2','4-1','4장 번호','4장','4-2','5-1','5-2'],2:['앱 순서','1장 멈춤 신호','1-판','프로필 찾기','프로필 도구','프로필 그림','프로필 별명','사진첩 찾기','사진첩 도구','사진 가리기','게시판 찾기','게시판 도구','게시판 지우기','쪽지1','쪽지2','쪽지3','5장 이상한 말','쪽지4','6-1','6-2','털어놓기'],3:['2장 확인','2장 덤','3장 암호','4장 멈춤','4장 요구','4장 열쇠','5장 메신저','5장 할머니','5장 영상통화','5장 알림장'],4:['2장 통장','2장 순서','2장 왜','3장 나누기','4장 수상한 말','4장 답장','4장 지우기','5장 순서','6장 역할표','6장 결론']};let TCASE=1;
 function teacher(){const all=JSON.parse(localStorage.getItem(KEY)||'[]').filter(r=>(r.cs||1)===TCASE);const qs=QS[TCASE];
 const cell=(r,q)=>{const e=[...r.log].reverse().find(x=>x.key===q);if(!e)return'<td>-</td>';if(e.order)return`<td style="white-space:nowrap">${e.order}</td>`;if(e.info)return`<td>찾음${e.help?' · 도움':''}${e.taps!==undefined?`<div class="wrongs">${e.taps}번 누름</div>`:''}</td>`;return`<td>${e.first?'○':'다시'}${e.help?' · 도움':''}${e.wrong.length?`<div class="wrongs">${e.wrong.join(', ')}</div>`:''}</td>`};
 const rows=all.slice(-12).reverse().map(r=>`<tr><td>${r.hero==='hero2'?'보라':'설록'}</td><td>${r.lv}</td><td>${r.at}${r.stopped?'<br>(중간에 끝냄)':''}</td>${qs.map(q=>cell(r,q)).join('')}<td>${r.aac.join(', ')||'-'}</td></tr>`).join('');
@@ -496,12 +496,23 @@ overlay(`<div class="card" style="max-height:660px;overflow:auto"><h2>선생님 
 <p style="margin:0;font-size:18px;color:#56657B">바꾼 단계는 다음 문제부터 적용돼요. 처음 값은 가(도전)예요.</p>
 <div class="row"><button id="tRm" class="${reduce?'on':''}">움직임 줄이기 ${reduce?'켬':'끔'}</button><button id="tSnd" class="${S.sound?'on':''}">효과음 ${S.sound?'켬':'끔'}</button>
 <button id="tFast" class="${S.fast?'on':''}">빠르게 ${S.fast?'켬':'끔'}</button><button id="tRate">말 빠르기: ${S.rate<.8?'느리게':S.rate<.95?'보통':'빠르게'}</button></div>
-<div class="row">${[1,2,3].map(n=>`<button class="tCs ${TCASE===n?'on':''}" data-c="${n}">사건 No.0${n} 기록</button>`).join('')}</div>
+<div class="row">${[1,2,3,4].map(n=>`<button class="tCs ${TCASE===n?'on':''}" data-c="${n}">사건 No.0${n} 기록</button>`).join('')}</div>
 <table class="res"><tr><th>탐정</th><th>단계</th><th>때</th>${qs.map(q=>`<th>${q}</th>`).join('')}<th>AAC</th></tr>${rows||'<tr><td colspan="${qs.length+4}">아직 기록이 없어요</td></tr>'}</table>
 <p style="margin:0;font-size:18px;color:#56657B">반 전체 기록(한 판마다) · ○ = 첫 시도에 맞힘 · 다시 = 첫 시도에 틀림(아래는 고른 오답) · 도움 = 힌트를 받음 · 찾음 = 정보 수집 장면(채점&nbsp;안&nbsp;함). 기록은 이 기기에만 저장돼요.</p>
-<div class="row">${wsA('wsSet','No.01 학습지',1)}${wsA('wsSet2','No.02 학습지',2)}${wsA('wsSet3','No.03 학습지',3)}</div>
+<div class="row">${wsA('wsSet','No.01 학습지',1)}${wsA('wsSet2','No.02 학습지',2)}${wsA('wsSet3','No.03 학습지',3)}${wsA('wsSet4','No.04 학습지',4)}</div>
 <div class="row"><button id="tClr">기록 지우기</button><button id="tHome">처음 화면</button><button id="tX">닫기</button></div></div>`,()=>{
 document.querySelectorAll('.tCs').forEach(b=>b.onclick=()=>{TCASE=+b.dataset.c;teacher()});document.querySelectorAll('.tLv').forEach(b=>b.onclick=()=>{S.level=b.dataset.l;lvBadge();teacher()});$('tRm').onclick=()=>{setReduce(!reduce);teacher()};$('tFast').onclick=()=>{setFast(!S.fast);lvBadge();teacher()};$('tSnd').onclick=()=>{S.sound=!S.sound;teacher()};$('tRate').onclick=()=>{S.rate=S.rate<.8?.9:S.rate<.95?1.05:.75;speak('말 빠르기');teacher()};
 $('tClr').onclick=()=>{localStorage.removeItem(KEY);teacher()};$('tHome').onclick=()=>{closeOv();reset();show('title')};$('tX').onclick=closeOv})}
 $('wsTitle')&&($('wsTitle').href=WS_URL);
 function lvBadge(){$('lvb').textContent=S.level;document.body.classList.toggle('fast',S.fast)}lvBadge();$('gear').onclick=teacher;addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ovl').style.display==='flex')closeOv();else teacher()}});
+
+/* 12-18 선생님: 탐정·반장님이 대화 상대를 마주 보게. 그림은 모두 오른쪽을 보고 그려져 있어서,
+   같은 칸(컷의 한 칸·활동 화면)에서 왼쪽에만 다른 인물·물건이 있으면 좌우를 뒤집는다. */
+(function(){const FACE=/\/(hero2?|chief)_[a-z]+\.webp/;let q=0;
+ const run=()=>{q=0;document.querySelectorAll('img').forEach(im=>{if(!FACE.test(im.src)||im.closest('button,.ch,.file,#say'))return;
+  const box=im.closest('.pn')||im.parentElement;if(!box)return;const r=im.getBoundingClientRect();if(!r.width){im.addEventListener('load',kick,{once:true});return}
+  const cx=r.left+r.width/2;let L=0,R=0;
+  box.querySelectorAll(':scope>img,:scope>.c3i,:scope>svg').forEach(o=>{if(o===im)return;const b=o.getBoundingClientRect();if(b.height<120||b.width<40)return;const ox=b.left+b.width/2;if(ox<cx-20)L++;else if(ox>cx+20)R++});
+  const flip=L>0&&R===0;im.style.scale=flip?'-1 1':''})};
+ const kick=()=>{if(!q)q=requestAnimationFrame(run)};
+ new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});addEventListener('resize',kick)})();
