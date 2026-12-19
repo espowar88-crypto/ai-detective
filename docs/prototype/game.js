@@ -96,13 +96,13 @@ let steps=[];
 function makeSteps(P,title){const st=[];P.forEach((pg,pi)=>{if(pi)st.push({turn:pi});pg.forEach((pn,i)=>st.push({pi,i}));st.push({over:pi})});if(title)st.push({title:1});return st}
 
 /* 12-17 선생님: 얇은 종이를 넘기듯 — 페이지를 세로 띠 24개로 잘라 띠마다 조금씩 더 굽혀(중첩 3D) 휘어지며 넘어감 */
-function curl(pg,ms,done){const host=pg.parentNode,W=pg.offsetWidth,H=pg.offsetHeight,N=24,w=W/N;
+function curl(pg,ms,done){const host=pg.parentNode,W=pg.offsetWidth,H=pg.offsetHeight,N=CASE===5?10:24,w=W/N;/* 수료식은 장면이 무거워 띠를 줄임(아이폰 메모리) */
 const root=document.createElement('div');root.className='curl';root.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;perspective:3400px;perspective-origin:50% 50%;z-index:6;pointer-events:none`;
 const cast=document.createElement('div');cast.style.cssText=`position:absolute;left:0;top:0;height:${H}px;width:${W}px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28) 85%,rgba(0,0,0,0));opacity:0;transform-origin:0 50%`;root.appendChild(cast);
 let par=root;const S=[];
 for(let i=0;i<N;i++){const st=document.createElement('div');st.style.cssText=`position:absolute;left:${i?w:0}px;top:0;width:${w+.6}px;height:${H}px;transform-style:preserve-3d;transform-origin:0 50%`;
 const f=document.createElement('div');f.style.cssText='position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden';
-const c=pg.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('gone','focus','off');c.style.cssText=`position:absolute;left:${-i*w}px;top:0;width:${W}px;height:${H}px;transform:none;transition:none;visibility:visible;opacity:1`;f.appendChild(c);
+const c=pg.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('gone','focus','off');c.classList.add('cclone');c.style.cssText=`position:absolute;left:${-i*w}px;top:0;width:${W}px;height:${H}px;transform:none;transition:none;visibility:visible;opacity:1`;f.appendChild(c);
 const fs=document.createElement('div');fs.style.cssText='position:absolute;inset:0;background:#10141B;opacity:0';f.appendChild(fs);
 const b=document.createElement('div');b.style.cssText='position:absolute;inset:0;background:linear-gradient(90deg,#E9E3D6,#F4F0E7);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden';
 const bs=document.createElement('div');bs.style.cssText='position:absolute;inset:0;background:#10141B;opacity:0';b.appendChild(bs);

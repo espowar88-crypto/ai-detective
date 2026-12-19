@@ -19,6 +19,7 @@ body.rm #fin5{animation:none}
 /* 움직이는 만화 2판(12-19 선생님: 들썩임 빼고, 겹 배경 깊이감 + 표정 바뀌기 + 자연스러운 눈 깜빡임).
    움직임은 네 가지만: 겹마다 다른 속도로 천천히 흐르는 카메라, 짧은 등장(260ms), 도장(220ms), 표정 바꾸기(240ms, 살짝 흐림으로 이음).
    곡선은 Emil Kowalski 기준: 등장 cubic-bezier(.23,1,.32,1), 화면 위 이동 cubic-bezier(.45,0,.25,1). */
+body[data-cs="5"] .page.off,body[data-cs="5"] .page.gone{display:none}.cclone *{will-change:auto!important}
 .e5L{position:absolute;background-repeat:no-repeat;background-size:cover;transform:translate3d(0,0,0) scale(var(--s0,1.06));will-change:transform}
 .pn.on .e5L{animation:e5cam var(--dur,11s) cubic-bezier(.45,0,.25,1) forwards}
 @keyframes e5cam{to{transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--s1,1.06))}}
