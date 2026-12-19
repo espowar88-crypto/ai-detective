@@ -15,7 +15,7 @@ addEventListener('resize',fit);fit();
 /* 음성: 녹음 파일(voice/*.mp3) 먼저, 없으면 브라우저 음성(ko-KR) */
 const VO=/*VOMAP*/{};const VOX={};for(const k in VO){const x=k.replace(/[!?]/g,'');if(!(x in VO))VOX[x]=VO[k]}
 const voKey=t=>String(t).replace(/[^가-힣0-9A-Za-z!?]/g,'');
-function voFile(t){const k=voKey(String(t).replace(/^(하늘|반장님|다온):\s*/,''));const k2=k.replace(/[!?]/g,''),e=VO[CASE+'|'+k]||VO[k]||VO[CASE+'|'+k2]||VO[k2]||VOX[CASE+'|'+k2]||VOX[k2];if(!e)return null;const id=e[typeof H!=='undefined'?H:'hero']||e['*']||e.hero;return id?'voice/'+id+'.mp3':null}
+function voFile(t){const k=voKey(String(t).replace(/^(하늘|반장님|다온):\s*/,''));const k2=k.replace(/[!?]/g,''),e=VO[CASE+'|'+k]||VO[k]||VO[CASE+'|'+k2]||VO[k2]||VOX[CASE+'|'+k2]||VOX[k2];if(!e)return null;const id=e[typeof H!=='undefined'?H:'hero']||e['*']||(e.nofb?null:e.hero);/* nofb: 다른 탐정 목소리로 대신하지 않음(기계음) */return id?'voice/'+id+'.mp3':null}
 function voSplit(t){const ps=String(t).split(/(?<=[.!?])\s+/).filter(Boolean),out=[];let i=0;
  while(i<ps.length){let ok=false;for(let j=ps.length;j>i;j--){const f=voFile(ps.slice(i,j).join(' '));if(f){out.push(f);i=j;ok=true;break}}if(!ok)return null}return out}
 let VA=null,VQ=0;const vRate=()=>S.rate<.8?.92:S.rate<.95?1:1.1;

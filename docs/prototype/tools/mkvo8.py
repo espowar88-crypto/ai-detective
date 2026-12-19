@@ -10,7 +10,9 @@ for r in rows:
     if not os.path.exists(f'{H}/voice/{i}.mp3'):miss.append(i);continue
     who,ab=re.match(r'c05_([a-z]+)\d+([ab]?)$',i).groups()
     slot='hero' if ab=='a' else 'hero2' if ab=='b' else '*'
-    ks=['5|'+k,f'5|{who}:{k}']+([f'4|{who}:{k}','4|'+k] if i=='c05_nar005' else [])
+    ks=['5|'+k,f'5|{who}:{k}']+([f'4|{who}:{k}','4|'+k] if i=='c05_nar005' else [])+([f'{c}|{k}' for c in '01234']+[k] if i=='c05_nar004' else [])
     for kk in ks: vo.setdefault(kk,{})[slot]=i
+    if ab:
+        for kk in ks: vo[kk]['nofb']=1
 json.dump(vo,open(H+'/_vo.json','w',encoding='utf-8'),ensure_ascii=False)
 print(len(rows),'줄',len(vo),'키','빠진 파일',miss)
