@@ -66,7 +66,9 @@ main{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
 .paste .ghost{position:absolute;inset:8px 8px 30px;width:calc(100% - 16px);height:calc(100% - 38px);object-fit:contain;opacity:.16;filter:grayscale(1)}
 .cutgrid{display:flex;flex-wrap:wrap;gap:0;justify-content:center;margin-top:10px}
 .cut{border:2.5px dashed #2B3A55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;margin:-1px}
-.cut b{font-weight:900;text-align:center;line-height:1.15}
+.cut b{font-weight:900;text-align:center;line-height:1.15;word-break:keep-all;text-wrap:balance;padding:0 8px}
+/* 12-18 디자인 검수: 그림이 자르는 선을 넘지 않게 칸 안쪽 여백 안에 맞춤 */
+.cut{box-sizing:border-box;padding:10px 8px 8px;overflow:hidden}.cut img{max-width:100%;object-fit:contain;min-height:0}
 .cutnote{display:flex;align-items:center;gap:8px;font-size:17px;justify-content:center;margin-top:14px}
 .aacrow{display:flex;align-items:center;justify-content:center;gap:14px;background:#1C2636;border-radius:10px;padding:6px 10px;color:#F6F3EC}
 .aacrow b{font-size:15px;width:120px;line-height:1.25}
