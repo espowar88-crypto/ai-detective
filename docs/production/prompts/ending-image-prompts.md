@@ -27,6 +27,12 @@ Edit the attached image. Change ONLY the eyes: close both eyes naturally as in t
 Edit the attached image. Change ONLY the facial expression to: <표정>. Keep the eyes OPEN. Do NOT change anything else: same pose, same head position and angle, same hair, same clothes, same hands, same colors, same line weight, same framing and canvas size, same background. The result must line up exactly with the original when placed on top of it.
 ```
 
+**E4. 말하는 입(입 모양 움직임용, 있으면 말할 때 입이 움직여요)**: 기본 그림과 E2 결과에 각각 한 번씩
+```
+Edit the attached image. Change ONLY the mouth: open it naturally mid-speech, as if saying "ah" (a medium open mouth, same smile mood as now). Do NOT change anything else: same eyes, same pose, same head position and angle, same hair, same clothes, same hands, same colors, same line weight, same framing and canvas size, same background. The result must line up exactly with the original when placed on top of it.
+```
+파일 이름은 뒤에 `_talk`(예: end_chief_read_talk, end_chief_read_smile_talk). 반장님·탐정만 있으면 충분해요(의뢰인은 선택).
+
 **E3. 바뀐 표정에서 눈 감기**: E2 결과를 첨부하고 E1을 한 번 더 돌려요(바뀐 표정에서도 깜빡이게).
 
 ## 그림 목록
