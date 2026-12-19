@@ -19,7 +19,7 @@ body.rm #fin5{animation:none}
 /* 움직이는 만화 2판(12-19 선생님: 들썩임 빼고, 겹 배경 깊이감 + 표정 바뀌기 + 자연스러운 눈 깜빡임).
    움직임은 네 가지만: 겹마다 다른 속도로 천천히 흐르는 카메라, 짧은 등장(260ms), 도장(220ms), 표정 바꾸기(240ms, 살짝 흐림으로 이음).
    곡선은 Emil Kowalski 기준: 등장 cubic-bezier(.23,1,.32,1), 화면 위 이동 cubic-bezier(.45,0,.25,1). */
-body[data-cs="5"] .sbx,body[data-cs="5"] .cap{white-space:nowrap}body[data-cs="5"] .page.off,body[data-cs="5"] .page.gone{display:none}
+img:not([src]),img[src=""]{visibility:hidden}body[data-cs="5"] .sbx,body[data-cs="5"] .cap{white-space:nowrap}body[data-cs="5"] .page.off,body[data-cs="5"] .page.gone{display:none}
 /* 4판: 편지·두루마리·날아와 붙는 수료증 */
 .e5let{position:absolute;width:560px;box-sizing:border-box;background:#FBF8F0;border:4px solid #2B3A55;border-radius:6px;box-shadow:6px 8px 0 rgba(16,20,27,.25);padding:12px 24px 10px;color:#2B3A55;font-family:'Noto Sans KR';rotate:-1.5deg}
 .e5let b{display:block;font-weight:900;font-size:34px;margin-bottom:2px}.e5let span{display:block;font-weight:700;font-size:30px;line-height:1.32}.e5let i{display:block;font-style:normal;font-weight:700;font-size:26px;text-align:right;margin-top:2px}
