@@ -2,7 +2,7 @@
 <html lang="ko"><head><script>/* 아티팩트 미리보기: 저장소가 막혀도 돌아가게, 수료식 봉투는 처음부터 열림 */
 (function(){var ok=true;try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){ok=false}
 if(!ok){var m={};var s={getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}}};try{Object.defineProperty(window,'localStorage',{value:s,configurable:true})}catch(e){}}
-try{localStorage.setItem('casefile-final-open','1')}catch(e){}})();</script><meta charset="utf-8"><title>케이스 파일 수료식 컷신</title><meta name="viewport" content="width=device-width,initial-scale=1">
+try{localStorage.setItem('casefile-final-open','1')}catch(e){}})();</script><script>window.addEventListener('error',function(e){var b=document.getElementById('errBox');if(!b){b=document.createElement('div');b.id='errBox';b.style.cssText='position:fixed;left:8px;bottom:8px;right:8px;z-index:999999;background:#fff;color:#C8554B;font:14px sans-serif;padding:8px;border:2px solid #C8554B;white-space:pre-wrap';(document.body||document.documentElement).appendChild(b)}b.textContent+='오류: '+e.message+' ('+(e.lineno||'')+')\n'});</script><meta charset="utf-8"><title>케이스 파일 수료식 컷신</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'Black Han Sans';src:url(fonts/black-han-sans.woff2) format('woff2');font-weight:400;font-display:block}
 @font-face{font-family:'Do Hyeon';src:url(fonts/do-hyeon.woff2) format('woff2');font-weight:400;font-display:block}
@@ -796,7 +796,7 @@ function dots(){prog.innerHTML=steps.filter(s=>s.i!==undefined).map(()=>'<i></i>
 function mark(){let n=0;steps.slice(0,si+1).forEach(s=>{if(s.i!==undefined)n++});[...prog.children].forEach((d,k)=>d.classList.toggle('on',k<n))}
 function step(){si++;if(si>=steps.length){finishCut();return}
 const s=steps[si];
-if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else curl(pg,1050,()=>setTimeout(step,80));return}
+if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else if(document.body.classList.contains('lite5')&&CASE===5){pg.style.transition='opacity .45s';pg.style.opacity='0';setTimeout(()=>{pg.classList.add('gone');pg.style.opacity='';step()},480)}else curl(pg,1050,()=>setTimeout(step,80));return}
 if(s.title){$('ttlL').innerHTML=speed(640,360,260,120,'rgba(241,238,230,.5)').replace('class="lines"','class="lines" style="opacity:1;transform:none"');$('ttl').classList.add('on');next.textContent='활동 시작 ▶';cutWait(true);speak(CASE===1?'첫 번째 사건, 시작!':CASE===3?'세 번째 사건, 수상한 엄마의 전화.':CASE===4?'네 번째 사건, 시작!':'두 번째 사건, 시작!',()=>cutWait(false));sfxIn();return}
 if(s.over!==undefined){pages[s.over].classList.remove('focus');focus(null);next.textContent=s.over<CUT.pages.length-1?'다음 쪽 ▶':(CUT.title?'다음 ▶':'계속 ▶');mark();return}
 const pn=CUT.pages[s.pi][s.i];pages[s.pi].classList.add('focus');CUT.pages[s.pi].forEach(q=>q.el.classList.remove('cur'));pn.el.classList.add('on','cur');
@@ -2242,6 +2242,11 @@ body.rm #fin5{animation:none}
    움직임은 네 가지만: 겹마다 다른 속도로 천천히 흐르는 카메라, 짧은 등장(260ms), 도장(220ms), 표정 바꾸기(240ms, 살짝 흐림으로 이음).
    곡선은 Emil Kowalski 기준: 등장 cubic-bezier(.23,1,.32,1), 화면 위 이동 cubic-bezier(.45,0,.25,1). */
 body[data-cs="5"] .page.off,body[data-cs="5"] .page.gone{display:none}.cclone *{will-change:auto!important}
+/* 아이폰·아이패드 가벼운 모드(12-19): 그림자·흐림 움직임·먼지·햇살 빼고, 장 넘김은 부드러운 전환으로 */
+body.lite5 .e5ch,body.lite5 .e5L.fg{filter:none!important}body.lite5 .pn.on .e5ch.fin,body.lite5 .pn.on .e5ch.fout{animation:e5cam var(--dur,11s) cubic-bezier(.45,0,.25,1) forwards!important}
+body.lite5 .pn.on .e5ch.sw .g0{animation-name:e5outL}body.lite5 .pn.on .e5ch.sw .g1{animation-name:e5inL}
+@keyframes e5outL{to{opacity:0}}@keyframes e5inL{from{opacity:0}to{opacity:1}}
+body.lite5 .e5dust,body.lite5 .e5beam{display:none}body.lite5 .e5L{will-change:auto}
 .e5L{position:absolute;background-repeat:no-repeat;background-size:cover;transform:translate3d(0,0,0) scale(var(--s0,1.06));will-change:transform}
 .pn.on .e5L{animation:e5cam var(--dur,11s) cubic-bezier(.45,0,.25,1) forwards}
 @keyframes e5cam{to{transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--s1,1.06))}}
@@ -2430,6 +2435,9 @@ function result5(){hideNext();$('actTag').textContent='수료식';$('qtext').tex
  if(!reduce){const bz=document.createElement('div');bz.className='burst';bz.innerHTML=Array.from({length:22},(_,k)=>`<i style="--a:${k*360/22}deg;--d:${180+(k%3)*70}px;--c:${['#D9A43A','#F1EEE6','#C8554B','#4A6FA5'][k%4]}"></i>`).join('');setTimeout(()=>$('play').appendChild(bz),2700)}}
 /* 무대(#root)는 스크롤되면 안 된다: 수료증 뒤 무대가 638px 밀려 올라가는 것 막기(12-18 검수) */
 (()=>{const r=$('root');if(r)r.addEventListener('scroll',()=>{if(r.scrollTop||r.scrollLeft){r.scrollTop=0;r.scrollLeft=0}})})();
+
+/* 아이폰·아이패드(사파리)는 무거운 효과를 견디지 못해 가벼운 모드로. 주소 끝에 ?lite=1이면 어디서나 가벼운 모드 */
+(()=>{const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios||/[?&]lite=1/.test(location.search))document.body.classList.add('lite5')})();
 
 </script>
 <div id="endPick" style="position:fixed;inset:0;z-index:99999;background:#F4EBDD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:'Black Han Sans','Noto Sans KR',sans-serif;color:#2B3A55">
