@@ -76,7 +76,7 @@ $('startBtn').onclick=()=>{sfxIn();show('pick');setTimeout(()=>speak('누구와 
 document.querySelectorAll('#pick .who button').forEach(b=>b.onclick=()=>{H=b.dataset.h;$('deskHero').src=hero('happy');buildFiles();show('desk');speak((H==='hero'?'설록':'보라')+' 탐정과 함께해요! 사건 파일을 열어 볼까요?',()=>{if(mode!=='opening')speak('사건 파일을 골라요.')})});
 
 /* ===== 12-17 선생님: 세 번째 화면 = 사건 파일 고르기 (4개. No.01·No.02, No.03·No.04는 준비 중) ===== */
-const FILES=[{n:1,t:'수상한<br>택배 문자',img:'friend_worried'},{n:2,t:'공짜 날개의<br>비밀',img:'dao_worried'},{n:3,t:'수상한<br>엄마의 전화',img:'jun_worried'},{n:4,t:'수상한<br>심부름',img:'nae_worried'}];
+const FILES=[{n:1,t:'수상한<br>택배 문자',img:'friend_worried'},{n:2,t:'공짜 날개의<br>비밀',img:'dao_worried'},{n:3,t:'수상한<br>엄마의 전화',img:'jun_worried'},{n:4,t:'수상한<br>친구의 부탁',img:'nae_worried'}];
 function folderSVG(f){const lock=!f.img;return `<svg viewBox="0 0 250 300" width="250" height="300"><path d="M8 40V22q0-10 10-10h70q8 0 12 8l6 12h126q10 0 10 10v232q0 10-10 10H18q-10 0-10-10Z" fill="${lock?'#B9A57E':'#C99A3E'}" stroke="#10141B" stroke-width="6" stroke-linejoin="round"/>
 <rect x="22" y="26" width="206" height="40" rx="4" fill="#F6F3EC" stroke="#10141B" stroke-width="4" transform="rotate(-2 125 46)"/>
 <path d="M8 70h234v196q0 10-10 10H18q-10 0-10-10Z" fill="${lock?'#CDBB92':'#E7BC6C'}" stroke="#10141B" stroke-width="6" stroke-linejoin="round"/>
@@ -386,7 +386,7 @@ function answer(v,el){if(cur.done)return;const Q=cur.Q,lv=S.level;cur.taps++;
 if(v===Q.ans){cur.done=true;if(cur.first===null)cur.first=true;el.classList.add('ok');el.classList.remove('hint','spark');sfxOk();
  document.querySelectorAll('#play .ch,#play .part').forEach(b=>{if(b!==el)b.classList.add('dim')});
  if(lv==='가'||lv==='나')document.querySelectorAll('#play .phone span').forEach(s=>{if(Q.clue&&Q.clue.includes(+s.dataset.i))s.classList.add('clue')});
- if(Q.type==='pick'){if(!NOTES.includes(Q.note)){NOTES.push(Q.note);writeNote(Q.note)}S.log.push({key:Q.key+' 번호',info:true,taps:cur.taps,help:cur.help});say('found','같은 번호예요! 문자 보낸 사람이 전화했어요.')}
+ if(Q.type==='pick'){if(!NOTES.includes(Q.note)){NOTES.push(Q.note);writeNote(Q.note)}S.log.push({key:Q.key+' 번호',info:true,taps:cur.taps,help:cur.help});say('found','문자와 같은 번호예요! 누가 전화했는지 더 살펴봐요.')}
  else{record();
  if(Q.type==='stamp'){sfxStamp();const m=$('stampMark');m.src='art/'+(v==='bad'?'stamp_red':'stamp_green')+'.webp';requestAnimationFrame(()=>m.classList.add('on'));if(v==='bad')say('happy','맞아요! 이상한 문자예요.');else okWhy()}
  if(Q.type==='card')say(Q.praiseBy||'happy',Q.praise)}
@@ -500,7 +500,7 @@ if(c.fin){if(B.done.size<NCLUE||B.done.has('e'))return;bstring(B.CARDS[0],c);B.d
 if(c.id==='c'){if(B.sel&&B.sel!=='c')blink(B.sel);else{B.sel='c';B.el.c.classList.add('sel')}bpins();return}
 if(B.done.has(c.id))return;if(B.sel==='c'){blink(c.id);bpins();return}
 Object.values(B.el).forEach(n=>n.classList.remove('sel'));B.sel=c.id;B.el[c.id].classList.add('sel');bpins()}
-function blink(id){const B=boardState,c=B.CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||!c.clue||B.done.has(id))return;bstring(c,B.CARDS[0]);sfxPin();B.done.add(id);B.el[id].classList.add('done');sfxOk();if(B.done.size===NCLUE){B.el.e.classList.add('wait');const easy=S.level==='다';B.el.c.querySelector('.cp').textContent=easy?'정보 도둑!':'같은 사람!';B.el.c.querySelector('img').src='art/scam_two_roles.webp';say('found',easy?'문자도 전화도 내 번호를 달라고 했어요. 내 정보는 주지 않아요!':'문자도 전화도 같은 사람이 한 일이에요!');setTimeout(()=>speak('이제 어른에게 사진을 눌러요.'),2200)}}
+function blink(id){const B=boardState,c=B.CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||!c.clue||B.done.has(id))return;bstring(c,B.CARDS[0]);sfxPin();B.done.add(id);B.el[id].classList.add('done');sfxOk();if(B.done.size===NCLUE){B.el.e.classList.add('wait');const easy=S.level==='다';B.el.c.querySelector('.cp').textContent='정보 도둑!';B.el.c.querySelector('img').src='art/scam_two_roles.webp';say('found',easy?'문자도 전화도 내 번호를 달라고 했어요. 내 정보는 주지 않아요!':'문자도 전화도 내 정보를 노리고 있어요!');setTimeout(()=>speak('이제 어른에게 사진을 눌러요.'),2200)}}
 function boardHint(){const B=boardState;const n=B.CARDS.find(c=>c.clue&&!B.done.has(c.id));if(n){B.el[n.id].classList.add('hint');speak('이 사진을 누르고, 가운데 사진을 눌러요.')}}
 
 /* ===== 엔딩 → 학생 결과 ===== */

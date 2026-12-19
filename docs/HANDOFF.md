@@ -11,7 +11,7 @@
 | No.01 수상한 택배 문자 | `docs/cases/case-01.md` | 완성 | 녹음 거의 다 (보충 2개 대기) | `docs/worksheets/case-01/` |
 | No.02 공짜 날개의 비밀 | `docs/cases/case-02.md` | 완성 | 232개 반영, 보충 80개 대기 | `docs/worksheets/case-02/` |
 | No.03 수상한 엄마의 전화 | `docs/cases/case-03.md` | 완성(`game3.js`) | 220개 완비 | `docs/worksheets/case-03/` |
-| No.04 수상한 심부름(임시 제목) | `docs/cases/case-04.md` | 완성(`game4.js`) | 216개+반장님 말투 61개 | `docs/worksheets/case-04/` |
+| No.04 수상한 친구의 부탁 | `docs/cases/case-04.md` | 완성(`game4.js`) | 216개+반장님 말투 61개 | `docs/worksheets/case-04/` |
 | 최종 엔딩 수료식 | `docs/cases/ending.md` | 완성(`game5.js`) | 16개 완비 | 없음 |
 
 - 최종 엔딩: 네 사건을 모두 마친 반에서, 마지막 사건의 결과 안내 음성이 끝나고 4~5초 뒤 저절로 시작한다(`autoFin5`). 선생님 메뉴에서도 열 수 있다. 4쪽 11칸 만화이고, 마지막 칸에서 수료증이 날아와 붙는다. 아이폰 사파리는 가벼운 판(`body.lite5`, `?lite=1`로 시험)으로 돈다.

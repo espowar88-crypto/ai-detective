@@ -264,8 +264,8 @@ B2.board3=(Q,lv,P)=>{Q.say=false;hideNext();const easy=lv==='다';
   d.onclick=()=>tap(c);$('bd').appendChild(d);B.el[c.id]=d;
   const pi=document.createElement('img');pi.className='pinimg';const [px,py]=bpin(c);pi.style.left=(px-20)+'px';pi.style.top=(py-20)+'px';pi.alt='';$('pins').appendChild(pi);B.pin[c.id]=pi});
  const pins=()=>CARDS.forEach(c=>{B.pin[c.id].src=art(B.sel===c.id?'pin_yellow':'pin_red')});pins();
- const done=()=>{const cp=B.el.c.querySelector('.cp');cp.textContent=easy?'흉내 도둑!':'같은 사람!';if(!easy)B.el.c.insertAdjacentHTML('beforeend',`<span class="c3num">${NEWNUM}</span>`);
-  seq3([['det',easy?'모두 무언가를 달랬어요. 흉내 도둑!':'세 연락이 모두 같은 번호에서 왔어요. 같은 사람!'],['chf','목소리가 같아도, 얼굴이 같아도 확인하면 된단다.']],(w,t)=>say(w==='chf'?'chief':'found',t),()=>infoDone(null))};
+ const done=()=>{const cp=B.el.c.querySelector('.cp');cp.textContent='흉내 도둑!';if(!easy)B.el.c.insertAdjacentHTML('beforeend',`<span class="c3num">${NEWNUM}</span>`);
+  seq3([['det',easy?'모두 무언가를 달랬어요. 흉내 도둑!':'세 연락에 모두 같은 번호가 보여요. 모두 수상해요!'],['chf','목소리가 같아도, 얼굴이 같아도 확인하면 된단다.']],(w,t)=>say(w==='chf'?'chief':'found',t),()=>infoDone(null))};
  function link(id){const c=CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||B.done.has(id)){pins();return}
   bstring(c,CARDS[0]);sfxPin();B.done.add(id);B.el[id].classList.add('done');sfxOk();pins();if(B.done.size===3)setTimeout(done,reduce?100:800)}
  function tap(c){cur.taps++;speak(c.cap);if(B.done.size===3)return;
@@ -332,10 +332,10 @@ ${nrows(70,150,[['jun_call','엄마 목소리'],['ic3_otp','번호 달래'],['sy
  {line:'엄마 목소리인데 엄마가 아니라니, 그게 돼? 된단다. 내가 보여 주마.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${hero('thinking')}" style="left:700px;top:330px;height:360px"><img src="art/chief_think.webp" style="left:1000px;top:300px;height:400px">
 ${sbox(720,60,330,'엄마 목소리인데<br>엄마가 아니라니,<br>그게 돼?',30,'bl')}${sbox(1000,170,230,'된단다.<br>내가 보여 주마.',30,'br')}`}),
-2:()=>two3({line:'기계는 누구 목소리로든 아무 말이나 했어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
-<img src="${art('machine')}" style="left:60px;top:200px;height:440px"><div class="cap" style="left:44px;top:40px;font-size:30px">기계는 누구 목소리로든<br>아무 말이나 했어요.</div>`},
- {line:'누구 목소리든 아무 말이나 하게 할 수 있단다. 목소리만 듣고는 알 수 없지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
-<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(720,60,480,'누구 목소리든 아무 말이나<br>하게 할 수 있단다.<br><b style="color:#C8554B">목소리만 듣고는 알 수 없지.</b>',34,'br')}`}),
+2:()=>two3({line:'기계가 사람의 목소리를 흉내 내서 새로운 말을 했어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
+<img src="${art('machine')}" style="left:60px;top:200px;height:440px"><div class="cap" style="left:44px;top:40px;font-size:30px">기계가 사람의 목소리를<br>흉내 내서 새로운 말을 했어요.</div>`},
+ {line:'AI는 사람의 목소리를 아주 비슷하게 흉내 낼 수 있단다. 목소리만 듣고는 알 수 없지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
+<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(720,60,480,'AI는 사람의 목소리를<br>아주 비슷하게<br>흉내 낼 수 있단다.<br><b style="color:#C8554B">목소리만 듣고는 알 수 없지.</b>',34,'br')}`}),
 3:()=>two3({line:'가족만 아는 암호를 골랐어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('ic3_penguin')}" style="left:150px;top:200px;height:320px"><div class="cap" style="left:44px;top:40px;font-size:30px">가족만 아는 암호를 골랐어요.</div>`},
  {line:'우리 집 진짜 암호는 집에 가서 정할래요. 쉿!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>

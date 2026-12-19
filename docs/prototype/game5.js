@@ -89,7 +89,35 @@ body.rm .pn.on .e5ch.sw .g0,body.rm .pn.on .e5ch.sw .g1{animation-name:e5fade;an
 .cert5 .bs img{height:80px}
 .cert5 .ft{margin-top:auto;width:100%;display:flex;justify-content:space-between;font:700 22px 'Noto Sans KR';color:#56657B}
 .row5{position:absolute;left:0;right:0;top:428px;display:flex;justify-content:center;gap:32px}.row5 .btnW{font-size:30px;padding:6px 28px}
-@media print{body *{visibility:hidden}.cert5,.cert5 *{visibility:visible}.cert5{position:fixed;left:0;top:0;width:100vw;height:auto;min-height:95vh}.cert5 input{border-bottom-color:transparent}}
+/* 12-19 선생님: 인쇄는 A4 세로 수료증 양식으로(화면 카드를 그대로 찍지 않음) */
+#cert5P{display:none}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{background:#fff!important;width:auto!important;height:auto!important;overflow:visible!important;margin:0!important}
+body>*:not(#cert5P){display:none!important}#cert5P{display:block!important}}
+#cert5P{position:relative;width:210mm;height:296mm;box-sizing:border-box;padding:9mm;background:#FBF8F1;color:#2B3A55;font-family:'Noto Sans KR';-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;text-align:center}
+#cert5P .fr{position:absolute;inset:9mm;border:2.4mm solid #2B3A55;border-radius:2mm}
+#cert5P .fr2{position:absolute;inset:13.2mm;border:.5mm solid #B07F1E}
+#cert5P .fr3{position:absolute;inset:14.6mm;border:.25mm solid #B07F1E}
+#cert5P .cn{position:absolute;width:20mm;height:20mm;fill:none;stroke:#B07F1E;stroke-width:.9}
+#cert5P .in{position:absolute;inset:20mm 22mm 19mm;display:flex;flex-direction:column;align-items:center}
+#cert5P .no{align-self:flex-start;margin-left:12mm;font:700 10.5pt 'Noto Sans KR';color:#56657B}
+#cert5P .em{width:27mm;height:27mm;margin-top:3mm}
+#cert5P h1{margin:3mm 0 0;font:400 52pt/1 'Black Han Sans';letter-spacing:9mm;padding-left:9mm}
+#cert5P .en{margin-top:2.5mm;font:400 11pt 'Anton';letter-spacing:1.6mm;color:#B07F1E}
+#cert5P .who{margin-top:11mm;display:flex;align-items:flex-end;gap:3mm;font:900 21pt 'Noto Sans KR'}
+#cert5P .who b{display:inline-block;min-width:62mm;padding:0 2mm .5mm;border-bottom:.6mm solid #2B3A55;font:900 25pt 'Noto Sans KR'}
+#cert5P .txt{margin-top:9mm;font:500 14.5pt/1.95 'Noto Sans KR';word-break:keep-all}
+#cert5P .cs{margin-top:8mm;display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 8mm;width:150mm}
+#cert5P .cs div{display:flex;align-items:center;gap:2.4mm;font:700 11pt 'Noto Sans KR';text-align:left}
+#cert5P .cs i{flex:none;width:5.5mm;height:5.5mm;border-radius:50%;background:#5E8C61;display:flex;align-items:center;justify-content:center}
+#cert5P .cs em{font:400 10pt 'Anton';color:#B07F1E;font-style:normal;letter-spacing:.3mm}
+#cert5P .bg{margin-top:8mm;display:flex;gap:5mm;padding:4mm 6mm;border-top:.3mm dashed #B07F1E;border-bottom:.3mm dashed #B07F1E}
+#cert5P .bg div{width:25mm;display:flex;flex-direction:column;align-items:center;gap:1.4mm;font:900 9.5pt/1.2 'Noto Sans KR'}
+#cert5P .bg img{width:19mm;height:19mm;object-fit:contain}
+#cert5P .dt{margin-top:auto;font:700 15pt 'Noto Sans KR'}
+#cert5P .sg{margin-top:7mm;position:relative;display:flex;align-items:center;gap:4mm;font:900 18pt 'Noto Sans KR'}
+#cert5P .sg small{display:block;font:700 10.5pt 'Noto Sans KR';color:#56657B;margin-top:1mm}
+#cert5P .seal{width:24mm;height:24mm;margin-left:-3mm;transform:rotate(-8deg);opacity:.9}
 </style>`);
 
 /* 기록에서 네 사건을 모두 마쳤는지 (중간에 끝낸 판은 빼고) */
@@ -164,9 +192,9 @@ const P5D=[[[24,24],[520,24],[490,696],[24,696]],[[534,24],[1256,24],[1256,696],
 const BOX5B=[[24,24,640,350],[654,24,1256,350],[24,364,560,696],[574,364,1256,696]];
 const REC5=[
  {k:'end_sky',n:1,b:'badge_stop',t:'하늘이는 이상한 문자를 보고 멈췄지.',h:'하늘이는 이상한 문자를<br>보고 멈췄지.'},
- {k:'end_dao',n:2,b:'badge_protect',t:'다오는 내 정보를 주지 않았고.',h:'다오는 내 정보를<br>주지 않았고.'},
+ {k:'end_dao',n:2,b:'badge_protect',t:'다온이는 무서운 쪽지를 어른에게 보여 줬고.',h:'다온이는 무서운 쪽지를<br>어른에게 보여 줬고.'},
  {k:'end_jun',n:3,b:'badge_check',t:'준호는 진짜 엄마인지 확인했단다.',h:'준호는 진짜 엄마인지<br>확인했단다.'},
- {k:'end_min',n:4,b:'badge_nolend',t:'그리고 민재는 카드를 빌려주지 않았지.',h:'그리고 민재는 카드를<br>빌려주지 않았지.'}];
+ {k:'end_min',n:4,b:'badge_nolend',t:'그리고 민재는 카드를 빌려준 일을 어른에게 말했지.',h:'그리고 민재는 카드를<br>빌려준 일을 어른에게 말했지.'}];
 /* 2쪽 한 칸: 의뢰인이 웃으며 배지를 들고, 반장님 목소리는 노란 설명 칸으로 */
 function rec5(i){const c=REC5[i],[x0,y0,x1,y1]=BOX5B[i],W=x1-x0,Hh=y1-y0,s=Math.round(Hh*1.08),right=i%2===1,x=Math.round(right?x0+W*.62-s/2:x0+W*.38-s/2),y=Math.round(y0+Hh*.1),o={x,y,s},nm=c.k.slice(4);
  return {poly:L4[i],line:c.t,html:()=>`${LAY5('bg_end_'+nm+'_far_soft',{x:x0-30,y:y0-20,w:W+60,h:Hh+40,s0:1.04,s1:1.08,dx:right?10:-10})}
@@ -233,6 +261,29 @@ const spk5=()=>!!(window.__spk5||(typeof VA!=='undefined'&&VA&&!VA.paused&&!VA.e
   if(tk&&ch.dataset.talk){if(!talking){tk.classList.remove('on');return}let t=nt.get(ch)||0;if(now>=t){const open=!tk.classList.contains('on');tk.classList.toggle('on',open);
    nt.set(ch,now+(open?90+Math.random()*90:60+Math.random()*80)+(Math.random()<.1?220:0))}}})},30)})();
 
+
+/* 인쇄용 수료증(A4 세로). 화면에는 보이지 않고 인쇄할 때만 나온다 */
+window.addEventListener('beforeprint',()=>{const c=document.getElementById('cls5');if(c&&!document.getElementById('cert5P'))c.oninput({target:c})});
+function cert5P(ds,cls){document.getElementById('cert5P')?.remove();
+ const esc=t=>t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+ const d=new Date(),no=`제 ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')} 호`;
+ const B=[['badge_stop','멈춰요'],['badge_protect','주지 않아요'],['badge_check','확인해요'],['badge_nolend','빌려주지 않아요'],['badge_ask','어른에게 말해요']];
+ const CS=[['No.01','수상한 택배 문자'],['No.02','공짜 날개의 비밀'],['No.03','수상한 엄마의 전화'],['No.04','수상한 친구의 부탁']];
+ const ck='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ const corner=(st)=>`<svg class="cn" viewBox="0 0 40 40" style="${st}"><path d="M2 38V14Q2 2 14 2H38"/><path d="M8 38V18Q8 8 18 8H38"/><circle cx="14" cy="14" r="3.2" fill="#B07F1E" stroke="none"/></svg>`;
+ const em=`<svg class="em" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#2B3A55"/><circle cx="50" cy="50" r="41" fill="none" stroke="#D9A43A" stroke-width="2.4" stroke-dasharray="1 4.2" stroke-linecap="round"/><circle cx="45" cy="44" r="17" fill="#F6F3EC" stroke="#D9A43A" stroke-width="6"/><path d="M57 56l15 15" stroke="#D9A43A" stroke-width="9" stroke-linecap="round"/><path d="M36 44a9 9 0 0 1 9-9" stroke="#B9C3D3" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+ const seal=`<svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#C8554B" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="none" stroke="#C8554B" stroke-width="1.6"/><text x="50" y="46" text-anchor="middle" font-family="Black Han Sans" font-size="18" fill="#C8554B">탐정</text><text x="50" y="67" text-anchor="middle" font-family="Black Han Sans" font-size="18" fill="#C8554B">사무소</text></svg>`;
+ const el=document.createElement('div');el.id='cert5P';
+ el.innerHTML=`<div class="fr"></div><div class="fr2"></div><div class="fr3"></div>
+${corner('left:16.5mm;top:16.5mm')}${corner('right:16.5mm;top:16.5mm;transform:scaleX(-1)')}${corner('left:16.5mm;bottom:16.5mm;transform:scaleY(-1)')}${corner('right:16.5mm;bottom:16.5mm;transform:scale(-1,-1)')}
+<div class="in"><div class="no">${no}</div>${em}<h1>수료증</h1><div class="en">CASE FILE DETECTIVE CERTIFICATE</div>
+<div class="who"><b>${cls?esc(cls):'&nbsp;'}</b><span>탐정단</span></div>
+<div class="txt">위 탐정단은 케이스 파일의 네 사건을 모두 해결하고<br>다섯 가지 탐정 약속을 배웠으므로<br>케이스 파일 탐정이 되었음을 알립니다.</div>
+<div class="cs">${CS.map(([n,t])=>`<div><i>${ck}</i><em>${n}</em>${t}</div>`).join('')}</div>
+<div class="bg">${B.map(([b,w])=>`<div><img src="art/${b}.webp" alt="">${w}</div>`).join('')}</div>
+<div class="dt">${ds}</div>
+<div class="sg"><div>케이스 파일 탐정 사무소 반장<small>함께한 탐정 ${H==='hero'?'홍설록':'허보라'}</small></div>${seal}</div></div>`;
+ document.body.appendChild(el)}
 /* ===== 수료증 ===== */
 function result5(){hideNext();$('actTag').textContent='수료식';$('qtext').textContent='수료식';
  const d=new Date(),ds=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,cls=localStorage.getItem('casefile-class-name')||'';
@@ -245,8 +296,8 @@ function result5(){hideNext();$('actTag').textContent='수료식';$('qtext').tex
 <div class="row5"><button class="btnW" id="print5">인쇄하기</button><button class="btnW" id="again6">처음 화면으로</button></div>`;
  /* .e5stamp 는 칸(.pn.on) 밖이라 직접 켠다 */
  $('play').querySelectorAll('.e5stamp').forEach((e,k)=>{if(reduce){e.style.opacity=1;e.style.transform='none';return}setTimeout(()=>{e.style.transition='opacity .25s,transform .42s cubic-bezier(.3,1.6,.5,1)';e.style.opacity=1;e.style.transform='none';sfxStamp()},400+k*450)});
- $('cls5').oninput=e=>localStorage.setItem('casefile-class-name',e.target.value);
- $('print5').onclick=()=>window.print();$('again6').onclick=reset;
+ $('cls5').oninput=e=>{localStorage.setItem('casefile-class-name',e.target.value);cert5P(ds,e.target.value.trim())};cert5P(ds,cls.trim());
+ $('print5').onclick=()=>{cert5P(ds,($('cls5').value||'').trim());window.print()};$('again6').onclick=reset;
  sp3('nar','케이스 파일 탐정 수료증을 받아요!');setTimeout(sfxFanfare,2700);
  if(!reduce){const bz=document.createElement('div');bz.className='burst';bz.innerHTML=Array.from({length:22},(_,k)=>`<i style="--a:${k*360/22}deg;--d:${180+(k%3)*70}px;--c:${['#D9A43A','#F1EEE6','#C8554B','#4A6FA5'][k%4]}"></i>`).join('');setTimeout(()=>$('play').appendChild(bz),2700)}}
 /* 무대(#root)는 스크롤되면 안 된다: 수료증 뒤 무대가 638px 밀려 올라가는 것 막기(12-18 검수) */
