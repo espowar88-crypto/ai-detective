@@ -1,6 +1,6 @@
 # 교육 문구 바로잡기(12-19) 재녹음을 _vo.json에 넣는다. 대응표: production/voice/edu-wording-1219/rerecord.csv
 # 새 파일(voice/<새 파일명>.mp3)이 있는 줄만 넣고, 기존 녹음 파일과 기존 키는 지우거나 덮어쓰지 않는다.
-# 키: 사건01은 '문장', 사건03·04는 'N|문장'과 'N|사람:문장'. 탐정 대사는 설록=hero, 보라=hero2.
+# 키: 사건01은 '문장', 사건03·04·엔딩(5)은 'N|문장'과 'N|사람:문장'. 탐정 대사는 설록=hero, 보라=hero2.
 import csv,json,re,os
 H=os.path.dirname(os.path.abspath(__file__))+'/..'
 vo=json.load(open(H+'/_vo.json',encoding='utf-8'))

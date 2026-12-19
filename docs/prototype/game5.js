@@ -192,9 +192,9 @@ const P5D=[[[24,24],[520,24],[490,696],[24,696]],[[534,24],[1256,24],[1256,696],
 const BOX5B=[[24,24,640,350],[654,24,1256,350],[24,364,560,696],[574,364,1256,696]];
 const REC5=[
  {k:'end_sky',n:1,b:'badge_stop',t:'하늘이는 이상한 문자를 보고 멈췄지.',h:'하늘이는 이상한 문자를<br>보고 멈췄지.'},
- {k:'end_dao',n:2,b:'badge_protect',t:'다오는 내 정보를 주지 않았고.',h:'다오는 내 정보를<br>주지 않았고.'},
+ {k:'end_dao',n:2,b:'badge_protect',t:'다온이는 무서운 쪽지를 어른에게 보여 줬고.',h:'다온이는 무서운 쪽지를<br>어른에게 보여 줬고.'},
  {k:'end_jun',n:3,b:'badge_check',t:'준호는 진짜 엄마인지 확인했단다.',h:'준호는 진짜 엄마인지<br>확인했단다.'},
- {k:'end_min',n:4,b:'badge_nolend',t:'그리고 민재는 카드를 빌려주지 않았지.',h:'그리고 민재는 카드를<br>빌려주지 않았지.'}];
+ {k:'end_min',n:4,b:'badge_nolend',t:'그리고 민재는 카드를 빌려준 일을 어른에게 말했지.',h:'그리고 민재는 카드를<br>빌려준 일을 어른에게 말했지.'}];
 /* 2쪽 한 칸: 의뢰인이 웃으며 배지를 들고, 반장님 목소리는 노란 설명 칸으로 */
 function rec5(i){const c=REC5[i],[x0,y0,x1,y1]=BOX5B[i],W=x1-x0,Hh=y1-y0,s=Math.round(Hh*1.08),right=i%2===1,x=Math.round(right?x0+W*.62-s/2:x0+W*.38-s/2),y=Math.round(y0+Hh*.1),o={x,y,s},nm=c.k.slice(4);
  return {poly:L4[i],line:c.t,html:()=>`${LAY5('bg_end_'+nm+'_far_soft',{x:x0-30,y:y0-20,w:W+60,h:Hh+40,s0:1.04,s1:1.08,dx:right?10:-10})}
