@@ -245,7 +245,7 @@ P.append(page('g56', 1, 2, '돈의 길을 따라가 보고, 네 사건 범인 �
     '<div class="match org">'
     '<div class="col g8">' + ''.join(f'<div class="mi w2">{img(i,54)}<b>{t}</b><i class="dot"></i></div>' for i, t in EV) + '</div>'
     '<div class="col g8">' + ''.join(f'<div class="mt3 r"><i class="dot"></i>{img(i,50)}<b>{t}</b><span class="cn">No.<span class="blank" style="width:30px"></span></span></div>' for i, t, n in ROLE) + '</div></div>'
-    '<p class="fill sm">결론: 네 사건의 범인은 <span class="blank" style="width:160px"></span>이었어요. 이번 사건에서는 다른 사람의 <span class="blank" style="width:90px"></span>를 이용해서 돈을 가져갔어요.</p>',
+    '<p class="fill sm">결론: 네 사건의 범인은 <span class="blank" style="width:160px"></span>이었어요.<br>이번 사건에서는 다른 사람의 <span class="blank" style="width:90px"></span>를 이용해서 돈을 가져갔어요.</p>',
     methods('line', 'write', 'say'), fs=21), gfs=18))
 P.append(page('g56', 2, 2, '빌려주기의 책임을 알고, 친구를 돕고, 우리 반 약속을 만들어요.',
   q(3, '맞으면 ○, 틀리면 × 해요.',

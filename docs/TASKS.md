@@ -37,5 +37,7 @@
 | 최종 엔딩 수료식 4판: 4쪽 11칸 만화·수료증, 네 사건 마치면 자동 시작 (`docs/cases/ending.md`, `docs/prototype/game5.js`) | Claude | 끝(PR #6 합침, 12-19) |
 | 최종 엔딩 녹음 16개 (`docs/production/voice/ending/`) | 선생님(생성)·Claude(연결) | 끝(12-19) |
 | 컷신 건너뛰기 꾹 누르기, 페이지 이름 '케이스 파일' | Claude | 끝(PR #7 합침, 12-19) |
+| 사건 01~04 교육 문구 바로잡기 14문장 + 수료식 2문장, 재녹음 16개 중 13개 연결 (`docs/production/voice/edu-wording-1219/`) | Claude | PR |
+| 보라 재녹음 3문장(c01_det016b·023b, c03_det028b `_r1219`) | 선생님(생성)·Claude(연결) | 할 일 |
 | 사건 No.01 여는 컷신 고치기(도입만, 10컷 유지) | Claude | 기획 확인 대기 |
 | 하늘이 새 모습 그림(시트 3장) | 선생님 | 할 일 |
