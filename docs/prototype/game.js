@@ -15,7 +15,7 @@ addEventListener('resize',fit);fit();
 /* 음성: 녹음 파일(voice/*.mp3) 먼저, 없으면 브라우저 음성(ko-KR) */
 const VO=/*VOMAP*/{};const VOX={};for(const k in VO){const x=k.replace(/[!?]/g,'');if(!(x in VO))VOX[x]=VO[k]}
 const voKey=t=>String(t).replace(/[^가-힣0-9A-Za-z!?]/g,'');
-function voFile(t){const k=voKey(String(t).replace(/^(하늘|반장님|다온):\s*/,''));const k2=k.replace(/[!?]/g,''),e=VO[CASE+'|'+k]||VO[k]||VO[CASE+'|'+k2]||VO[k2]||VOX[CASE+'|'+k2]||VOX[k2];if(!e)return null;const id=e[typeof H!=='undefined'?H:'hero']||e['*']||e.hero;return id?'voice/'+id+'.mp3':null}
+function voFile(t){const k=voKey(String(t).replace(/^(하늘|반장님|다온):\s*/,''));const k2=k.replace(/[!?]/g,''),e=VO[CASE+'|'+k]||VO[k]||VO[CASE+'|'+k2]||VO[k2]||VOX[CASE+'|'+k2]||VOX[k2];if(!e)return null;const id=e[typeof H!=='undefined'?H:'hero']||e['*']||(e.nofb?null:e.hero);/* nofb: 다른 탐정 목소리로 대신하지 않음(기계음) */return id?'voice/'+id+'.mp3':null}
 function voSplit(t){const ps=String(t).split(/(?<=[.!?])\s+/).filter(Boolean),out=[];let i=0;
  while(i<ps.length){let ok=false;for(let j=ps.length;j>i;j--){const f=voFile(ps.slice(i,j).join(' '));if(f){out.push(f);i=j;ok=true;break}}if(!ok)return null}return out}
 let VA=null,VQ=0;const vRate=()=>S.rate<.8?.92:S.rate<.95?1:1.1;
@@ -96,13 +96,13 @@ let steps=[];
 function makeSteps(P,title){const st=[];P.forEach((pg,pi)=>{if(pi)st.push({turn:pi});pg.forEach((pn,i)=>st.push({pi,i}));st.push({over:pi})});if(title)st.push({title:1});return st}
 
 /* 12-17 선생님: 얇은 종이를 넘기듯 — 페이지를 세로 띠 24개로 잘라 띠마다 조금씩 더 굽혀(중첩 3D) 휘어지며 넘어감 */
-function curl(pg,ms,done){const host=pg.parentNode,W=pg.offsetWidth,H=pg.offsetHeight,N=24,w=W/N;
+function curl(pg,ms,done){const host=pg.parentNode,W=pg.offsetWidth,H=pg.offsetHeight,N=CASE===5?10:24,w=W/N;/* 수료식은 장면이 무거워 띠를 줄임(아이폰 메모리) */
 const root=document.createElement('div');root.className='curl';root.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;perspective:3400px;perspective-origin:50% 50%;z-index:6;pointer-events:none`;
 const cast=document.createElement('div');cast.style.cssText=`position:absolute;left:0;top:0;height:${H}px;width:${W}px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28) 85%,rgba(0,0,0,0));opacity:0;transform-origin:0 50%`;root.appendChild(cast);
 let par=root;const S=[];
 for(let i=0;i<N;i++){const st=document.createElement('div');st.style.cssText=`position:absolute;left:${i?w:0}px;top:0;width:${w+.6}px;height:${H}px;transform-style:preserve-3d;transform-origin:0 50%`;
 const f=document.createElement('div');f.style.cssText='position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden';
-const c=pg.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('gone','focus','off');c.style.cssText=`position:absolute;left:${-i*w}px;top:0;width:${W}px;height:${H}px;transform:none;transition:none;visibility:visible;opacity:1`;f.appendChild(c);
+const c=pg.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');c.classList.remove('gone','focus','off');c.classList.add('cclone');c.style.cssText=`position:absolute;left:${-i*w}px;top:0;width:${W}px;height:${H}px;transform:none;transition:none;visibility:visible;opacity:1`;f.appendChild(c);
 const fs=document.createElement('div');fs.style.cssText='position:absolute;inset:0;background:#10141B;opacity:0';f.appendChild(fs);
 const b=document.createElement('div');b.style.cssText='position:absolute;inset:0;background:linear-gradient(90deg,#E9E3D6,#F4F0E7);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden';
 const bs=document.createElement('div');bs.style.cssText='position:absolute;inset:0;background:#10141B;opacity:0';b.appendChild(bs);
@@ -153,7 +153,7 @@ function dots(){prog.innerHTML=steps.filter(s=>s.i!==undefined).map(()=>'<i></i>
 function mark(){let n=0;steps.slice(0,si+1).forEach(s=>{if(s.i!==undefined)n++});[...prog.children].forEach((d,k)=>d.classList.toggle('on',k<n))}
 function step(){si++;if(si>=steps.length){finishCut();return}
 const s=steps[si];
-if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else curl(pg,1050,()=>setTimeout(step,80));return}
+if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else if(document.body.classList.contains('lite5')&&CASE===5){pg.style.transition='opacity .45s';pg.style.opacity='0';setTimeout(()=>{pg.classList.add('gone');pg.style.opacity='';step()},480)}else curl(pg,1050,()=>setTimeout(step,80));return}
 if(s.title){$('ttlL').innerHTML=speed(640,360,260,120,'rgba(241,238,230,.5)').replace('class="lines"','class="lines" style="opacity:1;transform:none"');$('ttl').classList.add('on');next.textContent='활동 시작 ▶';cutWait(true);speak(CASE===1?'첫 번째 사건, 시작!':CASE===3?'세 번째 사건, 수상한 엄마의 전화.':CASE===4?'네 번째 사건, 시작!':'두 번째 사건, 시작!',()=>cutWait(false));sfxIn();return}
 if(s.over!==undefined){pages[s.over].classList.remove('focus');focus(null);next.textContent=s.over<CUT.pages.length-1?'다음 쪽 ▶':(CUT.title?'다음 ▶':'계속 ▶');mark();return}
 const pn=CUT.pages[s.pi][s.i];pages[s.pi].classList.add('focus');CUT.pages[s.pi].forEach(q=>q.el.classList.remove('cur'));pn.el.classList.add('on','cur');
@@ -509,14 +509,14 @@ const rows=all.slice(-12).reverse().map(r=>`<tr><td>${r.hero==='hero2'?'보라':
 overlay(`<div class="card" style="max-height:660px;overflow:auto"><h2>선생님 메뉴</h2>
 <div class="row"><span style="font-size:24px;font-weight:700;color:#2B3A55">단계</span>${['다','나','가'].map(l=>`<button class="tLv ${S.level===l?'on':''}" data-l="${l}">${l}${l==='다'?' 기초':l==='가'?' 도전':''}</button>`).join('')}</div>
 <p style="margin:0;font-size:18px;color:#56657B">바꾼 단계는 다음 문제부터 적용돼요. 처음 값은 가(도전)예요.</p>
-<div class="row"><button id="tRm" class="${reduce?'on':''}">움직임 줄이기 ${reduce?'켬':'끔'}</button><button id="tSnd" class="${S.sound?'on':''}">효과음 ${S.sound?'켬':'끔'}</button>
+<div class="row"><button id="tRm" class="${reduce?'on':''}">움직임 줄이기 ${reduce?'켬':'끔'}</button><button id="tFin" class="${localStorage.getItem('casefile-final-open')==='1'?'on':''}">수료식 열기 ${localStorage.getItem('casefile-final-open')==='1'?'켬':'끔'}</button><button id="tSnd" class="${S.sound?'on':''}">효과음 ${S.sound?'켬':'끔'}</button>
 <button id="tFast" class="${S.fast?'on':''}">빠르게 ${S.fast?'켬':'끔'}</button><button id="tRate">말 빠르기: ${S.rate<.8?'느리게':S.rate<.95?'보통':'빠르게'}</button></div>
 <div class="row">${[1,2,3,4].map(n=>`<button class="tCs ${TCASE===n?'on':''}" data-c="${n}">사건 No.0${n} 기록</button>`).join('')}</div>
 <table class="res"><tr><th>탐정</th><th>단계</th><th>때</th>${qs.map(q=>`<th>${q}</th>`).join('')}<th>AAC</th></tr>${rows||'<tr><td colspan="${qs.length+4}">아직 기록이 없어요</td></tr>'}</table>
 <p style="margin:0;font-size:18px;color:#56657B">반 전체 기록(한 판마다) · ○ = 첫 시도에 맞힘 · 다시 = 첫 시도에 틀림(아래는 고른 오답) · 도움 = 힌트를 받음 · 찾음 = 정보 수집 장면(채점&nbsp;안&nbsp;함). 기록은 이 기기에만 저장돼요.</p>
 <div class="row">${wsA('wsSet','No.01 학습지',1)}${wsA('wsSet2','No.02 학습지',2)}${wsA('wsSet3','No.03 학습지',3)}${wsA('wsSet4','No.04 학습지',4)}</div>
 <div class="row"><button id="tClr">기록 지우기</button><button id="tHome">처음 화면</button><button id="tX">닫기</button></div></div>`,()=>{
-document.querySelectorAll('.tCs').forEach(b=>b.onclick=()=>{TCASE=+b.dataset.c;teacher()});document.querySelectorAll('.tLv').forEach(b=>b.onclick=()=>{S.level=b.dataset.l;lvBadge();teacher()});$('tRm').onclick=()=>{setReduce(!reduce);teacher()};$('tFast').onclick=()=>{setFast(!S.fast);lvBadge();teacher()};$('tSnd').onclick=()=>{S.sound=!S.sound;teacher()};$('tRate').onclick=()=>{S.rate=S.rate<.8?.9:S.rate<.95?1.05:.75;speak('말 빠르기');teacher()};
+document.querySelectorAll('.tCs').forEach(b=>b.onclick=()=>{TCASE=+b.dataset.c;teacher()});document.querySelectorAll('.tLv').forEach(b=>b.onclick=()=>{S.level=b.dataset.l;lvBadge();teacher()});$('tRm').onclick=()=>{setReduce(!reduce);teacher()};$('tFast').onclick=()=>{setFast(!S.fast);lvBadge();teacher()};$('tFin').onclick=()=>{localStorage.setItem('casefile-final-open',localStorage.getItem('casefile-final-open')==='1'?'0':'1');if($('files').children.length)buildFiles();teacher()};$('tSnd').onclick=()=>{S.sound=!S.sound;teacher()};$('tRate').onclick=()=>{S.rate=S.rate<.8?.9:S.rate<.95?1.05:.75;speak('말 빠르기');teacher()};
 $('tClr').onclick=()=>{localStorage.removeItem(KEY);teacher()};$('tHome').onclick=()=>{closeOv();reset();show('title')};$('tX').onclick=closeOv})}
 $('wsTitle')&&($('wsTitle').href=WS_URL);
 function lvBadge(){$('lvb').textContent=S.level;document.body.classList.toggle('fast',S.fast)}lvBadge();$('gear').onclick=teacher;addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ovl').style.display==='flex')closeOv();else teacher()}});

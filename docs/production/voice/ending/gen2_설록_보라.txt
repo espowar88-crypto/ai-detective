@@ -1,0 +1,15 @@
+# 최종 엔딩(수료식) 녹음 2 — 탐정 둘 (4판, 2026-12-19, 4문장)
+# 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
+Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
+
+# 화자 설정: Sherlock = 설록 탐정(Puck), Bora = 보라 탐정(Leda)
+
+# 대본 (아래를 본문 칸에 붙여 넣기)
+
+Sherlock: 반장님, 무슨 편지예요?
+
+Sherlock: 너희도 이제 케이스 파일 탐정이야!
+
+Bora: 반장님, 무슨 편지예요?
+
+Bora: 너희도 이제 케이스 파일 탐정이야!

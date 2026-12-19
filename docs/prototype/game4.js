@@ -269,9 +269,10 @@ B2.habit4=(Q,lv,P)=>{Q.say=false;hideNext();const L=[['symbol_stop','멈춰요.'
 function finish4(){say(null);save(false);$('actTag').textContent='사건 해결';$('qtext').textContent='사건 No.04 해결!';cutThen('end',result4)}
 function result4(){hideNext();$('qtext').textContent='오늘 지킨 것';
  $('play').innerHTML=`<div class="center" style="position:absolute;inset:0;gap:14px"><div style="display:flex;gap:40px;align-items:center"><div style="text-align:center;font:400 40px 'Black Han Sans';color:#F1EEE6"><img src="art/badge_nolend.webp" alt="" style="height:230px;display:block;margin:0 auto">빌려주지 않아요</div>
- <div class="c4cert"><h3>케이스 파일 수료증</h3><p>네 사건을 모두 해결했어요.</p><div class="bs"><img src="art/badge_stop.webp" alt=""><img src="art/badge_protect.webp" alt=""><img src="art/badge_check.webp" alt=""><img src="art/badge_nolend.webp" alt=""><img src="art/badge_ask.webp" alt=""></div></div></div>
+ </div>
  <div style="display:flex;gap:30px;align-items:center"><button class="btnW" id="again5" style="font-size:34px;padding:12px 30px">처음 화면으로</button>${wsA('wsEnd4','학습지 받기')}</div></div>`;
- sp3('nar','빌려주지 않아요 배지를 받았어요!',()=>sp3('nar','케이스 파일 네 사건을 모두 해결했어요. 수료증을 받아요!'));sfxFanfare();
+ /* 12-18 선생님: 수료증은 최종 엔딩(game5.js 수료식)으로 옮김. 여기서는 배지만 */
+ sp3('nar','빌려주지 않아요 배지를 받았어요!',()=>{if(fin5Done())sp3('nar','네 사건을 모두 해결했어요. 사건 파일 책상에서 수료식이 열려요!')});sfxFanfare();
  if(!reduce){const bz=document.createElement('div');bz.className='burst';bz.innerHTML=Array.from({length:22},(_,k)=>`<i style="--a:${k*360/22}deg;--d:${180+(k%3)*70}px;--c:${['#D9A43A','#F1EEE6','#C8554B','#4A6FA5'][k%4]}"></i>`).join('');$('play').appendChild(bz)}
  $('again5').onclick=reset}
 
