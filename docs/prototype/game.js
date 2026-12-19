@@ -76,7 +76,7 @@ $('startBtn').onclick=()=>{sfxIn();show('pick');setTimeout(()=>speak('누구와 
 document.querySelectorAll('#pick .who button').forEach(b=>b.onclick=()=>{H=b.dataset.h;$('deskHero').src=hero('happy');buildFiles();show('desk');speak((H==='hero'?'설록':'보라')+' 탐정과 함께해요! 사건 파일을 열어 볼까요?',()=>{if(mode!=='opening')speak('사건 파일을 골라요.')})});
 
 /* ===== 12-17 선생님: 세 번째 화면 = 사건 파일 고르기 (4개. No.01·No.02, No.03·No.04는 준비 중) ===== */
-const FILES=[{n:1,t:'수상한<br>택배 문자',img:'friend_worried'},{n:2,t:'공짜 날개의<br>비밀',img:'dao_worried'},{n:3,t:'수상한<br>엄마의 전화',img:'jun_worried'},{n:4,t:'수상한<br>심부름',img:'nae_worried'}];
+const FILES=[{n:1,t:'수상한<br>택배 문자',img:'friend_worried'},{n:2,t:'공짜 날개의<br>비밀',img:'dao_worried'},{n:3,t:'수상한<br>엄마의 전화',img:'jun_worried'},{n:4,t:'수상한<br>친구의 부탁',img:'nae_worried'}];
 function folderSVG(f){const lock=!f.img;return `<svg viewBox="0 0 250 300" width="250" height="300"><path d="M8 40V22q0-10 10-10h70q8 0 12 8l6 12h126q10 0 10 10v232q0 10-10 10H18q-10 0-10-10Z" fill="${lock?'#B9A57E':'#C99A3E'}" stroke="#10141B" stroke-width="6" stroke-linejoin="round"/>
 <rect x="22" y="26" width="206" height="40" rx="4" fill="#F6F3EC" stroke="#10141B" stroke-width="4" transform="rotate(-2 125 46)"/>
 <path d="M8 70h234v196q0 10-10 10H18q-10 0-10-10Z" fill="${lock?'#CDBB92':'#E7BC6C'}" stroke="#10141B" stroke-width="6" stroke-linejoin="round"/>
