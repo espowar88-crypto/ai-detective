@@ -2,7 +2,7 @@
 <html lang="ko"><head><script>/* 아티팩트 미리보기: 저장소가 막혀도 돌아가게, 수료식 봉투는 처음부터 열림 */
 (function(){var ok=true;try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){ok=false}
 if(!ok){var m={};var s={getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}}};try{Object.defineProperty(window,'localStorage',{value:s,configurable:true})}catch(e){}}
-try{localStorage.setItem('casefile-final-open','1')}catch(e){}})();</script><script>window.addEventListener('error',function(e){var b=document.getElementById('errBox');if(!b){b=document.createElement('div');b.id='errBox';b.style.cssText='position:fixed;left:8px;bottom:8px;right:8px;z-index:999999;background:#fff;color:#C8554B;font:14px sans-serif;padding:8px;border:2px solid #C8554B;white-space:pre-wrap';(document.body||document.documentElement).appendChild(b)}b.textContent+='오류: '+e.message+' ('+(e.lineno||'')+')\n'});</script><meta charset="utf-8"><title>케이스 파일 수료식 컷신</title><meta name="viewport" content="width=device-width,initial-scale=1">
+try{localStorage.setItem('casefile-final-open','1')}catch(e){}})();</script><script>window.addEventListener('error',function(e){var b=document.getElementById('errBox');if(!b){b=document.createElement('div');b.id='errBox';b.style.cssText='position:fixed;left:8px;bottom:8px;right:8px;z-index:999999;background:#fff;color:#C8554B;font:14px sans-serif;padding:8px;border:2px solid #C8554B;white-space:pre-wrap';(document.body||document.documentElement).appendChild(b)}b.textContent+='오류: '+e.message+' ('+(e.lineno||'')+')\n'});</script><meta charset="utf-8"><title>케이스 파일 수료식</title><meta property="og:title" content="케이스 파일 수료식"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'Black Han Sans';src:url(fonts/black-han-sans.woff2) format('woff2');font-weight:400;font-display:block}
 @font-face{font-family:'Do Hyeon';src:url(fonts/do-hyeon.woff2) format('woff2');font-weight:400;font-display:block}
@@ -806,7 +806,23 @@ pn.fr.setAttribute('opacity','1');pn.fr.classList.add('on');focus(pn.poly,40);sf
 let cutBusy=false;function cutWait(v){cutBusy=v&&!S.fast;v=cutBusy;next.classList.toggle('wait',v)}
 next.onclick=e=>{e.stopPropagation();if(!cutBusy){if(S.fast)voStop();step()}};
 $('book').onclick=()=>{if(mode==='book'&&!cutBusy){if(S.fast)voStop();step()}};
-$('skip').onclick=e=>{e.stopPropagation();cutWait(false);finishCut()};
+/* 12-19 선생님: 건너뛰기는 꾹 누르면 테두리에 빛이 한 바퀴 돈 뒤 넘어감(실수로 눌러도 넘어가지 않게). 키보드는 바로 넘어감 */
+{const sk=$('skip'),HOLD=1200,NS='http://www.w3.org/2000/svg';let tm=0,hint=0;
+ const st=document.createElement('style');st.textContent=`#bar #skip{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#skip .hold{position:absolute;left:-4px;top:-4px;overflow:visible;pointer-events:none}
+#skip .hold rect{fill:none;stroke:#F6D27A;stroke-width:5;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset .25s ease-out;filter:drop-shadow(0 0 4px #F6D27A) drop-shadow(0 0 10px rgba(217,164,58,.8))}
+#skip.holding .hold rect{stroke-dashoffset:0;transition:stroke-dashoffset ${HOLD}ms linear}
+#skip.done .hold rect{stroke:#fff}
+#skip .lab{display:inline-block;transition:opacity .15s}`;document.head.appendChild(st);
+ sk.innerHTML='<span class="lab">건너뛰기</span>';const sv=document.createElementNS(NS,'svg'),rc=document.createElementNS(NS,'rect');sv.setAttribute('class','hold');sv.setAttribute('aria-hidden','true');rc.setAttribute('pathLength','100');sv.appendChild(rc);sk.appendChild(sv);
+ sk.setAttribute('aria-label','건너뛰기, 꾹 누르세요');
+ const fit=()=>{const w=sk.offsetWidth,h=sk.offsetHeight;sv.setAttribute('width',w);sv.setAttribute('height',h);rc.setAttribute('x',2);rc.setAttribute('y',2);rc.setAttribute('width',w-4);rc.setAttribute('height',h-4);rc.setAttribute('rx',(h-4)/2)};
+ const go=()=>{tm=0;sk.classList.add('done');setTimeout(()=>{sk.classList.remove('holding','done')},200);cutWait(false);finishCut()};
+ const stop=()=>{if(!tm)return;clearTimeout(tm);tm=0;sk.classList.remove('holding');const l=sk.querySelector('.lab');l.textContent='꾹 눌러요';clearTimeout(hint);hint=setTimeout(()=>{l.textContent='건너뛰기'},1400)};
+ sk.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.button>0||tm)return;fit();void rc.getBoundingClientRect();sk.classList.add('holding');try{sk.setPointerCapture(e.pointerId)}catch(_){}tm=setTimeout(go,HOLD)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>sk.addEventListener(t,stop));sk.addEventListener('pointerleave',stop);window.addEventListener('blur',stop);
+ sk.addEventListener('contextmenu',e=>e.preventDefault());
+ sk.onclick=e=>{e.stopPropagation();if(e.detail===0){cutWait(false);finishCut()}}}
 
 /* ===== 사건 No.01: 6개 장으로 이어지는 이야기 ===== */
 const MSG_BAD={who:'010-0000-0000',lines:['[○○택배] 안녕하세요.','주소가 틀렸어요.','<b>지금 바로</b> 누르세요!','<u>http://example.com</u>']};
@@ -2318,6 +2334,12 @@ body.rm .pn.on .e5ch.sw .g0,body.rm .pn.on .e5ch.sw .g1{animation-name:e5fade;an
 const FIN5_KEY='casefile-final-open';
 function fin5Done(){try{const all=JSON.parse(localStorage.getItem(KEY)||'[]');const s=new Set(all.filter(r=>!r.stopped).map(r=>r.cs||1));return [1,2,3,4].every(n=>s.has(n))}catch(e){return false}}
 const fin5Open=()=>fin5Done()||localStorage.getItem(FIN5_KEY)==='1';
+/* 12-19 선생님: 네 사건을 모두 끝내면 결과 화면 안내가 끝난 뒤 수료식이 저절로 시작된다 */
+function autoFin5(){const t0=performance.now();let quiet=0;const tick=setInterval(()=>{if(mode==='opening'||mode==='book'||CASE===5){clearInterval(tick);return}
+ if(performance.now()-t0<4000)return;quiet=spk5()?0:quiet+250;if(quiet<1500)return;clearInterval(tick);startFin5()},250)}
+function startFin5(){if(mode==='opening')return;mode='opening';voStop();CASE=5;document.body.dataset.cs=5;voAlias5();CC={end:END5};
+ iris(()=>playCut(END5(),{title:false,done:end5Done}))}
+{const _save5=save;save=function(stopped){const before=fin5Done();_save5(stopped);if(!stopped&&CASE!==5&&fin5Done()&&(!before||CASE===4))autoFin5()}}
 
 /* 책상: 사건 파일 네 개 아래에 수료식 봉투 */
 const _buildFiles5=buildFiles;
