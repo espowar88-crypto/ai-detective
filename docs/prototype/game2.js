@@ -87,7 +87,7 @@ return {n:2,pages:PAGES2,cuts:CUTS2,flow,chap:{1:'의뢰 듣기',5:'쪽지',6:'�
 let APPORD=[];
 
 /* ===== 공통 그리기: 태블릿 + 정보 조각 판 ===== */
-function boardHTML(opt){const lv=S.level,o=opt||{};return `<div class="bd2${o.big?' big':''}" id="bd2"><div class="bt">범인의 정보 조각 판</div><div class="sl6">${slotsFor(lv).map(s=>`<button class="slot ${BD&&BD[s.id]||''}" data-s="${s.id}" id="sl_${s.id}"><img src="${art(s.ic)}" alt=""><span>${s.w}</span><i class="cap2"></i><i class="lk"></i></button>`).join('')}</div>${o.foot||''}</div>`}
+function boardHTML(opt){const lv=S.level,o=opt||{};return `<div class="bd2${o.big?' big':''}${o.foot?' foot':''}" id="bd2"><div class="bt">범인의 정보 조각 판</div><div class="sl6">${slotsFor(lv).map(s=>`<button class="slot ${BD&&BD[s.id]||''}" data-s="${s.id}" id="sl_${s.id}"><img src="${art(s.ic)}" alt=""><span>${s.w}</span><i class="cap2"></i><i class="lk"></i></button>`).join('')}</div>${o.foot||''}</div>`}
 function setSlot(id,st){if(!BD)return;BD[id]=st;const e=$('sl_'+id);if(e){e.className='slot '+st;if(st&&!reduce){e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),500)}}}
 /* 붉은 실: 태블릿 속 자리 → 판의 칸 */
 function thread(from,slot){const sv=$('thr');if(!sv)return null;const s=$('sl_'+slot);if(!s)return null;const r=R.getBoundingClientRect(),k=r.width/1280,b=s.getBoundingClientRect(),P0=$('play').getBoundingClientRect();
@@ -310,11 +310,11 @@ PAGES2[1][3].line=undefined;Object.defineProperty(PAGES2[1][3],'line',{get:()=>`
 const CUTS2={
 5:()=>[[
 {poly:L2[0],line:'반장님, 이것 좀 보세요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
-<img src="${art('dao_show')}" style="left:60px;top:250px;height:400px"><div class="bub" style="left:300px;top:120px;width:260px;font-size:32px;padding:16px;--px:200;--py:330">반장님,<br>이것 좀 보세요.</div>`},
+<img src="${art('dao_show')}" style="left:60px;top:250px;height:400px"><div class="bub" style="left:300px;top:120px;width:260px;font-size:32px;padding:16px;--px:345;--py:430;--tl:34">반장님,<br>이것 좀 보세요.</div>`},
 {poly:L2[1],line:'무서웠겠구나. 보여 줘서 고맙다. 협박당한 건 네 잘못이 아니란다. 대화는 지우지 말고 그대로 두자꾸나. 어른이랑 같이 차단하고 신고하면 된단다.',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
 <img src="${art('chief_listen')}" style="left:960px;top:330px;height:370px">
 <div style="position:absolute;left:700px;top:430px;width:230px;height:250px;background:#10141B;border-radius:24px;border:5px solid #000"><div style="position:absolute;inset:10px;background:#F1EEE6;border-radius:14px"></div><div style="position:absolute;left:40px;top:150px;width:150px;height:56px;background:#C8554B;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">차단</div><div style="position:absolute;left:40px;top:40px;width:150px;height:56px;background:#4A6FA5;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">신고</div></div>
-${sbox(716,40,500,'무서웠겠구나. 보여 줘서 고맙다.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니란다.</b><br>대화는 지우지 말고 그대로 두자꾸나.<br>어른이랑 같이 차단하고 신고하면 된단다.',28,'br')}`}]],
+${sbox(716,40,500,'무서웠겠구나. 보여 줘서 고맙다.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니란다.</b><br>대화는 지우지 말고 그대로 두자꾸나.<br>어른이랑 같이 차단하고 신고하면 된단다.',28,'br',[1140,490])}`}]],
 end:()=>[[
 {poly:L4[0],line:'범인은 더 알아내지 못했어요. 이미 가져간 건 어른들이 함께 지키고 있어요.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <div style="position:absolute;left:50px;top:110px;display:grid;grid-template-columns:repeat(3,170px);gap:12px">${slotsFor(S.level).map(s=>`<div class="eslot ${BD&&BD[s.id]==='lock'?'lock':''}"><img src="${art(s.ic)}" alt="">${s.w}</div>`).join('')}</div>

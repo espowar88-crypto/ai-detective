@@ -90,6 +90,7 @@ svg.frames{position:absolute;inset:0;pointer-events:none;z-index:6}
 .sbx:after{content:"";position:absolute;width:20px;height:20px;background:#fff;border:4px solid #05070A;border-top:0;border-left:0;transform:rotate(45deg)}
 .sbx.tl:after{left:-14px;top:30px;transform:rotate(135deg)}.sbx.tr:after{right:-14px;top:30px;transform:rotate(-45deg)}
 .sbx.bl:after{left:30px;bottom:-14px}.sbx.br:after{right:30px;bottom:-14px}
+.sbx.pt:after{display:none}.sbx svg.bt{position:absolute;overflow:visible;pointer-events:none}
 .sbx b.n112{font-family:'Black Han Sans';font-weight:400;color:#C8554B;font-size:1.3em}
 .mph{position:absolute;width:270px;background:#F1EEE6;border:5px solid #000;border-radius:22px;padding:14px 12px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.35);z-index:3}
 .mph .w{font:900 20px 'Noto Sans KR';color:#2B3A55;padding:4px 6px 8px;border-bottom:3px solid #D5CFC3;margin-bottom:8px}
@@ -343,7 +344,7 @@ body.rm .sph .spot.glow{animation:none}
 .hn4{display:none}
 .mini{position:absolute;left:60px;top:30px;width:440px;height:240px;box-sizing:border-box;padding:40px 30px;background:#F1EEE6;border:5px solid #000;border-radius:24px;box-shadow:7px 7px 0 #000}
 .mini .k{font-family:'Black Han Sans';font-size:32px;color:#56657B}.mini .v{font:900 44px 'Noto Sans KR';color:#2B3A55;margin-top:20px}
-#nb .ln text{font-size:56px}
+#nb .ln text{font-size:56px}#nb.two .ln text{font-size:44px}
 
 /* ===== 12-17 사건 파일 고르기 ===== */
 #files{position:absolute;inset:0}
@@ -402,6 +403,8 @@ body.rm .sph .spot.glow{animation:none}
 .slot.sel{box-shadow:0 0 0 8px #D9A43A}.slot.hint{animation:hint 1.2s infinite}
 .slot.clue{outline:6px dashed #D9A43A;outline-offset:3px}
 .tbelt{display:flex;gap:16px;justify-content:center;margin-top:12px;transition:opacity .4s}.tbelt.gone{opacity:0;pointer-events:none}
+/* 12-18 디자인 검수: 도구 줄이 있는 판은 칸을 낮춰 도구 카드가 AAC 줄·다음 버튼 위로 들어오게 */
+.bd2.foot .slot{height:80px;font-size:24px}.bd2.foot .slot img{height:50px;width:60px}.bd2.foot .tbelt{gap:12px}.bd2.foot .ch.tool{flex:0 1 164px;min-width:0;height:120px;font-size:28px;padding:6px;gap:4px}.bd2.foot .ch.tool img{max-height:58px}
 .ch.tool{position:relative;width:164px;height:186px;font-size:30px;padding:8px}
 .ch.tool.sel{box-shadow:0 0 0 8px #D9A43A,7px 7px 0 #000}
 .thr{position:absolute;left:0;top:0;width:1280px;height:480px;pointer-events:none;z-index:8;overflow:visible}
@@ -553,7 +556,8 @@ const L4=[[[24,24],[640,24],[610,350],[24,350]],[[654,24],[1256,24],[1256,350],[
 const LINED='background:#F6F3EC;background-image:repeating-linear-gradient(0deg,transparent 0 52px,rgba(74,111,165,.25) 52px 54px)';
 const nrows=(x,y,rows,fs,gap)=>rows.map((r,k)=>`<div class="srow" style="left:${x}px;top:${y+k*(gap||70)}px;font-size:${fs||46}px"><img src="art/${r[0]}.webp" alt="">${r[1]}</div>`).join('');
 /* 12-18 선생님: 말풍선은 글 양만큼만. w는 최대 너비, 꼬리가 오른쪽(tr·br)이면 오른쪽 끝을 고정 */
-const sbox=(x,y,w,t,fs,tail)=>`<div class="sbx${tail?' '+tail:''}" style="${/r$/.test(tail||'')?`right:calc(100% - ${x+w}px)`:`left:${x}px`};top:${y}px;width:max-content;max-width:${w}px;font-size:${fs||28}px">${t}</div>`;
+/* 12-18: m=[입x,입y]를 주면 꼬리가 모서리 대신 말하는 사람 입 쪽을 향한다(decorBubs가 그림) */
+const sbox=(x,y,w,t,fs,tail,m)=>`<div class="sbx${tail?' '+tail:''}${m?' pt':''}" style="${/r$/.test(tail||'')?`right:calc(100% - ${x+w}px)`:`left:${x}px`};top:${y}px;width:max-content;max-width:${w}px;font-size:${fs||28}px${m?`;--px:${m[0]};--py:${m[1]}${m[2]?`;--tl:${m[2]}`:''}`:''}">${t}</div>`;
 const mphone=(x,y,who,lines,stamp,rot)=>`<div class="mph" style="left:${x}px;top:${y}px;transform:rotate(${rot||0}deg)"><div class="w">${who}</div>${lines.map(l=>`<p>${l}</p>`).join('')}${stamp?`<div class="vd ${stamp==='stamp_red'?'bad':'good'}"><img src="art/${stamp}.webp" alt="">${stamp==='stamp_red'?'이상해요':'괜찮아요'}</div>`:''}</div>`;
 const CUTS={
 1:()=>[[
@@ -605,8 +609,8 @@ ${sbox(250,440,250,'무서운 말을 들으면<br>끊어도 된단다.',28,'tl')
 {poly:L2[0],line:'잘 멈추고, 어른에게 보여 줬구나. 걱정되면 어른과 함께 112에 전화해서 물어보면 된단다.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="art/chief_cheer.webp" style="left:20px;top:330px;height:370px">
 <div class="scard" style="left:360px;top:300px"><img src="art/symbol_stop.webp" alt="">멈춰요</div><div class="scard" style="left:360px;top:480px"><img src="art/symbol_show_adult.webp" alt="">어른에게</div>
-<div class="bub" style="left:28px;top:50px;width:296px;font-size:32px;padding:18px 16px;--px:200;--py:420">잘 멈추고,<br>어른에게<br>보여 줬구나.</div>
-${sbox(394,64,226,'걱정되면 어른과 함께<br><b class="n112">112</b>에 전화해서<br>물어보면 된단다.',24,'bl')}`},
+<div class="bub" style="left:28px;top:120px;width:296px;font-size:32px;padding:18px 16px;--px:200;--py:332">잘 멈추고,<br>어른에게<br>보여 줬구나.</div>
+${sbox(394,64,226,'걱정되면 어른과 함께<br><b class="n112">112</b>에 전화해서<br>물어보면 된단다.',24,'bl',[200,420])}`},
 {poly:L2[1],line:'단서가 이만큼 모였어요! 그럼 단서를 이어서 누가 한 일인지 밝혀 보자꾸나.',html:()=>`<div style="position:absolute;inset:0;background:#B08A5A;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2.5px);background-size:14px 14px"></div>
 <div class="spol" style="left:700px;top:60px;transform:rotate(-6deg)"><img src="art/phone.webp" alt=""><b>모르는 링크</b></div><div class="spol" style="left:900px;top:40px;transform:rotate(5deg)"><img src="art/ic_clock.webp" alt=""><b>빨리 하래요</b></div>
 <div class="spol" style="left:1080px;top:90px;transform:rotate(-3deg)"><img src="art/scam_officer.webp" alt=""><b>수사관인 척</b></div><div class="spol" style="left:760px;top:250px;transform:rotate(4deg)"><img src="art/symbol_unusual.webp" alt=""><b>같은 번호</b></div>
@@ -759,9 +763,22 @@ const px=parseFloat(cs.getPropertyValue('--px')),py=parseFloat(cs.getPropertyVal
 if(!isNaN(px)){/* 꼬리: 말하는 사람(--px,--py, 화면 좌표) 쪽으로 */const tx=px-b.offsetLeft+M,ty=py-b.offsetTop+M,th=Math.atan2((ty-cy)/ry,(tx-cx)/rx),
 E=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)],d=(shout?36:19)/Math.max(rx,ry)*1.25,inw=shout?20:10,
 pin=([x,y])=>{const vx=cx-x,vy=cy-y,L=Math.hypot(vx,vy);return[x+vx/L*inw,y+vy/L*inw]},p1=pin(E(th-d)),p2=pin(E(th+d)),c=E(th),
-dx=tx-c[0],dy=ty-c[1],D=Math.hypot(dx,dy),Lt=Math.max(shout?44:26,Math.min(shout?84:58,D-(shout?6:14))),tip=[c[0]+dx/D*Lt,c[1]+dy/D*Lt];
+dx=tx-c[0],dy=ty-c[1],D=Math.hypot(dx,dy),Lt=Math.max(shout?44:26,Math.min(parseFloat(cs.getPropertyValue('--tl'))||(shout?84:72),D-(shout?6:14))),tip=[c[0]+dx/D*Lt,c[1]+dy/D*Lt];
 shapes.push(`<polygon points="${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))} ${tip.map(v=>v.toFixed(1))}"/>`)}
-sv.innerHTML=`<g fill="#fff" stroke="#05070A" stroke-width="8" stroke-linejoin="round">${shapes.join('')}</g><g fill="#fff">${shapes.join('')}</g>`;b.prepend(sv)})}
+sv.innerHTML=`<g fill="#fff" stroke="#05070A" stroke-width="8" stroke-linejoin="round">${shapes.join('')}</g><g fill="#fff">${shapes.join('')}</g>`;b.prepend(sv)})
+/* 12-18 디자인 검수: 네모 말풍선(sbx.pt)도 꼬리를 입(--px,--py) 쪽으로. --px/--py는 꼬리 끝이 닿을 곳(입 방향, 머리 바로 바깥). 길이는 필요한 만큼만(최대 72px, --tl로 줄임) */
+root.querySelectorAll('.sbx.pt').forEach(b=>{if(b.querySelector('svg.bt'))return;const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const cs=getComputedStyle(b),px=parseFloat(cs.getPropertyValue('--px')),py=parseFloat(cs.getPropertyValue('--py'));if(isNaN(px))return;
+const bw=4,cx=w/2,cy=h/2,tx=px-b.offsetLeft,ty=py-b.offsetTop,dx=tx-cx,dy=ty-cy,r=18,
+hx=w/2-r,hy=h/2-r,t=Math.min(Math.abs(dx)>1e-6?hx/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hy/Math.abs(dy):1e9),
+ex=cx+dx*t,ey=cy+dy*t,side=Math.abs(dx*t)>=hx-0.5?'x':'y',E=side==='x'?[cx+Math.sign(dx)*w/2,ey]:[ex,cy+Math.sign(dy)*h/2],
+D=Math.hypot(tx-E[0],ty-E[1]),L=Math.max(22,Math.min(parseFloat(cs.getPropertyValue('--tl'))||72,D-14)),tip=[E[0]+(tx-E[0])/D*L,E[1]+(ty-E[1])/D*L],
+a=side==='x'?[[E[0],E[1]-16],[E[0],E[1]+16]]:[[E[0]-16,E[1]],[E[0]+16,E[1]]],inn=side==='x'?[-Math.sign(dx)*8,0]:[0,-Math.sign(dy)*8],
+P=[[a[0][0]+inn[0],a[0][1]+inn[1]],[a[1][0]+inn[0],a[1][1]+inn[1]],tip].map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ');
+const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','bt');sv.setAttribute('width',w);sv.setAttribute('height',h);sv.style.left=-bw+'px';sv.style.top=-bw+'px';
+const Q=f=>v=>[E[0]+(v[0]-E[0])*f,E[1]+(v[1]-E[1])*f],in2=[inn[0]*1.3,inn[1]*1.3],
+P2=[Q(.65)(a[0]),Q(.65)(a[1])].map(v=>[v[0]+in2[0],v[1]+in2[1]]).concat([Q(.4)(tip)]).map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ');
+/* 꼬리(테두리 포함) 위에, 이음매의 상자 테두리를 지우는 작은 흰 삼각형 */
+sv.innerHTML=`<polygon points="${P}" fill="#fff" stroke="#05070A" stroke-width="4" stroke-linejoin="round"/><polygon points="${P2}" fill="#fff"/>`;b.appendChild(sv)})}
 function playCut(P,o){cutWait(false);CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');decorBubs(cam);mode='book';si=-1;step()}
 function finishCut(){const d=CUT.done;CUT.done=null;if(mode!=='book'||!d)return;mode='';voStop();d()}
 /* 화면 바꿈: 돋보기 모양 원이 닫혔다가(아이리스 아웃) 새 장면에서 열림(아이리스 인). 움직임 줄이기면 짧은 페이드 */
@@ -1030,9 +1047,11 @@ if(mix){const B=T?{L:[.05,0,.5,.28],h:[.04,.28,.6,.55],v:[.62,0,.95,.6],T:[.15,.
 else{const B=T?(vert?{L:[.05,.05,.52,.5],V:[.58,0,.95,.58],T:[.12,.62,.88,.96]}:{L:[.22,0,.78,.3],V:[.05,.3,.95,.56],T:[.18,.62,.82,.96]}):(vert?{L:[.05,.14,.52,.86],V:[.58,.04,.95,.96]}:{L:[.2,.04,.8,.48],V:[.04,.5,.96,.86]});parts.push([L,B.L],[V,B.V]);if(T)parts.push([T,B.T])}
 const out=[];for(const[j,b]of parts){if(!JM[j])continue;const[x0,y0,x1,y1]=b;for(const st of JM[j])out.push(st.map(([u,v])=>[x0+u*(x1-x0),y0+v*(y1-y0)]))}return out}
 const SVGNS='http://www.w3.org/2000/svg';let nbSeq=0;
-function nbLine(t,k){const id='nbm'+(++nbSeq),on=NOTES.includes(t);
-return `<div class="ln" style="left:${120+k*290}px" data-t="${t}"><svg width="290" height="96" viewBox="0 0 290 96" overflow="visible"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-40" width="400" height="180"></mask></defs><text x="0" y="66" ${on?'':`mask="url(#${id})"`}>${t}</text></svg></div>`}
-function nbHTML(list){return `<div id="nb"><div class="lb">탐정 수첩</div>${list.map((t,k)=>nbLine(t,k)).join('')}</div>`}
+function nbLine(t,k,n){const id='nbm'+(++nbSeq),on=NOTES.includes(t);
+/* 12-18 디자인 검수: 4개면 2줄×2칸으로(한 줄에 290px씩 놓으면 4번째가 수첩 밖으로 잘림) */
+const pos=n>3?`left:${120+(k%2)*420}px;top:${k<2?-22:28}px`:`left:${120+k*290}px`;
+return `<div class="ln" style="${pos}" data-t="${t}"><svg width="290" height="96" viewBox="0 0 290 96" overflow="visible"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-40" width="400" height="180"></mask></defs><text x="0" y="66" ${on?'':`mask="url(#${id})"`}>${t}</text></svg></div>`}
+function nbHTML(list){return `<div id="nb"${list.length>3?' class="two"':''}><div class="lb">탐정 수첩</div>${list.map((t,k)=>nbLine(t,k,list.length)).join('')}</div>`}
 let penQ=Promise.resolve();
 function writeNote(t){penQ=penQ.then(()=>new Promise(res=>{try{penWrite(t,res)}catch(e){res()}}))}
 function penWrite(t,done){const ln=document.querySelector(`#nb .ln[data-t="${t}"]`);if(!ln)return done();const tx=ln.querySelector('text'),mk=ln.querySelector('mask');
@@ -1242,7 +1261,7 @@ return {n:2,pages:PAGES2,cuts:CUTS2,flow,chap:{1:'의뢰 듣기',5:'쪽지',6:'�
 let APPORD=[];
 
 /* ===== 공통 그리기: 태블릿 + 정보 조각 판 ===== */
-function boardHTML(opt){const lv=S.level,o=opt||{};return `<div class="bd2${o.big?' big':''}" id="bd2"><div class="bt">범인의 정보 조각 판</div><div class="sl6">${slotsFor(lv).map(s=>`<button class="slot ${BD&&BD[s.id]||''}" data-s="${s.id}" id="sl_${s.id}"><img src="${art(s.ic)}" alt=""><span>${s.w}</span><i class="cap2"></i><i class="lk"></i></button>`).join('')}</div>${o.foot||''}</div>`}
+function boardHTML(opt){const lv=S.level,o=opt||{};return `<div class="bd2${o.big?' big':''}${o.foot?' foot':''}" id="bd2"><div class="bt">범인의 정보 조각 판</div><div class="sl6">${slotsFor(lv).map(s=>`<button class="slot ${BD&&BD[s.id]||''}" data-s="${s.id}" id="sl_${s.id}"><img src="${art(s.ic)}" alt=""><span>${s.w}</span><i class="cap2"></i><i class="lk"></i></button>`).join('')}</div>${o.foot||''}</div>`}
 function setSlot(id,st){if(!BD)return;BD[id]=st;const e=$('sl_'+id);if(e){e.className='slot '+st;if(st&&!reduce){e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),500)}}}
 /* 붉은 실: 태블릿 속 자리 → 판의 칸 */
 function thread(from,slot){const sv=$('thr');if(!sv)return null;const s=$('sl_'+slot);if(!s)return null;const r=R.getBoundingClientRect(),k=r.width/1280,b=s.getBoundingClientRect(),P0=$('play').getBoundingClientRect();
@@ -1465,11 +1484,11 @@ PAGES2[1][3].line=undefined;Object.defineProperty(PAGES2[1][3],'line',{get:()=>`
 const CUTS2={
 5:()=>[[
 {poly:L2[0],line:'반장님, 이것 좀 보세요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
-<img src="${art('dao_show')}" style="left:60px;top:250px;height:400px"><div class="bub" style="left:300px;top:120px;width:260px;font-size:32px;padding:16px;--px:200;--py:330">반장님,<br>이것 좀 보세요.</div>`},
+<img src="${art('dao_show')}" style="left:60px;top:250px;height:400px"><div class="bub" style="left:300px;top:120px;width:260px;font-size:32px;padding:16px;--px:345;--py:430;--tl:34">반장님,<br>이것 좀 보세요.</div>`},
 {poly:L2[1],line:'무서웠겠구나. 보여 줘서 고맙다. 협박당한 건 네 잘못이 아니란다. 대화는 지우지 말고 그대로 두자꾸나. 어른이랑 같이 차단하고 신고하면 된단다.',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
 <img src="${art('chief_listen')}" style="left:960px;top:330px;height:370px">
 <div style="position:absolute;left:700px;top:430px;width:230px;height:250px;background:#10141B;border-radius:24px;border:5px solid #000"><div style="position:absolute;inset:10px;background:#F1EEE6;border-radius:14px"></div><div style="position:absolute;left:40px;top:150px;width:150px;height:56px;background:#C8554B;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">차단</div><div style="position:absolute;left:40px;top:40px;width:150px;height:56px;background:#4A6FA5;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">신고</div></div>
-${sbox(716,40,500,'무서웠겠구나. 보여 줘서 고맙다.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니란다.</b><br>대화는 지우지 말고 그대로 두자꾸나.<br>어른이랑 같이 차단하고 신고하면 된단다.',28,'br')}`}]],
+${sbox(716,40,500,'무서웠겠구나. 보여 줘서 고맙다.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니란다.</b><br>대화는 지우지 말고 그대로 두자꾸나.<br>어른이랑 같이 차단하고 신고하면 된단다.',28,'br',[1140,490])}`}]],
 end:()=>[[
 {poly:L4[0],line:'범인은 더 알아내지 못했어요. 이미 가져간 건 어른들이 함께 지키고 있어요.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <div style="position:absolute;left:50px;top:110px;display:grid;grid-template-columns:repeat(3,170px);gap:12px">${slotsFor(S.level).map(s=>`<div class="eslot ${BD&&BD[s.id]==='lock'?'lock':''}"><img src="${art(s.ic)}" alt="">${s.w}</div>`).join('')}</div>
@@ -1799,15 +1818,15 @@ ${RINGP(240,400,240,280,'처음 보는 번호',NEWNUM,'전화가 왔어요')}<di
 <img src="${art('jun_call')}" style="left:900px;top:420px;height:270px">${sbox(600,390,300,'준호야, 엄마야.<br>엄마 폰이 고장 나서<br>다른 전화로 거는 거야.',24,'tr')}
 <div class="cap" style="left:600px;top:620px;font-size:24px">엄마랑 똑같은 목소리였어요.</div>`}],[
 {poly:L4[0],line:'급해서 그래. 네 폰에 문자로 온 번호 좀 불러 줄래? 어... 그게... 준호가 머뭇거리는 사이, 전화가 뚝 끊겼어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
-<img src="${art('jun_hesitant')}" style="left:300px;top:110px;height:240px">${sbox(40,40,300,'급해서 그래.<br>네 폰에 문자로 온 번호<br>좀 불러 줄래?',24,'br')}
-<div class="bub" style="left:400px;top:40px;width:170px;font-size:28px;padding:10px;--px:470;--py:150">어… 그게…</div>
+<img src="${art('jun_hesitant')}" style="left:300px;top:110px;height:240px">${sbox(40,40,300,'급해서 그래.<br>네 폰에 문자로 온 번호<br>좀 불러 줄래?',24,'br',[518,222])}
+<div class="bub" style="left:400px;top:40px;width:170px;font-size:28px;padding:10px;--px:470;--py:215;--tl:26">어… 그게…</div>
 <div class="fx" style="left:60px;top:200px;font-size:64px;transform:rotate(6deg)">뚝!</div><div class="cap" style="left:40px;top:296px;font-size:22px">준호가 머뭇거리는 사이, 전화가 뚝 끊겼어요.</div>`},
 {poly:L4[1],line:'저녁이 되어 엄마가 집에 왔어요. 엄마 오늘 전화 안 했는데? 계속 회의 중이었어.',html:()=>`${LIV}<div style="position:absolute;inset:0;background:rgba(43,58,85,.35)"></div>
 <img src="${art('mom_home')}" style="left:1010px;top:90px;height:260px"><img src="${art('jun_surprised')}" style="left:700px;top:180px;height:170px">
 <div class="cap" style="left:680px;top:36px;font-size:24px">저녁이 되어 엄마가 집에 왔어요.</div>${sbox(700,90,290,'엄마 오늘 전화 안 했는데?<br>계속 회의 중이었어.',22,'tr')}`},
 {poly:L4[2],line:'그리고 오늘, 준호가 사무소 문을 두드렸어요. 엄마 목소리였는데, 엄마가 아니래요!',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>${DOOR}
 <img src="${art('jun_door')}" style="left:200px;top:440px;height:250px"><div class="fx" style="left:120px;top:440px;font-size:50px;transform:rotate(10deg)">똑똑!</div>
-<div class="cap" style="left:40px;top:380px;font-size:22px">그리고 오늘, 준호가 사무소 문을 두드렸어요.</div>${sbox(280,600,250,'엄마 목소리였는데,<br>엄마가 아니래요!',24,'tl')}`},
+<div class="cap" style="left:40px;top:380px;font-size:22px">그리고 오늘, 준호가 사무소 문을 두드렸어요.</div>${sbox(30,560,250,'엄마 목소리였는데,<br>엄마가 아니래요!',24,'tr',[405,545,48])}`},
 {poly:L4[3],line:'목소리가 똑같았다고? 사건이다!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>${speed(1000,560,110,110)}
 <img src="${hero('surprised')}" style="left:930px;top:400px;height:300px"><div class="tag" style="left:950px;top:640px">${H==='hero'?'홍설록 탐정':'허보라 탐정'}</div>
 <div class="bub shout" style="left:620px;top:440px;width:280px;font-size:34px;--px:1010;--py:520">목소리가<br>똑같았다고?<br>사건이다!</div>`}]];
@@ -1831,7 +1850,7 @@ ${RINGP(60,200,240,260,'처음 보는 번호',NEWNUM,'번호 달래요')}${RINGP
 <div class="cap" style="left:44px;top:40px;font-size:26px">엄마 목소리가 번호를 달라고 했어요.<br>저장된 번호로 걸어 진짜 엄마를 찾았어요.</div>`},
  {line:'진짜 엄마였어요! 진짜 가족도 확인하면 좋아한단다.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${art('jun_relieved')}" style="left:680px;top:350px;height:300px"><img src="art/chief_praise.webp" style="left:1000px;top:300px;height:400px">
-${sbox(700,80,250,'진짜 엄마였어요!',30,'bl')}${sbox(960,170,270,'진짜 가족도<br>확인하면 좋아한단다.',30,'br')}`}),
+${sbox(700,250,250,'진짜 엄마였어요!',30,'bl',[880,455,34])}${sbox(960,170,270,'진짜 가족도<br>확인하면 좋아한단다.',30,'br')}`}),
 5:()=>two3({line:'달라는 연락에는 열쇠를 썼어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <div class="cap" style="left:44px;top:40px;font-size:30px">달라는 연락에는 열쇠를 썼어요.</div>${nrows(70,170,[['ic3_game','엄마 메신저'],['aunt_video','이모 영상통화']],44,110)}
 <img src="art/ic2_key.webp" style="left:430px;top:420px;height:180px">`},
@@ -2147,7 +2166,7 @@ ${CHATP(120,400,380,270,'나래야, 용돈 벌래?<br>카드 하루만 빌려주
 {poly:L4[3],line:'카드 빌려주는 게 뭐 어때서...?',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${art('nae_card')}" style="left:900px;top:400px;height:300px">${sbox(600,430,300,'카드 빌려주는 게<br>뭐 어때서…?',30,'tr')}`}],[
 {poly:L4[0],line:'다음 날, 편의점. 카드가 안 된다고요?',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
-<img src="${art('min_store')}" style="left:60px;top:110px;height:240px"><div class="cap" style="left:44px;top:36px;font-size:26px">다음 날, 편의점.</div>${sbox(400,50,220,'카드가<br>안 된다고요?',28,'bl')}`},
+<img src="${art('min_store')}" style="left:60px;top:110px;height:240px"><div class="cap" style="left:44px;top:36px;font-size:26px">다음 날, 편의점.</div>${sbox(282,96,220,'카드가<br>안 된다고요?',28,'tl',[262,205])}`},
 {poly:L4[1],line:'학교 가는 길, 민재가 작게 말했어요. 나도 딥페이커 형한테 카드 빌려줬었어...',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('min_sorry')}" style="left:690px;top:170px;height:180px"><img src="${art('nae_surprised')}" style="left:1060px;top:180px;height:170px">
 <div class="cap" style="left:680px;top:36px;font-size:22px">학교 가는 길, 민재가 작게 말했어요.</div>${sbox(820,96,300,'나도 딥페이커 형한테<br>카드 빌려줬었어…',24,'bl')}`},

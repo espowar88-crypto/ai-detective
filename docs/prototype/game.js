@@ -123,9 +123,22 @@ const px=parseFloat(cs.getPropertyValue('--px')),py=parseFloat(cs.getPropertyVal
 if(!isNaN(px)){/* 꼬리: 말하는 사람(--px,--py, 화면 좌표) 쪽으로 */const tx=px-b.offsetLeft+M,ty=py-b.offsetTop+M,th=Math.atan2((ty-cy)/ry,(tx-cx)/rx),
 E=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)],d=(shout?36:19)/Math.max(rx,ry)*1.25,inw=shout?20:10,
 pin=([x,y])=>{const vx=cx-x,vy=cy-y,L=Math.hypot(vx,vy);return[x+vx/L*inw,y+vy/L*inw]},p1=pin(E(th-d)),p2=pin(E(th+d)),c=E(th),
-dx=tx-c[0],dy=ty-c[1],D=Math.hypot(dx,dy),Lt=Math.max(shout?44:26,Math.min(shout?84:58,D-(shout?6:14))),tip=[c[0]+dx/D*Lt,c[1]+dy/D*Lt];
+dx=tx-c[0],dy=ty-c[1],D=Math.hypot(dx,dy),Lt=Math.max(shout?44:26,Math.min(parseFloat(cs.getPropertyValue('--tl'))||(shout?84:72),D-(shout?6:14))),tip=[c[0]+dx/D*Lt,c[1]+dy/D*Lt];
 shapes.push(`<polygon points="${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))} ${tip.map(v=>v.toFixed(1))}"/>`)}
-sv.innerHTML=`<g fill="#fff" stroke="#05070A" stroke-width="8" stroke-linejoin="round">${shapes.join('')}</g><g fill="#fff">${shapes.join('')}</g>`;b.prepend(sv)})}
+sv.innerHTML=`<g fill="#fff" stroke="#05070A" stroke-width="8" stroke-linejoin="round">${shapes.join('')}</g><g fill="#fff">${shapes.join('')}</g>`;b.prepend(sv)})
+/* 12-18 디자인 검수: 네모 말풍선(sbx.pt)도 꼬리를 입(--px,--py) 쪽으로. --px/--py는 꼬리 끝이 닿을 곳(입 방향, 머리 바로 바깥). 길이는 필요한 만큼만(최대 72px, --tl로 줄임) */
+root.querySelectorAll('.sbx.pt').forEach(b=>{if(b.querySelector('svg.bt'))return;const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const cs=getComputedStyle(b),px=parseFloat(cs.getPropertyValue('--px')),py=parseFloat(cs.getPropertyValue('--py'));if(isNaN(px))return;
+const bw=4,cx=w/2,cy=h/2,tx=px-b.offsetLeft,ty=py-b.offsetTop,dx=tx-cx,dy=ty-cy,r=18,
+hx=w/2-r,hy=h/2-r,t=Math.min(Math.abs(dx)>1e-6?hx/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hy/Math.abs(dy):1e9),
+ex=cx+dx*t,ey=cy+dy*t,side=Math.abs(dx*t)>=hx-0.5?'x':'y',E=side==='x'?[cx+Math.sign(dx)*w/2,ey]:[ex,cy+Math.sign(dy)*h/2],
+D=Math.hypot(tx-E[0],ty-E[1]),L=Math.max(22,Math.min(parseFloat(cs.getPropertyValue('--tl'))||72,D-14)),tip=[E[0]+(tx-E[0])/D*L,E[1]+(ty-E[1])/D*L],
+a=side==='x'?[[E[0],E[1]-16],[E[0],E[1]+16]]:[[E[0]-16,E[1]],[E[0]+16,E[1]]],inn=side==='x'?[-Math.sign(dx)*8,0]:[0,-Math.sign(dy)*8],
+P=[[a[0][0]+inn[0],a[0][1]+inn[1]],[a[1][0]+inn[0],a[1][1]+inn[1]],tip].map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ');
+const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','bt');sv.setAttribute('width',w);sv.setAttribute('height',h);sv.style.left=-bw+'px';sv.style.top=-bw+'px';
+const Q=f=>v=>[E[0]+(v[0]-E[0])*f,E[1]+(v[1]-E[1])*f],in2=[inn[0]*1.3,inn[1]*1.3],
+P2=[Q(.65)(a[0]),Q(.65)(a[1])].map(v=>[v[0]+in2[0],v[1]+in2[1]]).concat([Q(.4)(tip)]).map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ');
+/* 꼬리(테두리 포함) 위에, 이음매의 상자 테두리를 지우는 작은 흰 삼각형 */
+sv.innerHTML=`<polygon points="${P}" fill="#fff" stroke="#05070A" stroke-width="4" stroke-linejoin="round"/><polygon points="${P2}" fill="#fff"/>`;b.appendChild(sv)})}
 function playCut(P,o){cutWait(false);CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');decorBubs(cam);mode='book';si=-1;step()}
 function finishCut(){const d=CUT.done;CUT.done=null;if(mode!=='book'||!d)return;mode='';voStop();d()}
 /* 화면 바꿈: 돋보기 모양 원이 닫혔다가(아이리스 아웃) 새 장면에서 열림(아이리스 인). 움직임 줄이기면 짧은 페이드 */
@@ -394,9 +407,11 @@ if(mix){const B=T?{L:[.05,0,.5,.28],h:[.04,.28,.6,.55],v:[.62,0,.95,.6],T:[.15,.
 else{const B=T?(vert?{L:[.05,.05,.52,.5],V:[.58,0,.95,.58],T:[.12,.62,.88,.96]}:{L:[.22,0,.78,.3],V:[.05,.3,.95,.56],T:[.18,.62,.82,.96]}):(vert?{L:[.05,.14,.52,.86],V:[.58,.04,.95,.96]}:{L:[.2,.04,.8,.48],V:[.04,.5,.96,.86]});parts.push([L,B.L],[V,B.V]);if(T)parts.push([T,B.T])}
 const out=[];for(const[j,b]of parts){if(!JM[j])continue;const[x0,y0,x1,y1]=b;for(const st of JM[j])out.push(st.map(([u,v])=>[x0+u*(x1-x0),y0+v*(y1-y0)]))}return out}
 const SVGNS='http://www.w3.org/2000/svg';let nbSeq=0;
-function nbLine(t,k){const id='nbm'+(++nbSeq),on=NOTES.includes(t);
-return `<div class="ln" style="left:${120+k*290}px" data-t="${t}"><svg width="290" height="96" viewBox="0 0 290 96" overflow="visible"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-40" width="400" height="180"></mask></defs><text x="0" y="66" ${on?'':`mask="url(#${id})"`}>${t}</text></svg></div>`}
-function nbHTML(list){return `<div id="nb"><div class="lb">탐정 수첩</div>${list.map((t,k)=>nbLine(t,k)).join('')}</div>`}
+function nbLine(t,k,n){const id='nbm'+(++nbSeq),on=NOTES.includes(t);
+/* 12-18 디자인 검수: 4개면 2줄×2칸으로(한 줄에 290px씩 놓으면 4번째가 수첩 밖으로 잘림) */
+const pos=n>3?`left:${120+(k%2)*420}px;top:${k<2?-22:28}px`:`left:${120+k*290}px`;
+return `<div class="ln" style="${pos}" data-t="${t}"><svg width="290" height="96" viewBox="0 0 290 96" overflow="visible"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-40" width="400" height="180"></mask></defs><text x="0" y="66" ${on?'':`mask="url(#${id})"`}>${t}</text></svg></div>`}
+function nbHTML(list){return `<div id="nb"${list.length>3?' class="two"':''}><div class="lb">탐정 수첩</div>${list.map((t,k)=>nbLine(t,k,list.length)).join('')}</div>`}
 let penQ=Promise.resolve();
 function writeNote(t){penQ=penQ.then(()=>new Promise(res=>{try{penWrite(t,res)}catch(e){res()}}))}
 function penWrite(t,done){const ln=document.querySelector(`#nb .ln[data-t="${t}"]`);if(!ln)return done();const tx=ln.querySelector('text'),mk=ln.querySelector('mask');

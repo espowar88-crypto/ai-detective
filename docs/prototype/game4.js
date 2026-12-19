@@ -293,7 +293,7 @@ ${CHATP(120,400,380,270,'나래야, 용돈 벌래?<br>카드 하루만 빌려주
 {poly:L4[3],line:'카드 빌려주는 게 뭐 어때서...?',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${art('nae_card')}" style="left:900px;top:400px;height:300px">${sbox(600,430,300,'카드 빌려주는 게<br>뭐 어때서…?',30,'tr')}`}],[
 {poly:L4[0],line:'다음 날, 편의점. 카드가 안 된다고요?',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
-<img src="${art('min_store')}" style="left:60px;top:110px;height:240px"><div class="cap" style="left:44px;top:36px;font-size:26px">다음 날, 편의점.</div>${sbox(400,50,220,'카드가<br>안 된다고요?',28,'bl')}`},
+<img src="${art('min_store')}" style="left:60px;top:110px;height:240px"><div class="cap" style="left:44px;top:36px;font-size:26px">다음 날, 편의점.</div>${sbox(282,96,220,'카드가<br>안 된다고요?',28,'tl',[262,205])}`},
 {poly:L4[1],line:'학교 가는 길, 민재가 작게 말했어요. 나도 딥페이커 형한테 카드 빌려줬었어...',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('min_sorry')}" style="left:690px;top:170px;height:180px"><img src="${art('nae_surprised')}" style="left:1060px;top:180px;height:170px">
 <div class="cap" style="left:680px;top:36px;font-size:22px">학교 가는 길, 민재가 작게 말했어요.</div>${sbox(820,96,300,'나도 딥페이커 형한테<br>카드 빌려줬었어…',24,'bl')}`},
