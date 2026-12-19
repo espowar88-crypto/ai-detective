@@ -163,7 +163,23 @@ pn.fr.setAttribute('opacity','1');pn.fr.classList.add('on');focus(pn.poly,40);sf
 let cutBusy=false;function cutWait(v){cutBusy=v&&!S.fast;v=cutBusy;next.classList.toggle('wait',v)}
 next.onclick=e=>{e.stopPropagation();if(!cutBusy){if(S.fast)voStop();step()}};
 $('book').onclick=()=>{if(mode==='book'&&!cutBusy){if(S.fast)voStop();step()}};
-$('skip').onclick=e=>{e.stopPropagation();cutWait(false);finishCut()};
+/* 12-19 선생님: 건너뛰기는 꾹 누르면 테두리에 빛이 한 바퀴 돈 뒤 넘어감(실수로 눌러도 넘어가지 않게). 키보드는 바로 넘어감 */
+{const sk=$('skip'),HOLD=1200,NS='http://www.w3.org/2000/svg';let tm=0,hint=0;
+ const st=document.createElement('style');st.textContent=`#bar #skip{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#skip .hold{position:absolute;left:-4px;top:-4px;overflow:visible;pointer-events:none}
+#skip .hold rect{fill:none;stroke:#F6D27A;stroke-width:5;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset .25s ease-out;filter:drop-shadow(0 0 4px #F6D27A) drop-shadow(0 0 10px rgba(217,164,58,.8))}
+#skip.holding .hold rect{stroke-dashoffset:0;transition:stroke-dashoffset ${HOLD}ms linear}
+#skip.done .hold rect{stroke:#fff}
+#skip .lab{display:inline-block;transition:opacity .15s}`;document.head.appendChild(st);
+ sk.innerHTML='<span class="lab">건너뛰기</span>';const sv=document.createElementNS(NS,'svg'),rc=document.createElementNS(NS,'rect');sv.setAttribute('class','hold');sv.setAttribute('aria-hidden','true');rc.setAttribute('pathLength','100');sv.appendChild(rc);sk.appendChild(sv);
+ sk.setAttribute('aria-label','건너뛰기, 꾹 누르세요');
+ const fit=()=>{const w=sk.offsetWidth,h=sk.offsetHeight;sv.setAttribute('width',w);sv.setAttribute('height',h);rc.setAttribute('x',2);rc.setAttribute('y',2);rc.setAttribute('width',w-4);rc.setAttribute('height',h-4);rc.setAttribute('rx',(h-4)/2)};
+ const go=()=>{tm=0;sk.classList.add('done');setTimeout(()=>{sk.classList.remove('holding','done')},200);cutWait(false);finishCut()};
+ const stop=()=>{if(!tm)return;clearTimeout(tm);tm=0;sk.classList.remove('holding');const l=sk.querySelector('.lab');l.textContent='꾹 눌러요';clearTimeout(hint);hint=setTimeout(()=>{l.textContent='건너뛰기'},1400)};
+ sk.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.button>0||tm)return;fit();void rc.getBoundingClientRect();sk.classList.add('holding');try{sk.setPointerCapture(e.pointerId)}catch(_){}tm=setTimeout(go,HOLD)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>sk.addEventListener(t,stop));sk.addEventListener('pointerleave',stop);window.addEventListener('blur',stop);
+ sk.addEventListener('contextmenu',e=>e.preventDefault());
+ sk.onclick=e=>{e.stopPropagation();if(e.detail===0){cutWait(false);finishCut()}}}
 
 /* ===== 사건 No.01: 6개 장으로 이어지는 이야기 ===== */
 const MSG_BAD={who:'010-0000-0000',lines:['[○○택배] 안녕하세요.','주소가 틀렸어요.','<b>지금 바로</b> 누르세요!','<u>http://example.com</u>']};
