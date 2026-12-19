@@ -1,4 +1,4 @@
-# 최종 엔딩(수료식) 녹음 1 — 반장님·안내 (2026-12-18)
+# 최종 엔딩(수료식) 녹음 1 — 반장님·안내 (4판, 2026-12-19, 12문장)
 # 목소리: 사건 01~04 반장님·안내와 같은 목소리(예전 목소리 방법). 반장님 avocado_v2:vdc_13210_ko_kr, 안내 avocado_v2:MAI_01_ko_kr
 # 스타일 안내 (AI 스튜디오 스타일 칸에 붙여 넣기)
 Read a Korean children's educational game script. Speak slowly and clearly for elementary school children, warm and friendly, never scary. Read every line exactly as written, in order, without skipping, adding, or merging lines. Leave a pause of about one second between lines. Do not read the speaker names aloud.
@@ -7,11 +7,23 @@ Read a Korean children's educational game script. Speak slowly and clearly for e
 
 # 대본 (아래를 본문 칸에 붙여 넣기)
 
-Narrator: 며칠 뒤, 탐정 사무소. 반장님에게 경찰서 소식이 왔어요.
+Narrator: 며칠 뒤, 탐정 사무소.
 
-Chief: 경찰이 딥페이커 조직을 모두 찾았단다. 이제부터는 어른들이 해결할 테니 안심하렴.
+Chief: 경찰서에서 온 편지란다. 딥페이커 조직을 모두 찾았다는구나!
 
-Narrator: 택배 문자, 공짜 날개, 가짜 엄마 전화, 카드 빌리기. 네 사건은 모두 한 조직이 한 일이었어요.
+Chief: 하늘이는 이상한 문자를 보고 멈췄지.
+
+Chief: 다오는 내 정보를 주지 않았고.
+
+Chief: 준호는 진짜 엄마인지 확인했단다.
+
+Chief: 그리고 민재는 카드를 빌려주지 않았지.
+
+Chief: 모두 어른에게 말해 준 덕분에 조직을 찾을 수 있었단다.
+
+Chief: 이제부터는 경찰과 어른들이 해결할 거야. 너희는 안심하렴.
+
+Chief: 자, 이건 너희 반에게 주는 거란다.
 
 Narrator: 케이스 파일 탐정 수료증을 받아요!
 
