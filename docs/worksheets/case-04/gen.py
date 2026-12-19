@@ -218,7 +218,7 @@ P.append(page('g34', 1, 2, '통장 거래 내역을 읽고, 무슨 일이 일어
     methods('write', 'say'), fs=21) +
   q(2, '일어난 순서대로 번호를 쓰고, 빈칸을 채워요.',
     strip(['send', 'lend', 'blk', 'wd'], STEP, w=150, h=90, fs=16) +
-    '<p class="fill sm">범인은 자기 카드를 쓰면 바로 <span class="blank" style="width:90px"></span>. 그래서 <span class="blank" style="width:130px"></span>의 카드를 빌려요.</p>',
+    '<p class="fill sm">범인은 자기가 한 일을 <span class="blank" style="width:110px"></span> <span class="blank" style="width:130px"></span>의 카드를 빌리기도 해요.</p>',
     methods('number', 'write', 'say'), fs=21), gfs=19))
 P.append(page('g34', 2, 2, '빌려주면 생기는 일을 알고, 수상한 부탁을 거절하는 말을 써요.',
   q(3, '부탁과 빌려주면 생기는 일을 선으로 이어요.',
@@ -245,7 +245,7 @@ P.append(page('g56', 1, 2, '돈의 길을 따라가 보고, 네 사건 범인 �
     '<div class="match org">'
     '<div class="col g8">' + ''.join(f'<div class="mi w2">{img(i,54)}<b>{t}</b><i class="dot"></i></div>' for i, t in EV) + '</div>'
     '<div class="col g8">' + ''.join(f'<div class="mt3 r"><i class="dot"></i>{img(i,50)}<b>{t}</b><span class="cn">No.<span class="blank" style="width:30px"></span></span></div>' for i, t, n in ROLE) + '</div></div>'
-    '<p class="fill sm">결론: 네 사건의 범인은 <span class="blank" style="width:160px"></span>이었어요. 마지막에는 꼭 누군가의 <span class="blank" style="width:90px"></span>가 있어야 돈을 가져가요.</p>',
+    '<p class="fill sm">결론: 네 사건의 범인은 <span class="blank" style="width:160px"></span>이었어요.<br>이번 사건에서는 다른 사람의 <span class="blank" style="width:90px"></span>를 이용해서 돈을 가져갔어요.</p>',
     methods('line', 'write', 'say'), fs=21), gfs=18))
 P.append(page('g56', 2, 2, '빌려주기의 책임을 알고, 친구를 돕고, 우리 반 약속을 만들어요.',
   q(3, '맞으면 ○, 틀리면 × 해요.',
@@ -279,7 +279,7 @@ ANS = [
  ('특수 나', '1 박○○ +30만 원, ATM 출금 -30만 원 · 2 카드를 빌려줘요 → 할머니가 돈을 보내요 → 통장이 막혀요 · 3 바구니: 연필·지우개·책·우산 / 비밀 상자: 카드·휴대폰·게임 비밀번호·통장 · 4 비밀로 해(같이 놀자·숙제 했어?는 딥페이커가 하지 않은 말).'),
  ('특수 가', '1 박○○·ATM 줄, 30만 원·나갔어요 · 2 왼쪽부터 2·4·1·3 · 3 ○ 연필·지우개·책·우산 / × 카드·휴대폰·게임 비밀번호·통장·내 이름으로 가입 · 4 "2만 원!"(돈을 준대요), "다들 하는 거야"(남도 했대요), "비밀로만 해"(비밀로 하래요) · 5 "안 빌려줘요. 어른께 말할게요.", 대화를 어른에게 보여 줘요 · 6 왼쪽부터 2·4·1·3.'),
  ('1~2학년군', '1 바구니: 연필·우산·책 / 비밀 상자: 카드·휴대폰·게임 비밀번호 · 2 ○ × ○ · 3 "안 빌려줘요. 어른께 말할게요." · 4 따라 쓰기 · 5 믿을 수 있는 어른이면 모두 정답.'),
- ('3~4학년군', '1 ○ ○ × ×, 30만 원 / ATM(현금 인출기) · 2 왼쪽부터 2·1·4·3, 잡혀요(들켜요) / 남(다른 사람) · 3 카드→카드가 막혀요, 통장→모르는 할머니 돈, 택배→경찰 전화 · 4 거절 + 어른에게 말하겠다는 내용이면 정답 · 5 × ○ ○ ×.'),
+ ('3~4학년군', '1 ○ ○ × ×, 30만 원 / ATM(현금 인출기) · 2 왼쪽부터 2·1·4·3, 숨기려고 / 남(다른 사람) · 3 카드→카드가 막혀요, 통장→모르는 할머니 돈, 택배→경찰 전화 · 4 거절 + 어른에게 말하겠다는 내용이면 정답 · 5 × ○ ○ ×.'),
  ('5~6학년군', '1 민재, ATM / 민재(빌려준 사람), 남의 카드(통장) · 2 하늘이 택배 문자-가짜 문자(No.01), 다온이 게임 쪽지-정보 모으기(No.02), 준호 엄마 목소리-목소리 흉내(No.03), 나래 게임 친구-카드 모으기(No.04) / 한 조직(같은 조직), 카드 · 3 × ○ ○ ○ · 4 "고마워, 네 잘못만은 아니야", "엄마께 말하고 은행에 전화해서 카드를 멈추자" 같은 말 · 5 자유롭게.'),
 ]
 TP = ('<div class="page teacher" data-lv="t" style="--lv:#2B3A55"><header><div class="brand"><span class="cf">CASE FILE</span><span class="no">사건 No.04</span><span class="tt">선생님용 안내와 정답</span></div><div class="lvb">선생님</div></header><main class="tmain">'

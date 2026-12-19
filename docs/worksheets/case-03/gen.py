@@ -213,7 +213,7 @@ P.append(page('g56', 1, 2, 'AI 흉내의 원리를 알고, 가짜 연락들의 �
     '<table class="tbl tr"><tr><th>연락</th><th>걸려 온 번호</th><th>핑계</th><th>달라는 것</th></tr>'
     f'<tr><td class="l">엄마 목소리 전화</td><td>{NEW}</td><td>폰이 고장 났어</td><td>문자로 온 번호(인증번호)</td></tr>'
     '<tr><td class="l">엄마 메시지</td><td></td><td></td><td></td></tr><tr><td class="l">이모 영상통화</td><td></td><td></td><td></td></tr></table>'
-    '<p class="fill sm">결론: 세 연락은 모두 <span class="blank" style="width:200px"></span>에서 왔고, 모두 <span class="blank" style="width:160px"></span>을 달라고 했어요.</p>',
+    '<p class="fill sm">결론: 세 연락에는 모두 <span class="blank" style="width:200px"></span>가 보이고, 모두 <span class="blank" style="width:160px"></span>을 달라고 했어요.</p>',
     methods('write', 'say'), fs=21) +
   q(3, '맞으면 ○, 틀리면 × 해요.',
     '<ol class="ox mid">' + ''.join(f'<li><span>{t}</span><i></i></li>' for t in ['진짜 엄마가 맞으면 인증번호를 전화로 알려 줘도 된다.', '남의 목소리를 허락 없이 흉내 내 장난치면 안 된다.', '가족 암호는 잊지 않게 SNS에 올려 두면 좋다.', '확인이 안 되면 끊고 다른 가족이나 어른에게 연락한다.']) + '</ol>',
