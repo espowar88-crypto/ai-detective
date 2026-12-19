@@ -2241,10 +2241,10 @@ body.rm #fin5{animation:none}
 /* 움직이는 만화 2판(12-19 선생님: 들썩임 빼고, 겹 배경 깊이감 + 표정 바뀌기 + 자연스러운 눈 깜빡임).
    움직임은 네 가지만: 겹마다 다른 속도로 천천히 흐르는 카메라, 짧은 등장(260ms), 도장(220ms), 표정 바꾸기(240ms, 살짝 흐림으로 이음).
    곡선은 Emil Kowalski 기준: 등장 cubic-bezier(.23,1,.32,1), 화면 위 이동 cubic-bezier(.45,0,.25,1). */
-body[data-cs="5"] .page.off,body[data-cs="5"] .page.gone{display:none}
+body[data-cs="5"] .sbx,body[data-cs="5"] .cap{white-space:nowrap}body[data-cs="5"] .page.off,body[data-cs="5"] .page.gone{display:none}
 /* 4판: 편지·두루마리·날아와 붙는 수료증 */
-.e5let{position:absolute;width:580px;box-sizing:border-box;background:#FBF8F0;border:4px solid #2B3A55;border-radius:6px;box-shadow:6px 8px 0 rgba(16,20,27,.25);padding:10px 24px 8px;color:#2B3A55;font-family:'Noto Sans KR';rotate:-1.5deg}
-.e5let b{display:block;font-weight:900;font-size:36px;margin-bottom:4px}.e5let span{display:block;font-weight:700;font-size:31px;line-height:1.3}.e5let i{display:block;font-style:normal;font-weight:700;font-size:28px;text-align:right;margin-top:0}
+.e5let{position:absolute;width:560px;box-sizing:border-box;background:#FBF8F0;border:4px solid #2B3A55;border-radius:6px;box-shadow:6px 8px 0 rgba(16,20,27,.25);padding:12px 24px 10px;color:#2B3A55;font-family:'Noto Sans KR';rotate:-1.5deg}
+.e5let b{display:block;font-weight:900;font-size:34px;margin-bottom:2px}.e5let span{display:block;font-weight:700;font-size:30px;line-height:1.32}.e5let i{display:block;font-style:normal;font-weight:700;font-size:26px;text-align:right;margin-top:2px}
 .e5roll{position:absolute;width:180px;height:66px;box-sizing:border-box;background:linear-gradient(#FBF8F0,#EFE6D0);border:4px solid #10141B;border-radius:33px;box-shadow:0 8px 10px rgba(16,20,27,.3);display:flex;align-items:center;justify-content:center;font:400 30px 'Black Han Sans';color:#2B3A55}
 .e5roll:after{content:"";position:absolute;left:78px;top:-4px;width:20px;height:66px;background:#C8554B;border-left:3px solid #10141B;border-right:3px solid #10141B}.e5roll span{position:relative;z-index:1;background:#FBF8F0;padding:0 6px;border-radius:6px}
 .e5cert{position:absolute;left:548px;top:372px;width:560px;box-sizing:border-box;background:#FBF8F0;border:10px double #B07F1E;border-radius:10px;box-shadow:0 18px 30px rgba(16,20,27,.4);padding:18px 20px;text-align:center;color:#2B3A55;opacity:0;transform:translate(520px,-420px) rotate(28deg) scale(1.9);z-index:6}
@@ -2375,7 +2375,7 @@ ${sbox(bx,y0+40,bw,c.h,28,'',[m[0]+18,m[1]-34])}`}}
 const FOLD5=(x,y,n,d)=>`<div class="e5in" style="position:absolute;left:${x}px;top:${y}px;width:96px;height:120px;background:#E9C46A;border:4px solid #10141B;border-radius:5px 14px 5px 5px;box-sizing:border-box;box-shadow:0 8px 12px rgba(16,20,27,.28);font:400 26px 'Black Han Sans';color:#2B3A55;text-align:center;padding-top:34px;--d:${d}s">No.0${n}</div>`;
 /* ===== 4판(12-19 선생님): 4쪽 11칸. 앞 사건처럼 칸을 따라 카메라가 옮겨 가고, 반장님 대사를 늘리고, 말풍선을 크게.
    가볍게: 흐린 배경은 미리 흐리게 만든 그림(_soft), 먼지·햇살·초점 옮기기 없음. 눈 깜빡임·입·표정 바뀜은 그대로 */
-const P5A=[[[24,24],[612,24],[586,300],[24,300]],[[626,24],[1256,24],[1256,300],[600,300]],[[24,314],[1256,314],[1256,696],[24,696]]];
+const P5A=[[[24,24],[612,24],[590,260],[24,260]],[[626,24],[1256,24],[1256,260],[604,260]],[[24,274],[1256,274],[1256,696],[24,696]]];
 const P5D=[[[24,24],[520,24],[490,696],[24,696]],[[534,24],[1256,24],[1256,696],[504,696]]];
 const BOX5B=[[24,24,640,350],[654,24,1256,350],[24,364,560,696],[574,364,1256,696]];
 const REC5=[
@@ -2392,10 +2392,10 @@ ${CHN(c.k,{...o,smile:.9,dx:right?14:-14,s1:1.03})}
 <div class="cap e5cap" style="${right?`left:${x0+22}px`:`right:${1280-x1+22}px`};top:${y0+20}px;font-size:30px">${c.h}</div>`}}
 /* 편지(글이 보이게). 기관 이름은 지어낸 것(○○경찰서) */
 const LET5=(x,y)=>`<div class="e5let e5in" style="left:${x}px;top:${y}px;--d:.3s"><b>반장님께</b><span>딥페이커 조직을 모두 찾았습니다.</span><span>탐정들 덕분입니다. 고맙습니다.</span><i>○○경찰서</i></div>
-<div class="e5stamp" style="position:absolute;left:${x+330}px;top:${y+2}px;font:400 42px 'Black Han Sans';color:#5E8C61;border:6px solid #5E8C61;border-radius:12px;padding:0 14px;background:rgba(246,243,236,.75);--d:2.4s;--r:-10deg">찾았어요</div>`;
+<div class="e5stamp" style="position:absolute;left:${x+356}px;top:${y-26}px;font:400 38px 'Black Han Sans';color:#5E8C61;border:6px solid #5E8C61;border-radius:12px;padding:0 14px;background:rgba(246,243,236,.75);--d:2.4s;--r:-10deg">찾았어요</div>`;
 /* 수료증(작은 판): 4쪽 마지막 칸에 날아와 붙는다 */
 const CERT5S=`<div class="e5cert" id="e5cert"><h4>케이스 파일 탐정 수료증</h4><p>네 사건을 모두 해결했어요</p><div>${['badge_stop','badge_protect','badge_check','badge_nolend','badge_ask'].map(b=>`<img src="art/${b}.webp" alt="">`).join('')}</div></div>`;
-const END5=()=>{const ca={x:60,y:34,s:520},hb={x:820,y:20,s:600},mb=mouth5('HERO_side',hb),cc={x:-90,y:250,s:900},mc=mouth5('end_chief_read',cc),
+const END5=()=>{const ca={x:60,y:34,s:520},hb={x:820,y:20,s:600},mb=mouth5('HERO_side',hb),cc={x:-90,y:236,s:900},mc=mouth5('end_chief_read',cc),
  cs={x:640,y:86,s:640},ms=mouth5('end_chief_stand',cs),cd={x:-70,y:120,s:620},md=mouth5('end_chief_give',cd),hd={x:780,y:80,s:560},mh=mouth5('HERO_front',hd);return [
 /* 1쪽: 소식이 왔어요 */
 [{poly:P5A[0],line:'며칠 뒤, 탐정 사무소.',html:()=>`${LAY5('bg_office_day_soft',{x:0,y:0,w:640,h:330,pos:'40% 55%',s0:1.08,s1:1.14,dx:-12})}
@@ -2404,10 +2404,10 @@ ${CHN('end_chief_read',{...ca,dx:-10,s1:1.03})}
  {poly:P5A[1],line:'반장님, 무슨 편지예요?',html:()=>`${LAY5('bg_office_day_soft',{x:600,y:0,w:680,h:330,pos:'80% 50%',s0:1.08,s1:1.14,dx:-12})}
 ${CHN('HERO_side',{...hb,talk:1,dx:-24,s1:1.03})}
 ${sbox(650,60,250,'반장님,<br>무슨 편지예요?',32,'',[mb[0]-20,mb[1]-10])}`},
- {poly:P5A[2],line:'경찰서에서 온 편지란다. 딥페이커 조직을 모두 찾았다는구나!',html:()=>`${LAY5('bg_office_day_soft',{x:0,y:290,w:1280,h:430,pos:'30% 40%',s0:1.12,s1:1.18,dx:14})}
+ {poly:P5A[2],line:'경찰서에서 온 편지란다. 딥페이커 조직을 모두 찾았다는구나!',html:()=>`${LAY5('bg_office_day_soft',{x:0,y:250,w:1280,h:470,pos:'30% 40%',s0:1.12,s1:1.18,dx:14})}
 ${CHN('end_chief_read',{...cc,smile:2.4,talk:1,dx:-10,s1:1.03})}
-${LET5(610,438)}
-${sbox(600,330,640,'경찰서에서 온 편지란다.<br>딥페이커 조직을 모두 찾았다는구나!',36,'',[mc[0]+30,mc[1]-10])}`}],
+${sbox(600,300,520,'딥페이커 조직을<br>모두 찾았다는구나!',38,'',[mc[0]+30,mc[1]-10])}
+${LET5(612,442)}`}],
 /* 2쪽: 네 사건을 돌아봐요 */
 [0,1,2,3].map(rec5),
 /* 3쪽: 어른에게 말했기 때문이에요 */
