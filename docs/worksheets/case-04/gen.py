@@ -58,7 +58,7 @@ def page(lv, pn, total, goal, body, foot=True, sp=False, gfs=22):
     badge = f'{name}<small>{sub}</small>' if sub else name
     chk = ('<div class="tchk"><b>선생님 확인</b>' + ''.join(f'<span><i></i>{t}</span>' for t in ['혼자 했어요', '말로 도움', '몸짓 도움', '함께 했어요']) + '</div>') if sp else ''
     ft = ('<footer>' + ''.join(f'<span>{img(i,32)}{t}</span>' for i, t in [('symbol_stop', '멈춰요'), ('symbol_secret_box', '내 정보는 비밀'), ('badge_nolend', '빌려주지 않아요'), ('symbol_show_adult', '어른에게 말해요')]) + '</footer>') if foot else ''
-    return (f'<div class="page" data-lv="{lv}" style="--lv:{col}"><header><div class="brand"><span class="cf">CASE FILE</span><span class="no">사건 No.04</span><span class="tt">수상한 심부름</span></div>'
+    return (f'<div class="page" data-lv="{lv}" style="--lv:{col}"><header><div class="brand"><span class="cf">CASE FILE</span><span class="no">사건 No.04</span><span class="tt">수상한 친구의 부탁</span></div>'
             f'<div class="lvb">{badge}</div></header><div class="goal" style="font-size:{gfs}px">{img("magnifier",34)}<span>{goal}</span><span class="nm">탐정 이름<i></i></span><span class="pg">{pn}{"/"+str(total) if total else ""}</span></div>'
             f'<main>{body}</main>{chk}{ft}</div>')
 
