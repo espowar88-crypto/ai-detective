@@ -153,7 +153,7 @@ function dots(){prog.innerHTML=steps.filter(s=>s.i!==undefined).map(()=>'<i></i>
 function mark(){let n=0;steps.slice(0,si+1).forEach(s=>{if(s.i!==undefined)n++});[...prog.children].forEach((d,k)=>d.classList.toggle('on',k<n))}
 function step(){si++;if(si>=steps.length){finishCut();return}
 const s=steps[si];
-if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else curl(pg,1050,()=>setTimeout(step,80));return}
+if(s.turn!==undefined){const pg=pages[s.turn-1];pg.classList.remove('focus');sfxPage();pages[s.turn].classList.remove('off');focus(null);if(reduce){pg.classList.add('gone');setTimeout(step,0)}else if(document.body.classList.contains('lite5')&&CASE===5){pg.style.transition='opacity .45s';pg.style.opacity='0';setTimeout(()=>{pg.classList.add('gone');pg.style.opacity='';step()},480)}else curl(pg,1050,()=>setTimeout(step,80));return}
 if(s.title){$('ttlL').innerHTML=speed(640,360,260,120,'rgba(241,238,230,.5)').replace('class="lines"','class="lines" style="opacity:1;transform:none"');$('ttl').classList.add('on');next.textContent='활동 시작 ▶';cutWait(true);speak(CASE===1?'첫 번째 사건, 시작!':CASE===3?'세 번째 사건, 수상한 엄마의 전화.':CASE===4?'네 번째 사건, 시작!':'두 번째 사건, 시작!',()=>cutWait(false));sfxIn();return}
 if(s.over!==undefined){pages[s.over].classList.remove('focus');focus(null);next.textContent=s.over<CUT.pages.length-1?'다음 쪽 ▶':(CUT.title?'다음 ▶':'계속 ▶');mark();return}
 const pn=CUT.pages[s.pi][s.i];pages[s.pi].classList.add('focus');CUT.pages[s.pi].forEach(q=>q.el.classList.remove('cur'));pn.el.classList.add('on','cur');

@@ -20,6 +20,11 @@ body.rm #fin5{animation:none}
    움직임은 네 가지만: 겹마다 다른 속도로 천천히 흐르는 카메라, 짧은 등장(260ms), 도장(220ms), 표정 바꾸기(240ms, 살짝 흐림으로 이음).
    곡선은 Emil Kowalski 기준: 등장 cubic-bezier(.23,1,.32,1), 화면 위 이동 cubic-bezier(.45,0,.25,1). */
 body[data-cs="5"] .page.off,body[data-cs="5"] .page.gone{display:none}.cclone *{will-change:auto!important}
+/* 아이폰·아이패드 가벼운 모드(12-19): 그림자·흐림 움직임·먼지·햇살 빼고, 장 넘김은 부드러운 전환으로 */
+body.lite5 .e5ch,body.lite5 .e5L.fg{filter:none!important}body.lite5 .pn.on .e5ch.fin,body.lite5 .pn.on .e5ch.fout{animation:e5cam var(--dur,11s) cubic-bezier(.45,0,.25,1) forwards!important}
+body.lite5 .pn.on .e5ch.sw .g0{animation-name:e5outL}body.lite5 .pn.on .e5ch.sw .g1{animation-name:e5inL}
+@keyframes e5outL{to{opacity:0}}@keyframes e5inL{from{opacity:0}to{opacity:1}}
+body.lite5 .e5dust,body.lite5 .e5beam{display:none}body.lite5 .e5L{will-change:auto}
 .e5L{position:absolute;background-repeat:no-repeat;background-size:cover;transform:translate3d(0,0,0) scale(var(--s0,1.06));will-change:transform}
 .pn.on .e5L{animation:e5cam var(--dur,11s) cubic-bezier(.45,0,.25,1) forwards}
 @keyframes e5cam{to{transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--s1,1.06))}}
@@ -208,3 +213,6 @@ function result5(){hideNext();$('actTag').textContent='수료식';$('qtext').tex
  if(!reduce){const bz=document.createElement('div');bz.className='burst';bz.innerHTML=Array.from({length:22},(_,k)=>`<i style="--a:${k*360/22}deg;--d:${180+(k%3)*70}px;--c:${['#D9A43A','#F1EEE6','#C8554B','#4A6FA5'][k%4]}"></i>`).join('');setTimeout(()=>$('play').appendChild(bz),2700)}}
 /* 무대(#root)는 스크롤되면 안 된다: 수료증 뒤 무대가 638px 밀려 올라가는 것 막기(12-18 검수) */
 (()=>{const r=$('root');if(r)r.addEventListener('scroll',()=>{if(r.scrollTop||r.scrollLeft){r.scrollTop=0;r.scrollLeft=0}})})();
+
+/* 아이폰·아이패드(사파리)는 무거운 효과를 견디지 못해 가벼운 모드로. 주소 끝에 ?lite=1이면 어디서나 가벼운 모드 */
+(()=>{const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios||/[?&]lite=1/.test(location.search))document.body.classList.add('lite5')})();
