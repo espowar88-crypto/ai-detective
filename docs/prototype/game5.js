@@ -96,6 +96,12 @@ body.rm .pn.on .e5ch.sw .g0,body.rm .pn.on .e5ch.sw .g1{animation-name:e5fade;an
 const FIN5_KEY='casefile-final-open';
 function fin5Done(){try{const all=JSON.parse(localStorage.getItem(KEY)||'[]');const s=new Set(all.filter(r=>!r.stopped).map(r=>r.cs||1));return [1,2,3,4].every(n=>s.has(n))}catch(e){return false}}
 const fin5Open=()=>fin5Done()||localStorage.getItem(FIN5_KEY)==='1';
+/* 12-19 선생님: 네 사건을 모두 끝내면 결과 화면 안내가 끝난 뒤 수료식이 저절로 시작된다 */
+function autoFin5(){const t0=performance.now();let quiet=0;const tick=setInterval(()=>{if(mode==='opening'||mode==='book'||CASE===5){clearInterval(tick);return}
+ if(performance.now()-t0<4000)return;quiet=spk5()?0:quiet+250;if(quiet<1500)return;clearInterval(tick);startFin5()},250)}
+function startFin5(){if(mode==='opening')return;mode='opening';voStop();CASE=5;document.body.dataset.cs=5;voAlias5();CC={end:END5};
+ iris(()=>playCut(END5(),{title:false,done:end5Done}))}
+{const _save5=save;save=function(stopped){const before=fin5Done();_save5(stopped);if(!stopped&&CASE!==5&&fin5Done()&&(!before||CASE===4))autoFin5()}}
 
 /* 책상: 사건 파일 네 개 아래에 수료식 봉투 */
 const _buildFiles5=buildFiles;
