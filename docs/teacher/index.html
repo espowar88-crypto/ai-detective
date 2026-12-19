@@ -7,6 +7,7 @@ body{margin:0;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:
 #nav{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:var(--ink);color:#F1EEE6}
 #nav div{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 #nav button{font:inherit;font-size:14px;border:1px solid #6B7C96;background:transparent;color:#F1EEE6;border-radius:999px;padding:5px 12px;cursor:pointer}
+#nav #dl{color:#F1EEE6;font-size:14px;border:1px solid #6B7C96;border-radius:999px;padding:5px 12px;text-decoration:none}
 #nav button.on,#nav #pr{background:#D9A43A;border-color:#D9A43A;color:var(--ink);font-weight:700}
 main{max-width:1180px;margin:0 auto;padding:18px}
 .doc{background:#fff;border-radius:10px;padding:26px 32px;margin-bottom:22px;box-shadow:0 2px 8px rgba(43,58,85,.12)}
@@ -35,7 +36,7 @@ strong{color:#8E3A33}
  a{color:inherit;text-decoration:none}
 }
 code{font-family:inherit;background:var(--soft);padding:0 4px;border-radius:4px}
-</style></head><body><nav id="nav"><b>케이스 파일 교사용 수업지도안</b><div><button data-k="00-overview">단원 개요·공통 운영</button><button data-k="curriculum-map">교육과정 연계표</button><button data-k="case-01">1차시 수상한 택배 문자</button><button data-k="case-02">2차시 공짜 날개의 비밀</button><button data-k="case-03">3차시 수상한 엄마의 전화</button><button data-k="case-04">4차시 수상한 친구의 부탁 + 수료식</button><button data-k="all" class="on">전체</button></div><button id="pr">인쇄하기</button></nav><main><section class="doc" id="00-overview"><h1>케이스 파일 교사용 수업지도안 — 단원 개요와 공통 운영</h1>
+</style></head><body><nav id="nav"><b>케이스 파일 교사용 수업지도안</b><div><button data-k="00-overview">단원 개요·공통 운영</button><button data-k="curriculum-map">교육과정 연계표</button><button data-k="case-01">1차시 수상한 택배 문자</button><button data-k="case-02">2차시 공짜 날개의 비밀</button><button data-k="case-03">3차시 수상한 엄마의 전화</button><button data-k="case-04">4차시 수상한 친구의 부탁 + 수료식</button><button data-k="all" class="on">전체</button></div><a id="dl" href="pdf/케이스파일_교사용지도안_전체.pdf" download>PDF 받기</a><button id="pr">인쇄하기</button></nav><main><section class="doc" id="00-overview"><h1>케이스 파일 교사용 수업지도안 — 단원 개요와 공통 운영</h1>
 <h2>단원 한눈에</h2>
 <table>
 <thead>
@@ -1780,7 +1781,7 @@ code{font-family:inherit;background:var(--soft);padding:0 4px;border-radius:4px}
 <li>처벌 나이·내용은 화면에서도 수업에서도 다루지 않는다(사정에 따라 다르고, 겁주기가 목적이 아님).</li>
 <li>빌려주기 자체를 나쁜 행동으로 가르치지 않는다. 연필·책·우산은 친구에게 빌려줘도 된다.</li>
 <li>수료식의 '딥페이커'는 게임 닉네임일 뿐 진짜 이름이 아니다.</li>
-</ul></section></main><script>const B=document.body;B.dataset.show='all';document.querySelectorAll('#nav [data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav [data-k]').forEach(x=>x.classList.toggle('on',x===b));B.dataset.show=b.dataset.k;scrollTo(0,0)});
+</ul></section></main><script>const PDF={'00-overview':'00_단원개요','curriculum-map':'01_교육과정연계표','case-01':'1차시_수상한택배문자','case-02':'2차시_공짜날개의비밀','case-03':'3차시_수상한엄마의전화','case-04':'4차시_수상한친구의부탁_수료식',all:'전체'};const B=document.body;B.dataset.show='all';document.querySelectorAll('#nav [data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav [data-k]').forEach(x=>x.classList.toggle('on',x===b));B.dataset.show=b.dataset.k;document.getElementById('dl').href='pdf/케이스파일_교사용지도안_'+PDF[b.dataset.k]+'.pdf';scrollTo(0,0)});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{const k=a.getAttribute('href').slice(1);const b=document.querySelector('#nav [data-k="'+k+'"]');if(b){e.preventDefault();b.click()}});
 document.getElementById('pr').onclick=()=>print();
 const q=new URLSearchParams(location.search).get('doc');if(q){const b=document.querySelector('#nav [data-k="'+q+'"]');b&&b.click()}</script></body></html>

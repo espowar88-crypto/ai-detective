@@ -14,8 +14,8 @@ for k, t in DOCS:
     secs.append(f'<section class="doc" id="{k}">{body}</section>'); text |= set(md)
 CSS = open('teacher.css', encoding='utf-8').read()
 nav = '<nav id="nav"><b>케이스 파일 교사용 수업지도안</b><div>' + ''.join(
-    f'<button data-k="{k}">{html.escape(t)}</button>' for k, t in DOCS) + '<button data-k="all" class="on">전체</button></div><button id="pr">인쇄하기</button></nav>'
-JS = """const B=document.body;B.dataset.show='all';document.querySelectorAll('#nav [data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav [data-k]').forEach(x=>x.classList.toggle('on',x===b));B.dataset.show=b.dataset.k;scrollTo(0,0)});
+    f'<button data-k="{k}">{html.escape(t)}</button>' for k, t in DOCS) + '<button data-k="all" class="on">전체</button></div><a id="dl" href="pdf/케이스파일_교사용지도안_전체.pdf" download>PDF 받기</a><button id="pr">인쇄하기</button></nav>'
+JS = """const PDF={'00-overview':'00_단원개요','curriculum-map':'01_교육과정연계표','case-01':'1차시_수상한택배문자','case-02':'2차시_공짜날개의비밀','case-03':'3차시_수상한엄마의전화','case-04':'4차시_수상한친구의부탁_수료식',all:'전체'};const B=document.body;B.dataset.show='all';document.querySelectorAll('#nav [data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav [data-k]').forEach(x=>x.classList.toggle('on',x===b));B.dataset.show=b.dataset.k;document.getElementById('dl').href='pdf/케이스파일_교사용지도안_'+PDF[b.dataset.k]+'.pdf';scrollTo(0,0)});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{const k=a.getAttribute('href').slice(1);const b=document.querySelector('#nav [data-k="'+k+'"]');if(b){e.preventDefault();b.click()}});
 document.getElementById('pr').onclick=()=>print();
 const q=new URLSearchParams(location.search).get('doc');if(q){const b=document.querySelector('#nav [data-k="'+q+'"]');b&&b.click()}"""
