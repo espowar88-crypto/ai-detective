@@ -1,8 +1,8 @@
-# 이어받기 안내 (2026-12-18 기준)
+# 이어받기 안내 (2026-12-19 기준)
 
 다른 계정·새 세션에서 이 프로젝트를 이어받을 때 가장 먼저 읽는 문서다. 규칙은 모두 `AGENTS.md`에 있고, 여기에는 지금까지 한 일과 다음에 할 일, 파일 위치만 적는다.
 
-다음 작업: **사건 No.03 시험판 만들기** (기획은 `docs/cases/case-03.md`).
+지금 상태: **사건 No.01~04와 최종 엔딩(수료식)까지 시험판이 모두 완성되어 `main`에 합쳐졌다(12-19).** 다음 일은 교실 시험과 실제 구현(Vite+TS, GPT 담당)이다.
 
 ## 1. 지금 상태 한눈에
 
@@ -10,11 +10,16 @@
 |---|---|---|---|---|
 | No.01 수상한 택배 문자 | `docs/cases/case-01.md` | 완성 | 녹음 거의 다 (보충 2개 대기) | `docs/worksheets/case-01/` |
 | No.02 공짜 날개의 비밀 | `docs/cases/case-02.md` | 완성 | 232개 반영, 보충 80개 대기 | `docs/worksheets/case-02/` |
-| No.03 수상한 엄마의 전화 | `docs/cases/case-03.md` (12-18 결정 반영) | **아직** | 대본 `docs/production/voice/case03/` | 아직 |
-| No.04 | 미정 | | | |
+| No.03 수상한 엄마의 전화 | `docs/cases/case-03.md` | 완성(`game3.js`) | 220개 완비 | `docs/worksheets/case-03/` |
+| No.04 수상한 심부름(임시 제목) | `docs/cases/case-04.md` | 완성(`game4.js`) | 216개+반장님 말투 61개 | `docs/worksheets/case-04/` |
+| 최종 엔딩 수료식 | `docs/cases/ending.md` | 완성(`game5.js`) | 16개 완비 | 없음 |
 
+- 최종 엔딩: 네 사건을 모두 마친 반에서, 마지막 사건의 결과 안내 음성이 끝나고 4~5초 뒤 저절로 시작한다(`autoFin5`). 선생님 메뉴에서도 열 수 있다. 4쪽 11칸 만화이고, 마지막 칸에서 수료증이 날아와 붙는다. 아이폰 사파리는 가벼운 판(`body.lite5`, `?lite=1`로 시험)으로 돈다.
+- 컷신 건너뛰기는 꾹 누르기(1.2초, 테두리 빛이 한 바퀴)로 넘어가고, 키보드는 바로 넘어간다(12-19 선생님 요청).
+- 수료식만 보는 주소: https://espowar88-crypto.github.io/ai-detective/ending/
+- 선생님 아이폰에서는 claude.ai 아티팩트가 열리지 않는다. 휴대폰 미리보기는 gh-pages로 한다.
 - 공개 시험판: https://espowar88-crypto.github.io/ai-detective/ (`gh-pages` 브랜치, 녹음 포함판의 기준)
-- 작업 브랜치: `claude/project-thread-0rw4d4`, PR #2 (열려 있음, 선생님이 합침). `main`에 직접 푸시 금지.
+- PR #2~#7은 모두 합쳐졌다. 새 작업은 `main`에서 `claude/<할-일>` 브랜치를 만든다. `main`에 직접 푸시 금지.
 - 기획 원본은 선생님 계정의 Claude Doc이었다. 새 계정에서는 열 수 없으므로 이 저장소의 `docs/cases/*.md`가 원본을 대신한다.
 
 ## 2. 시험판 구조 (`docs/prototype/`)
