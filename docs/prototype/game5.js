@@ -121,7 +121,7 @@ function end5Done(){const go=()=>{show('game');mode='game';buildAAC();result5()}
    깊이감: 먼 배경(흐림) · 인물 · 가까운 물건(_near)이 카메라를 따라 서로 다른 속도로 흐르고, 1장면은 앞 인물 → 뒤 인물로 초점이 옮겨 간다. */
 const FULL5=[[24,24],[1256,24],[1256,696],[24,696]];
 /* 입 가운데(캔버스 좌표) — 말풍선 꼬리 방향 */
-const MOUTH5={end_chief_read:[498,453],end_chief_stand:[550,378],end_hero_side:[460,376],end_hero_front:[572,498],end_hero2_side:[436,386],end_hero2_front:[547,493],end_sky:[521,525],end_dao:[523,465],end_jun:[529,470],end_min:[538,451]};
+const MOUTH5={end_chief_give:[560,384],end_chief_read:[498,453],end_chief_stand:[550,378],end_hero_side:[460,376],end_hero_front:[572,498],end_hero2_side:[436,386],end_hero2_front:[547,493],end_sky:[521,525],end_dao:[523,465],end_jun:[529,470],end_min:[538,451]};
 const SMILE5={end_chief_read:'end_chief_read_smile',end_chief_stand:'end_chief_stand_proud',end_hero_side:'end_hero_side_smile',end_hero_front:'end_hero_front_cheer',end_hero2_side:'end_hero2_side_smile',end_hero2_front:'end_hero2_front_cheer',end_sky:'end_sky_smile',end_dao:'end_dao_smile',end_jun:'end_jun_smile',end_min:'end_min_smile'};
 const hn5=k=>k.replace('HERO',H==='hero2'?'end_hero2':'end_hero');
 /* 인물: 캔버스 왼쪽 위(x,y)와 한 변(s). smile = 표정 바뀌는 때(초), talk = 말할 때 입 움직임, flip = 좌우 뒤집기, focus = 'in'|'out'(초점 옮김, fd 초) */
@@ -174,7 +174,7 @@ const LET5=(x,y)=>`<div class="e5let e5in" style="left:${x}px;top:${y}px;--d:.3s
 /* 수료증(작은 판): 4쪽 마지막 칸에 날아와 붙는다 */
 const CERT5S=`<div class="e5cert" id="e5cert"><h4>케이스 파일 탐정 수료증</h4><p>네 사건을 모두 해결했어요</p><div>${['badge_stop','badge_protect','badge_check','badge_nolend','badge_ask'].map(b=>`<img src="art/${b}.webp" alt="">`).join('')}</div></div>`;
 const END5=()=>{const ca={x:60,y:34,s:520},hb={x:820,y:20,s:600},mb=mouth5('HERO_side',hb),cc={x:-90,y:250,s:900},mc=mouth5('end_chief_read',cc),
- cs={x:640,y:86,s:640},ms=mouth5('end_chief_stand',cs),cd={x:-70,y:120,s:620},md=mouth5('end_chief_stand',cd),hd={x:780,y:80,s:560},mh=mouth5('HERO_front',hd);return [
+ cs={x:640,y:86,s:640},ms=mouth5('end_chief_stand',cs),cd={x:-70,y:120,s:620},md=mouth5('end_chief_give',cd),hd={x:780,y:80,s:560},mh=mouth5('HERO_front',hd);return [
 /* 1쪽: 소식이 왔어요 */
 [{poly:P5A[0],line:'며칠 뒤, 탐정 사무소.',html:()=>`${LAY5('bg_office_day_soft',{x:0,y:0,w:640,h:330,pos:'40% 55%',s0:1.08,s1:1.14,dx:-12})}
 ${CHN('end_chief_read',{...ca,dx:-10,s1:1.03})}
@@ -201,8 +201,7 @@ ${CHN('end_chief_stand',{...cs,smile:2.2,talk:1,dx:-16,s1:1.03})}
 ${sbox(700,60,520,'이제부터는 경찰과 어른들이<br>해결할 거야.<br>너희는 안심하렴.',38,'',[ms[0],ms[1]-30])}`}],
 /* 4쪽: 수료! */
 [{poly:P5D[0],line:'자, 이건 너희 반에게 주는 거란다.',html:()=>`${LAY5('bg_office_day_soft',{x:0,y:0,w:560,h:720,pos:'20% 50%',s0:1.08,s1:1.14,dx:-10})}
-${CHN('end_chief_stand',{...cd,smile:.6,talk:1,dx:-10,s1:1.03})}
-<div class="e5roll e5in" style="left:${Math.round(cd.x+cd.s*.5-90)}px;top:${Math.round(cd.y+cd.s*.78)}px;--d:.4s"><span>수료증</span></div>
+${CHN('end_chief_give',{...cd,dx:-10,s1:1.03})}
 ${sbox(60,50,400,'자, 이건<br>너희 반에게<br>주는 거란다.',38,'',[md[0],md[1]-30])}`},
  {poly:P5D[1],line:'너희도 이제 케이스 파일 탐정이야!',html:()=>`<div style="position:absolute;left:500px;top:0;width:780px;height:720px;background:radial-gradient(circle at 60% 40%,#F6E2A8,#D9A43A)"></div>${speed(940,340,200,150,'rgba(16,20,27,.12)')}
 ${CHN('HERO_front',{...hd,smile:.5,talk:1,dx:-10,s1:1.03})}
