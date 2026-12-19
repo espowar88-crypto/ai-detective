@@ -4,7 +4,7 @@
    녹음이 오기 전에는 브라우저 음성으로 읽는다. 딥페이커 채팅은 안내 목소리.
    =================================================================== */
 Object.assign(C,{
- whyCaught:{img:'ic4_police',w:'자기 카드를 쓰면 바로 잡히니까',h:'자기 카드를 쓰면<br>바로 잡히니까'},whyFriend:{img:'svg:heart',w:'민재랑 친해서'},whyPretty:{img:'ic4_card',w:'카드가 예뻐서'},
+ whyCaught:{img:'ic4_police',w:'자기가 한 일을 숨기려고',h:'자기가 한 일을<br>숨기려고'},whyFriend:{img:'svg:heart',w:'민재랑 친해서'},whyPretty:{img:'ic4_card',w:'카드가 예뻐서'},
  sSecret:{img:'ic_secret',w:'비밀로 해'},sPlay:{img:'ic3_game',w:'같이 놀자'},sHw:{img:'notebook',w:'숙제 했어?'},
  rNo:{img:'nae_firm',w:'안 빌려줘요. 어른께 말할게요.'},rThink:{img:'ic_question',w:'생각해 볼게요.'},rFriend:{img:'ic4_crowd',w:'다른 친구 소개해 줄게요.'},
  dShow:{img:'symbol_show_adult',w:'어른에게 보여 주기'},dDel:{img:'ic4_delete',w:'대화 지우기'},
@@ -79,7 +79,7 @@ const flow=[
  {ch:2,type:'call4',key:'2장 은행 전화'},
  {ch:2,type:'order4',id:'2장 순서',set:'steps',ask:'일어난 순서대로 사진 카드를 놓아 보자.'},
  pick({ch:2,id:'2장 왜',ask:'범인은 왜 민재 카드가 필요했을까요?',ans:'whyCaught',pool:{'다':['whyCaught','whyFriend'],'나':['whyCaught','whyFriend','whyPretty'],'가':['whyCaught','whyFriend','whyPretty']},
-  ok:[['chf','그렇지. 범인은 자기 카드를 쓰면 바로 잡힌단다. 그래서 남의 카드를 빌리는 거지.'],['chf','할머니 일은 은행과 경찰이 지금 살펴보고 있단다. 민재가 말해 줘서 빨리 알 수 있었지.']],
+  ok:[['chf','그렇지. 범인은 자기가 한 일을 숨기려고 다른 사람의 카드를 빌리기도 한단다.'],['chf','할머니 일은 은행과 경찰이 지금 살펴보고 있단다. 민재가 말해 줘서 빨리 알 수 있었지.']],
   wrong:{whyFriend:'친해서 빌린 게 아니야. 범인은 자기 카드를 안 썼어.',whyPretty:'카드 모양은 상관없어. 범인은 자기 카드를 안 썼어.'}}),
  {ch:3,type:'sort4',id:'3장 나누기',ask:'빌려줘도 되는 물건은 바구니에, 빌려주면 안 되는 물건은 비밀 상자에 넣어요.'},
  {ch:4,type:'msg4',key:'4장 메시지1',m:1},
@@ -97,7 +97,7 @@ const flow=[
  {ch:6,type:'org4',id:'6장 역할표',ask:'증거 카드를 맞는 칸에 놓아 봐요.'},
  pick({ch:6,id:'6장 결론',skip:['다','나'],ask:'네 사건의 범인은 어떤 사이일까요?',ans:'cSame',pool:{'가':['cSame','cDiff']},
   ok:[['det','하늘이, 다온이, 준호 사건이 모두 같은 조직이었어!']],wrong:{cDiff:'실이 모두 한곳으로 모였어. 다시 볼까?'}}),
- {ch:6,type:'talk3',key:'6장 결론',left:'dp_silhouette',right:'chief_explain',lines:[['chf','범인들은 일을 나눠서 한단다. 그런데 마지막에는 꼭 누군가의 카드가 있어야 돈을 가져갈 수 있지.'],['chf','우리가 빌려주지 않으면 거기서 막힌단다.'],['chf','게임 속 형이 누군지는 아무도 몰랐지. 닉네임만 보고는 알 수 없단다.']],ask:'반장님 이야기를 들어 봐요.'},
+ {ch:6,type:'talk3',key:'6장 결론',left:'dp_silhouette',right:'chief_explain',lines:[['chf','범인들은 일을 나눠서 한단다. 이번 사건에서는 다른 사람의 카드를 이용해서 돈을 가져갔단다.'],['chf','카드를 빌려주지 않으면 범인이 우리 카드를 이용하는 걸 막을 수 있단다.'],['chf','게임 속 형이 누군지는 아무도 몰랐지. 닉네임만 보고는 알 수 없단다.']],ask:'반장님 이야기를 들어 봐요.'},
  {ch:6,type:'habit4',key:'6장 약속',ask:'네 사건의 약속 카드를 모아요.'}];
 return {n:4,pages:PAGES4,cuts:CUTS4,flow,chap:{1:'의뢰 듣기',2:'통장 수사',3:'빌려줘도 될까',4:'또 온 부탁',5:'민재 돕기',6:'네 사건 정리'},
  chline:{1:'나래와 민재 이야기를 들어 보자.',2:'민재 통장을 살펴보자.',3:'빌려줘도 되는 물건은?',4:'띵동! 또 부탁이 왔다.',5:'민재를 도와주자.',6:'네 사건의 범인을 잡자.'},
@@ -313,8 +313,8 @@ ${nrows(70,150,[['dp_avatar','딥페이커'],['ic4_card','카드 빌려 달래']
 ${sbox(720,60,330,'카드를 빌리는데<br>왜 돈을 줄까?',32,'bl')}${sbox(990,170,250,'민재 통장을<br>같이 살펴보자꾸나.',30,'br')}`}),
 2:()=>two3({line:'범인은 민재 카드로 할머니 돈을 가져갔어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
 <div class="cap" style="left:44px;top:40px;font-size:30px">범인은 민재 카드로<br>할머니 돈을 가져갔어요.</div>${STEPROW(50,200,['step_lend','step_send'],150)}${STEPROW(50,420,['step_withdraw','step_blocked'],150)}`},
- {line:'범인은 자기 카드를 쓰면 바로 잡힌단다. 그래서 남의 카드를 빌리는 거지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
-<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(700,60,500,'범인은 자기 카드를 쓰면<br>바로 잡힌단다. 그래서<br><b style="color:#C8554B">남의 카드를 빌리는 거지.</b>',32,'br')}`}),
+ {line:'범인은 자기가 한 일을 숨기려고 다른 사람의 카드를 빌리기도 한단다.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
+<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(700,60,500,'범인은 자기가 한 일을<br>숨기려고 다른 사람의<br><b style="color:#C8554B">카드를 빌리기도 한단다.</b>',32,'br')}`}),
 3:()=>two3({line:'빌려줘도 되는 물건과 비밀 상자에 넣을 물건을 나눴어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <div class="cap" style="left:44px;top:40px;font-size:28px">빌려줘도 되는 물건과<br>비밀 상자 물건을 나눴어요.</div>
 <img src="art/ic4_basket.webp" style="left:60px;top:250px;height:200px"><img src="art/ic4_pencil.webp" style="left:110px;top:470px;height:110px"><img src="art/ic4_book.webp" style="left:230px;top:470px;height:110px">

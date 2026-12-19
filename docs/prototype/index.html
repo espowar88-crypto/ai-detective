@@ -617,12 +617,12 @@ ${sbox(394,64,226,'걱정되면 어른과 함께<br><b class="n112">112</b>에 �
 <img src="${hero('report')}" style="left:960px;top:400px;height:300px"><img src="art/chief_think.webp" style="left:680px;top:470px;height:230px">
 ${sbox(1000,300,220,'단서가 이만큼<br>모였어요!',26,'br')}${sbox(660,400,300,'그럼 단서를 이어서,<br>누가 한 일인지 밝혀 보자꾸나.',24,'bl')}`}]],
 end:()=>[[
-{poly:L4[0],line:'모든 단서가 한 사람을 가리켰어요. 내 정보를 노리는 사람이었어요.',html:()=>`<div style="position:absolute;inset:0;background:#B08A5A;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2.5px);background-size:14px 14px"></div>
+{poly:L4[0],line:'모든 단서가 이어졌어요. 누군가 내 정보를 노리고 있었어요.',html:()=>`<div style="position:absolute;inset:0;background:#B08A5A;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2.5px);background-size:14px 14px"></div>
 <svg style="position:absolute;left:0;top:0;width:1280px;height:720px"><g stroke="#B3261E" stroke-width="4" fill="none"><path d="M140 130 Q200 160 260 170"/><path d="M150 270 Q200 250 260 240"/><path d="M490 120 Q460 150 430 170"/><path d="M480 260 Q460 250 430 240"/></g></svg>
 <div class="spol xs" style="left:40px;top:84px;transform:rotate(-6deg)"><img src="art/phone.webp" alt=""><b>모르는 링크</b></div><div class="spol xs" style="left:52px;top:222px;transform:rotate(4deg)"><img src="art/ic_clock.webp" alt=""><b>빨리 하래요</b></div>
 <div class="spol xs" style="left:486px;top:70px;transform:rotate(5deg)"><img src="art/scam_officer.webp" alt=""><b>수사관인 척</b></div><div class="spol xs" style="left:478px;top:212px;transform:rotate(-4deg)"><img src="art/symbol_secret_box.webp" alt=""><b>번호 달래요</b></div>
-<div class="spol big" style="left:246px;top:84px;transform:rotate(-1.5deg)"><img src="art/scam_two_roles.webp" alt=""><b>${S.level==='다'?'정보 도둑!':'같은 사람!'}</b></div>
-<div class="cap" style="left:40px;top:34px;font-size:24px">모든 단서가 한 사람을 가리켰어요.</div>`},
+<div class="spol big" style="left:246px;top:84px;transform:rotate(-1.5deg)"><img src="art/scam_two_roles.webp" alt=""><b>정보 도둑!</b></div>
+<div class="cap" style="left:40px;top:34px;font-size:24px">모든 단서가 이어졌어요.</div>`},
 {poly:L4[1],line:'사건 해결! 고마워요! 링크도 안 누르고, 번호도 안 알려 줬어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="art/friend_happy.webp" style="left:700px;top:110px;height:250px"><img src="${hero('happy')}" style="left:1010px;top:110px;height:250px">
 <div class="bub" style="left:680px;top:36px;width:380px;font-size:26px;padding:14px 14px;--px:790;--py:150">고마워요! 링크도 안 누르고,<br>번호도 안 알려 줬어요.</div>`},
@@ -1026,7 +1026,7 @@ function answer(v,el){if(cur.done)return;const Q=cur.Q,lv=S.level;cur.taps++;
 if(v===Q.ans){cur.done=true;if(cur.first===null)cur.first=true;el.classList.add('ok');el.classList.remove('hint','spark');sfxOk();
  document.querySelectorAll('#play .ch,#play .part').forEach(b=>{if(b!==el)b.classList.add('dim')});
  if(lv==='가'||lv==='나')document.querySelectorAll('#play .phone span').forEach(s=>{if(Q.clue&&Q.clue.includes(+s.dataset.i))s.classList.add('clue')});
- if(Q.type==='pick'){if(!NOTES.includes(Q.note)){NOTES.push(Q.note);writeNote(Q.note)}S.log.push({key:Q.key+' 번호',info:true,taps:cur.taps,help:cur.help});say('found','같은 번호예요! 문자 보낸 사람이 전화했어요.')}
+ if(Q.type==='pick'){if(!NOTES.includes(Q.note)){NOTES.push(Q.note);writeNote(Q.note)}S.log.push({key:Q.key+' 번호',info:true,taps:cur.taps,help:cur.help});say('found','문자와 같은 번호예요! 누가 전화했는지 더 살펴봐요.')}
  else{record();
  if(Q.type==='stamp'){sfxStamp();const m=$('stampMark');m.src='art/'+(v==='bad'?'stamp_red':'stamp_green')+'.webp';requestAnimationFrame(()=>m.classList.add('on'));if(v==='bad')say('happy','맞아요! 이상한 문자예요.');else okWhy()}
  if(Q.type==='card')say(Q.praiseBy||'happy',Q.praise)}
@@ -1140,7 +1140,7 @@ if(c.fin){if(B.done.size<NCLUE||B.done.has('e'))return;bstring(B.CARDS[0],c);B.d
 if(c.id==='c'){if(B.sel&&B.sel!=='c')blink(B.sel);else{B.sel='c';B.el.c.classList.add('sel')}bpins();return}
 if(B.done.has(c.id))return;if(B.sel==='c'){blink(c.id);bpins();return}
 Object.values(B.el).forEach(n=>n.classList.remove('sel'));B.sel=c.id;B.el[c.id].classList.add('sel');bpins()}
-function blink(id){const B=boardState,c=B.CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||!c.clue||B.done.has(id))return;bstring(c,B.CARDS[0]);sfxPin();B.done.add(id);B.el[id].classList.add('done');sfxOk();if(B.done.size===NCLUE){B.el.e.classList.add('wait');const easy=S.level==='다';B.el.c.querySelector('.cp').textContent=easy?'정보 도둑!':'같은 사람!';B.el.c.querySelector('img').src='art/scam_two_roles.webp';say('found',easy?'문자도 전화도 내 번호를 달라고 했어요. 내 정보는 주지 않아요!':'문자도 전화도 같은 사람이 한 일이에요!');setTimeout(()=>speak('이제 어른에게 사진을 눌러요.'),2200)}}
+function blink(id){const B=boardState,c=B.CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||!c.clue||B.done.has(id))return;bstring(c,B.CARDS[0]);sfxPin();B.done.add(id);B.el[id].classList.add('done');sfxOk();if(B.done.size===NCLUE){B.el.e.classList.add('wait');const easy=S.level==='다';B.el.c.querySelector('.cp').textContent='정보 도둑!';B.el.c.querySelector('img').src='art/scam_two_roles.webp';say('found',easy?'문자도 전화도 내 번호를 달라고 했어요. 내 정보는 주지 않아요!':'문자도 전화도 내 정보를 노리고 있어요!');setTimeout(()=>speak('이제 어른에게 사진을 눌러요.'),2200)}}
 function boardHint(){const B=boardState;const n=B.CARDS.find(c=>c.clue&&!B.done.has(c.id));if(n){B.el[n.id].classList.add('hint');speak('이 사진을 누르고, 가운데 사진을 눌러요.')}}
 
 /* ===== 엔딩 → 학생 결과 ===== */
@@ -1785,8 +1785,8 @@ B2.board3=(Q,lv,P)=>{Q.say=false;hideNext();const easy=lv==='다';
   d.onclick=()=>tap(c);$('bd').appendChild(d);B.el[c.id]=d;
   const pi=document.createElement('img');pi.className='pinimg';const [px,py]=bpin(c);pi.style.left=(px-20)+'px';pi.style.top=(py-20)+'px';pi.alt='';$('pins').appendChild(pi);B.pin[c.id]=pi});
  const pins=()=>CARDS.forEach(c=>{B.pin[c.id].src=art(B.sel===c.id?'pin_yellow':'pin_red')});pins();
- const done=()=>{const cp=B.el.c.querySelector('.cp');cp.textContent=easy?'흉내 도둑!':'같은 사람!';if(!easy)B.el.c.insertAdjacentHTML('beforeend',`<span class="c3num">${NEWNUM}</span>`);
-  seq3([['det',easy?'모두 무언가를 달랬어요. 흉내 도둑!':'세 연락이 모두 같은 번호에서 왔어요. 같은 사람!'],['chf','목소리가 같아도, 얼굴이 같아도 확인하면 된단다.']],(w,t)=>say(w==='chf'?'chief':'found',t),()=>infoDone(null))};
+ const done=()=>{const cp=B.el.c.querySelector('.cp');cp.textContent='흉내 도둑!';if(!easy)B.el.c.insertAdjacentHTML('beforeend',`<span class="c3num">${NEWNUM}</span>`);
+  seq3([['det',easy?'모두 무언가를 달랬어요. 흉내 도둑!':'세 연락에 모두 같은 번호가 보여요. 모두 수상해요!'],['chf','목소리가 같아도, 얼굴이 같아도 확인하면 된단다.']],(w,t)=>say(w==='chf'?'chief':'found',t),()=>infoDone(null))};
  function link(id){const c=CARDS.find(k=>k.id===id);Object.values(B.el).forEach(n=>n.classList.remove('sel','hint'));B.sel=null;if(!c||B.done.has(id)){pins();return}
   bstring(c,CARDS[0]);sfxPin();B.done.add(id);B.el[id].classList.add('done');sfxOk();pins();if(B.done.size===3)setTimeout(done,reduce?100:800)}
  function tap(c){cur.taps++;speak(c.cap);if(B.done.size===3)return;
@@ -1853,10 +1853,10 @@ ${nrows(70,150,[['jun_call','엄마 목소리'],['ic3_otp','번호 달래'],['sy
  {line:'엄마 목소리인데 엄마가 아니라니, 그게 돼? 된단다. 내가 보여 주마.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <img src="${hero('thinking')}" style="left:700px;top:330px;height:360px"><img src="art/chief_think.webp" style="left:1000px;top:300px;height:400px">
 ${sbox(720,60,330,'엄마 목소리인데<br>엄마가 아니라니,<br>그게 돼?',30,'bl')}${sbox(1000,170,230,'된단다.<br>내가 보여 주마.',30,'br')}`}),
-2:()=>two3({line:'기계는 누구 목소리로든 아무 말이나 했어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
-<img src="${art('machine')}" style="left:60px;top:200px;height:440px"><div class="cap" style="left:44px;top:40px;font-size:30px">기계는 누구 목소리로든<br>아무 말이나 했어요.</div>`},
- {line:'누구 목소리든 아무 말이나 하게 할 수 있단다. 목소리만 듣고는 알 수 없지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
-<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(720,60,480,'누구 목소리든 아무 말이나<br>하게 할 수 있단다.<br><b style="color:#C8554B">목소리만 듣고는 알 수 없지.</b>',34,'br')}`}),
+2:()=>two3({line:'기계가 사람의 목소리를 흉내 내서 새로운 말을 했어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
+<img src="${art('machine')}" style="left:60px;top:200px;height:440px"><div class="cap" style="left:44px;top:40px;font-size:30px">기계가 사람의 목소리를<br>흉내 내서 새로운 말을 했어요.</div>`},
+ {line:'AI는 사람의 목소리를 아주 비슷하게 흉내 낼 수 있단다. 목소리만 듣고는 알 수 없지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
+<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(720,60,480,'AI는 사람의 목소리를<br>아주 비슷하게<br>흉내 낼 수 있단다.<br><b style="color:#C8554B">목소리만 듣고는 알 수 없지.</b>',34,'br')}`}),
 3:()=>two3({line:'가족만 아는 암호를 골랐어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('ic3_penguin')}" style="left:150px;top:200px;height:320px"><div class="cap" style="left:44px;top:40px;font-size:30px">가족만 아는 암호를 골랐어요.</div>`},
  {line:'우리 집 진짜 암호는 집에 가서 정할래요. 쉿!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
@@ -1893,7 +1893,7 @@ ${sbox(60,60,520,'목소리가 같아도,<br>얼굴이 같아도,',40,'bl')}<div
    녹음이 오기 전에는 브라우저 음성으로 읽는다. 딥페이커 채팅은 안내 목소리.
    =================================================================== */
 Object.assign(C,{
- whyCaught:{img:'ic4_police',w:'자기 카드를 쓰면 바로 잡히니까',h:'자기 카드를 쓰면<br>바로 잡히니까'},whyFriend:{img:'svg:heart',w:'민재랑 친해서'},whyPretty:{img:'ic4_card',w:'카드가 예뻐서'},
+ whyCaught:{img:'ic4_police',w:'자기가 한 일을 숨기려고',h:'자기가 한 일을<br>숨기려고'},whyFriend:{img:'svg:heart',w:'민재랑 친해서'},whyPretty:{img:'ic4_card',w:'카드가 예뻐서'},
  sSecret:{img:'ic_secret',w:'비밀로 해'},sPlay:{img:'ic3_game',w:'같이 놀자'},sHw:{img:'notebook',w:'숙제 했어?'},
  rNo:{img:'nae_firm',w:'안 빌려줘요. 어른께 말할게요.'},rThink:{img:'ic_question',w:'생각해 볼게요.'},rFriend:{img:'ic4_crowd',w:'다른 친구 소개해 줄게요.'},
  dShow:{img:'symbol_show_adult',w:'어른에게 보여 주기'},dDel:{img:'ic4_delete',w:'대화 지우기'},
@@ -1968,7 +1968,7 @@ const flow=[
  {ch:2,type:'call4',key:'2장 은행 전화'},
  {ch:2,type:'order4',id:'2장 순서',set:'steps',ask:'일어난 순서대로 사진 카드를 놓아 보자.'},
  pick({ch:2,id:'2장 왜',ask:'범인은 왜 민재 카드가 필요했을까요?',ans:'whyCaught',pool:{'다':['whyCaught','whyFriend'],'나':['whyCaught','whyFriend','whyPretty'],'가':['whyCaught','whyFriend','whyPretty']},
-  ok:[['chf','그렇지. 범인은 자기 카드를 쓰면 바로 잡힌단다. 그래서 남의 카드를 빌리는 거지.'],['chf','할머니 일은 은행과 경찰이 지금 살펴보고 있단다. 민재가 말해 줘서 빨리 알 수 있었지.']],
+  ok:[['chf','그렇지. 범인은 자기가 한 일을 숨기려고 다른 사람의 카드를 빌리기도 한단다.'],['chf','할머니 일은 은행과 경찰이 지금 살펴보고 있단다. 민재가 말해 줘서 빨리 알 수 있었지.']],
   wrong:{whyFriend:'친해서 빌린 게 아니야. 범인은 자기 카드를 안 썼어.',whyPretty:'카드 모양은 상관없어. 범인은 자기 카드를 안 썼어.'}}),
  {ch:3,type:'sort4',id:'3장 나누기',ask:'빌려줘도 되는 물건은 바구니에, 빌려주면 안 되는 물건은 비밀 상자에 넣어요.'},
  {ch:4,type:'msg4',key:'4장 메시지1',m:1},
@@ -1986,7 +1986,7 @@ const flow=[
  {ch:6,type:'org4',id:'6장 역할표',ask:'증거 카드를 맞는 칸에 놓아 봐요.'},
  pick({ch:6,id:'6장 결론',skip:['다','나'],ask:'네 사건의 범인은 어떤 사이일까요?',ans:'cSame',pool:{'가':['cSame','cDiff']},
   ok:[['det','하늘이, 다온이, 준호 사건이 모두 같은 조직이었어!']],wrong:{cDiff:'실이 모두 한곳으로 모였어. 다시 볼까?'}}),
- {ch:6,type:'talk3',key:'6장 결론',left:'dp_silhouette',right:'chief_explain',lines:[['chf','범인들은 일을 나눠서 한단다. 그런데 마지막에는 꼭 누군가의 카드가 있어야 돈을 가져갈 수 있지.'],['chf','우리가 빌려주지 않으면 거기서 막힌단다.'],['chf','게임 속 형이 누군지는 아무도 몰랐지. 닉네임만 보고는 알 수 없단다.']],ask:'반장님 이야기를 들어 봐요.'},
+ {ch:6,type:'talk3',key:'6장 결론',left:'dp_silhouette',right:'chief_explain',lines:[['chf','범인들은 일을 나눠서 한단다. 이번 사건에서는 다른 사람의 카드를 이용해서 돈을 가져갔단다.'],['chf','카드를 빌려주지 않으면 범인이 우리 카드를 이용하는 걸 막을 수 있단다.'],['chf','게임 속 형이 누군지는 아무도 몰랐지. 닉네임만 보고는 알 수 없단다.']],ask:'반장님 이야기를 들어 봐요.'},
  {ch:6,type:'habit4',key:'6장 약속',ask:'네 사건의 약속 카드를 모아요.'}];
 return {n:4,pages:PAGES4,cuts:CUTS4,flow,chap:{1:'의뢰 듣기',2:'통장 수사',3:'빌려줘도 될까',4:'또 온 부탁',5:'민재 돕기',6:'네 사건 정리'},
  chline:{1:'나래와 민재 이야기를 들어 보자.',2:'민재 통장을 살펴보자.',3:'빌려줘도 되는 물건은?',4:'띵동! 또 부탁이 왔다.',5:'민재를 도와주자.',6:'네 사건의 범인을 잡자.'},
@@ -2202,8 +2202,8 @@ ${nrows(70,150,[['dp_avatar','딥페이커'],['ic4_card','카드 빌려 달래']
 ${sbox(720,60,330,'카드를 빌리는데<br>왜 돈을 줄까?',32,'bl')}${sbox(990,170,250,'민재 통장을<br>같이 살펴보자꾸나.',30,'br')}`}),
 2:()=>two3({line:'범인은 민재 카드로 할머니 돈을 가져갔어요.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
 <div class="cap" style="left:44px;top:40px;font-size:30px">범인은 민재 카드로<br>할머니 돈을 가져갔어요.</div>${STEPROW(50,200,['step_lend','step_send'],150)}${STEPROW(50,420,['step_withdraw','step_blocked'],150)}`},
- {line:'범인은 자기 카드를 쓰면 바로 잡힌단다. 그래서 남의 카드를 빌리는 거지.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
-<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(700,60,500,'범인은 자기 카드를 쓰면<br>바로 잡힌단다. 그래서<br><b style="color:#C8554B">남의 카드를 빌리는 거지.</b>',32,'br')}`}),
+ {line:'범인은 자기가 한 일을 숨기려고 다른 사람의 카드를 빌리기도 한단다.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>${speed(950,420,140,80,'rgba(43,58,85,.14)')}
+<img src="art/chief_explain.webp" style="left:820px;top:300px;height:400px">${sbox(700,60,500,'범인은 자기가 한 일을<br>숨기려고 다른 사람의<br><b style="color:#C8554B">카드를 빌리기도 한단다.</b>',32,'br')}`}),
 3:()=>two3({line:'빌려줘도 되는 물건과 비밀 상자에 넣을 물건을 나눴어요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <div class="cap" style="left:44px;top:40px;font-size:28px">빌려줘도 되는 물건과<br>비밀 상자 물건을 나눴어요.</div>
 <img src="art/ic4_basket.webp" style="left:60px;top:250px;height:200px"><img src="art/ic4_pencil.webp" style="left:110px;top:470px;height:110px"><img src="art/ic4_book.webp" style="left:230px;top:470px;height:110px">
