@@ -12,7 +12,7 @@ await p.evaluate(()=>{
   const r=document.getElementById('root');
   const add=(src,css)=>{const i=new Image();i.src=src;i.style.cssText='position:absolute;z-index:50;'+css;r.appendChild(i);};
   add('art/hero_happy.webp','left:-10px;bottom:-40px;height:430px;');
-  add('art/hero2_happy.webp','right:-10px;bottom:-40px;height:430px;transform:scaleX(-1);');
+  {const d=document.createElement('div');d.style.cssText='position:absolute;z-index:50;right:-10px;bottom:-40px;height:430px;transform:scaleX(-1);';const i=new Image();i.src='art/hero2_happy.webp';i.style.cssText='height:430px;display:block;';d.appendChild(i);r.appendChild(d);}
 });
 await p.waitForTimeout(800);
 await p.screenshot({path:'B.png'});
