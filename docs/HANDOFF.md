@@ -38,6 +38,9 @@
 ### gh-pages 올리기
 `gh-pages`는 고아 브랜치이고 `index.html`과 `art/ voice/ fonts/ sfx/` 실제 파일, `.nojekyll`만 있다. 시험판을 고칠 때마다 `docs/prototype/index.html`과 바뀐 자산을 그 브랜치에 복사해 커밋·푸시한다(선생님이 Pages 공개를 승인함).
 
+공개 주소는 둘이다: GitHub Pages(위)와 Cloudflare Pages https://ai-detective-6uy.pages.dev (선생님 계정, gh-pages 브랜치를 GitHub 연결로 자동 배포). 둘 다 끄지 않는다.
+링크 미리보기 대표 이미지는 gh-pages 루트 `og.jpg`(원본 `game/assets/og/og.jpg`, 1200×630, `make-og.mjs`로 첫 화면을 찍어 만듦). 오픈그래프 태그는 `game.part.html` 머리에 있고 이미지 주소는 Cloudflare 주소로 고정.
+
 ### 자동 검사 (`docs/prototype/tools/`)
 Playwright 스크립트들이 `/home/user/work/proto/index.html`과 `/tmp/audit.js`를 가정한다. 쓰기 전에:
 ```
