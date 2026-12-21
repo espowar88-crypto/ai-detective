@@ -113,7 +113,8 @@ const tick=now=>{const p=Math.min(1,(now-t0)/ms),e=ez(Math.max(0,(p-.14)/.86)),A
 S.forEach((o,i)=>{const d=i===0?A:-bend*2*i/(N*(N-1));phi+=d;o.st.style.transform=`rotateY(${d.toFixed(2)}deg)`;const c=Math.cos(phi*Math.PI/180),k=(1-Math.abs(c));o.fs.style.opacity=(k*.5).toFixed(3);o.bs.style.opacity=(k*.35+.05).toFixed(3)});
 cast.style.opacity=(Math.sin(Math.PI*e)*.9).toFixed(3);root.style.opacity=p>.85?((1-p)/.15).toFixed(3):'1';cast.style.transform=`scaleX(${(1-e*.98).toFixed(3)})`;
 if(p<1)requestAnimationFrame(tick);else{root.remove();pg.style.transition='none';pg.classList.add('gone');pg.style.opacity='0';pg.style.visibility='';done&&done()}};requestAnimationFrame(tick)}
-function decorBubs(root){root.querySelectorAll('.bub').forEach(b=>{if(b.querySelector('svg.bo'))return;const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const M=90,cs=getComputedStyle(b),NS='http://www.w3.org/2000/svg';
+/* 12-21 선생님: 꼬리는 말하는 사람 쪽을 가리키기만 하고 인물 그림에 닿지 않게. --tl을 짧게 주면 최소 길이보다도 짧아질 수 있다(인물과 말풍선 사이가 좁을 때). 검사: tools/bubfit.js */
+function decorBubs0(root){root.querySelectorAll('.bub').forEach(b=>{if(b.querySelector('svg.bo'))return;const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const M=90,cs=getComputedStyle(b),NS='http://www.w3.org/2000/svg';
 const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','bo');sv.setAttribute('width',w+2*M);sv.setAttribute('height',h+2*M);sv.style.left=-M+'px';sv.style.top=-M+'px';
 const rx=w/2,ry=h/2,cx=M+rx,cy=M+ry,shout=b.classList.contains('shout'),shapes=[];
 if(shout){const P=[[0,8],[6,0],[20,6],[32,0],[48,7],[62,0],[78,6],[94,0],[100,10],[97,30],[100,52],[96,72],[100,92],[90,100],[74,94],[58,100],[42,94],[26,100],[10,94],[0,100],[4,76],[0,56],[4,34]];
@@ -123,7 +124,7 @@ const px=parseFloat(cs.getPropertyValue('--px')),py=parseFloat(cs.getPropertyVal
 if(!isNaN(px)){/* 꼬리: 말하는 사람(--px,--py, 화면 좌표) 쪽으로 */const tx=px-b.offsetLeft+M,ty=py-b.offsetTop+M,th=Math.atan2((ty-cy)/ry,(tx-cx)/rx),
 E=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)],d=(shout?36:19)/Math.max(rx,ry)*1.25,inw=shout?20:10,
 pin=([x,y])=>{const vx=cx-x,vy=cy-y,L=Math.hypot(vx,vy);return[x+vx/L*inw,y+vy/L*inw]},p1=pin(E(th-d)),p2=pin(E(th+d)),c=E(th),
-dx=tx-c[0],dy=ty-c[1],D=Math.hypot(dx,dy),Lt=Math.max(shout?44:26,Math.min(parseFloat(cs.getPropertyValue('--tl'))||(shout?84:72),D-(shout?6:14))),tip=[c[0]+dx/D*Lt,c[1]+dy/D*Lt];
+TL=parseFloat(cs.getPropertyValue('--tl')),dx=tx-c[0],dy=ty-c[1],D=Math.hypot(dx,dy),Lt=Math.max(Math.min(shout?44:26,TL||99),Math.min(TL||(shout?84:72),D-(shout?6:14))),tip=[c[0]+dx/D*Lt,c[1]+dy/D*Lt];
 shapes.push(`<polygon points="${p1.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))} ${tip.map(v=>v.toFixed(1))}"/>`)}
 sv.innerHTML=`<g fill="#fff" stroke="#05070A" stroke-width="8" stroke-linejoin="round">${shapes.join('')}</g><g fill="#fff">${shapes.join('')}</g>`;b.prepend(sv)})
 /* 12-18 디자인 검수: 네모 말풍선(sbx.pt)도 꼬리를 입(--px,--py) 쪽으로. --px/--py는 꼬리 끝이 닿을 곳(입 방향, 머리 바로 바깥). 길이는 필요한 만큼만(최대 72px, --tl로 줄임) */
@@ -131,7 +132,7 @@ root.querySelectorAll('.sbx.pt').forEach(b=>{if(b.querySelector('svg.bt'))return
 const bw=4,cx=w/2,cy=h/2,tx=px-b.offsetLeft,ty=py-b.offsetTop,dx=tx-cx,dy=ty-cy,r=18,
 hx=w/2-r,hy=h/2-r,t=Math.min(Math.abs(dx)>1e-6?hx/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hy/Math.abs(dy):1e9),
 ex=cx+dx*t,ey=cy+dy*t,side=Math.abs(dx*t)>=hx-0.5?'x':'y',E=side==='x'?[cx+Math.sign(dx)*w/2,ey]:[ex,cy+Math.sign(dy)*h/2],
-D=Math.hypot(tx-E[0],ty-E[1]),L=Math.max(22,Math.min(parseFloat(cs.getPropertyValue('--tl'))||72,D-14)),tip=[E[0]+(tx-E[0])/D*L,E[1]+(ty-E[1])/D*L],
+D=Math.hypot(tx-E[0],ty-E[1]),TL=parseFloat(cs.getPropertyValue('--tl')),L=Math.max(Math.min(22,TL||99),Math.min(TL||72,D-14)),tip=[E[0]+(tx-E[0])/D*L,E[1]+(ty-E[1])/D*L],
 a=side==='x'?[[E[0],E[1]-16],[E[0],E[1]+16]]:[[E[0]-16,E[1]],[E[0]+16,E[1]]],inn=side==='x'?[-Math.sign(dx)*8,0]:[0,-Math.sign(dy)*8],
 P=[[a[0][0]+inn[0],a[0][1]+inn[1]],[a[1][0]+inn[0],a[1][1]+inn[1]],tip].map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ');
 const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','bt');sv.setAttribute('width',w);sv.setAttribute('height',h);sv.style.left=-bw+'px';sv.style.top=-bw+'px';
@@ -139,6 +140,9 @@ const Q=f=>v=>[E[0]+(v[0]-E[0])*f,E[1]+(v[1]-E[1])*f],in2=[inn[0]*1.3,inn[1]*1.3
 P2=[Q(.65)(a[0]),Q(.65)(a[1])].map(v=>[v[0]+in2[0],v[1]+in2[1]]).concat([Q(.4)(tip)]).map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ');
 /* 꼬리(테두리 포함) 위에, 이음매의 상자 테두리를 지우는 작은 흰 삼각형 */
 sv.innerHTML=`<polygon points="${P}" fill="#fff" stroke="#05070A" stroke-width="4" stroke-linejoin="round"/><polygon points="${P2}" fill="#fff"/>`;b.appendChild(sv)})}
+/* 12-21: 말풍선 크기가 그린 뒤에 바뀌면(글꼴이 늦게 들어오는 등) 꼬리·외곽선을 다시 그린다. 오른쪽 기준 상자는 이때 꼬리가 상자에서 떨어져 보였다 */
+const BUB_RO=typeof ResizeObserver==='function'?new ResizeObserver(es=>es.forEach(e=>{const b=e.target,w=b.offsetWidth,h=b.offsetHeight;if(!w||(+b.dataset.dw===w&&+b.dataset.dh===h))return;b.querySelectorAll(':scope>svg.bo,:scope>svg.bt').forEach(s=>s.remove());decorBubs(b.parentElement)})):null;
+function decorBubs(root){decorBubs0(root);root.querySelectorAll('.bub,.sbx.pt').forEach(b=>{if(b.querySelector(':scope>svg.bo,:scope>svg.bt')){b.dataset.dw=b.offsetWidth;b.dataset.dh=b.offsetHeight}if(BUB_RO&&!b._ro){b._ro=1;BUB_RO.observe(b)}})}
 function playCut(P,o){cutWait(false);CUT={pages:P,title:!!o.title,done:o.done};steps=makeSteps(P,CUT.title);$('ttl').classList.remove('on');buildBook();dots();show('book');decorBubs(cam);mode='book';si=-1;step()}
 function finishCut(){const d=CUT.done;CUT.done=null;if(mode!=='book'||!d)return;mode='';voStop();d()}
 /* 화면 바꿈: 돋보기 모양 원이 닫혔다가(아이리스 아웃) 새 장면에서 열림(아이리스 인). 움직임 줄이기면 짧은 페이드 */
@@ -538,10 +542,22 @@ $('wsTitle')&&($('wsTitle').href=WS_URL);
 function lvBadge(){$('lvb').textContent=S.level;document.body.classList.toggle('fast',S.fast)}lvBadge();$('gear').onclick=teacher;addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ovl').style.display==='flex')closeOv();else teacher()}});
 
 /* 12-18 선생님: 탐정·반장님이 대화 상대를 마주 보게. 그림은 모두 오른쪽을 보고 그려져 있어서,
-   같은 칸(컷의 한 칸·활동 화면)에서 왼쪽에만 다른 인물·물건이 있으면 좌우를 뒤집는다. */
+   같은 칸(컷의 한 칸·활동 화면)에서 왼쪽에만 다른 인물·물건이 있으면 좌우를 뒤집는다.
+   12-21 선생님: 컷신 칸에서는 인물이 칸의 어느 쪽에 있는지로 정한다. 칸 가운데에서 오른쪽(55% 넘음)에 있으면 왼쪽을,
+   칸 왼쪽(45% 안 됨)에 있으면 오른쪽을 보게(칸 안쪽을 보게) 뒤집는다. 가운데면 그린 방향 그대로.
+   FACE_DIR = 그림이 그려진 방향(R 오른쪽, L 왼쪽). 정면 그림(chief_cheer, 다온 정면 등)은 적지 않아 뒤집지 않는다. */
+const FACE_DIR={hero_bored:'L',friend_worried:'L',friend_show:'R',friend_happy:'R',dao_game:'L',dao_puzzled:'L',dao_door:'L',op_laptop:'R',
+ jun_homework:'L',jun_call:'L',jun_hesitant:'L',jun_surprised:'R',dp_avatar:'R',nae_card:'R',min_store:'R',min_smile:'R'};
+function faceDir(src){const m=src.match(/\/([a-z0-9_]+)\.webp/);if(!m)return'';const n=m[1];if(n in FACE_DIR)return FACE_DIR[n];if(n==='chief_cheer')return'';return/^(hero2?|chief)_[a-z]+$/.test(n)?'R':''}
 (function(){const FACE=/\/(hero2?|chief)_[a-z]+\.webp/;let q=0;
- const run=()=>{q=0;document.querySelectorAll('img').forEach(im=>{if(!FACE.test(im.src)||im.closest('button,.ch,.file,#say'))return;
-  const box=im.closest('.pn')||im.parentElement;if(!box)return;const r=im.getBoundingClientRect();if(!r.width){im.addEventListener('load',kick,{once:true});return}
+ const run=()=>{q=0;document.querySelectorAll('img').forEach(im=>{if(im.closest('button,.ch,.file,#say'))return;
+  const pn=im.closest('.pn');
+  if(pn){const d=faceDir(im.src);if(!d||im.closest('.bub,.sbx,.spol,.srow,.scard,.mph'))return;if(!im.offsetWidth){im.addEventListener('load',kick,{once:true});return}
+   /* 칸 안 좌표(offset)로 잰다: 넘기는 중인 쪽은 3D 변형이 걸려 화면 좌표가 틀어진다 */
+   const cp=pn.style.clipPath.match(/-?[\d.]+px/g);let x0=0,x1=1280;if(cp){const xs=cp.filter((v,i)=>i%2===0).map(parseFloat);x0=Math.min(...xs);x1=Math.max(...xs)}
+   const cx=im.offsetLeft+im.offsetWidth/2,t=(cx-x0)/(x1-x0),want=t>0.55?'L':t<0.45?'R':d;im.style.scale=want!==d?'-1 1':'';return}
+  if(!FACE.test(im.src))return;
+  const box=im.parentElement;if(!box)return;const r=im.getBoundingClientRect();if(!r.width){im.addEventListener('load',kick,{once:true});return}
   const cx=r.left+r.width/2;let L=0,R=0;
   box.querySelectorAll(':scope>img,:scope>.c3i,:scope>svg').forEach(o=>{if(o===im)return;const b=o.getBoundingClientRect();if(b.height<120||b.width<40)return;const ox=b.left+b.width/2;if(ox<cx-20)L++;else if(ox>cx+20)R++});
   const flip=L>0&&R===0;im.style.scale=flip?'-1 1':''})};

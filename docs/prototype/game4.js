@@ -303,7 +303,7 @@ ${CHATP(120,400,380,270,'나래야, 용돈 벌래?<br>카드 하루만 빌려주
 ${sbox(250,380,280,'카드를 빌려 달래요.<br>그리고 민재 카드가<br>막혔어요!',22,'bl')}`},
 {poly:L4[3],line:'카드를 빌리는데 돈을 준다고? 사건이다!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>${speed(1000,560,110,110)}
 <img src="${hero('surprised')}" style="left:930px;top:400px;height:300px"><div class="tag" style="left:950px;top:640px">${H==='hero'?'홍설록 탐정':'허보라 탐정'}</div>
-<div class="bub shout" style="left:600px;top:420px;width:300px;font-size:32px;--px:1010;--py:520">카드를 빌리는데<br>돈을 준다고?<br>사건이다!</div>`}]];
+<div class="bub shout" style="left:600px;top:420px;width:300px;font-size:32px;--px:1010;--py:520;--tl:26">카드를 빌리는데<br>돈을 준다고?<br>사건이다!</div>`}]];
 const STEPROW=(x,y,list,hh)=>list.map((s,k)=>`<img src="art/${s}.webp" style="left:${x+k*(hh*1.5+24)}px;top:${y}px;height:${hh}px;background:#F1EEE6;border:4px solid #10141B;border-radius:10px">`).join('');
 const CUTS4={
 1:()=>two3({line:'나래와 민재 이야기를 수첩에 적었어요.',html:()=>`<div style="position:absolute;inset:0;${LINED}"></div><div class="cap" style="left:44px;top:40px;font-size:30px">나래와 민재 이야기를 수첩에 적었어요.</div>
@@ -333,7 +333,7 @@ end:()=>[[
 {poly:L3[0],line:'며칠 뒤, 민재는 엄마와 은행에서 카드를 새로 만들었어요. 이제 이 카드는 민재만 쓰는 거야. 네, 약속해요!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div><img src="${art('end_newcard')}" style="left:90px;top:40px;height:360px">
 <div class="cap" style="left:44px;top:36px;font-size:22px">며칠 뒤, 은행에서 새 카드를 만들었어요.</div>${sbox(440,100,230,'이제 이 카드는<br>민재만 쓰는 거야.',22,'bl')}${sbox(470,260,180,'네, 약속해요!',24,'tl')}`},
 {poly:L3[1],line:'나래는 엄마와 함께 딥페이커를 신고하고 차단했어요. 엄마한테 말하길 정말 잘했어요.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
-<img src="${art('end_report')}" style="left:730px;top:60px;height:340px"><div class="cap" style="left:730px;top:36px;font-size:22px">나래는 엄마와 함께 신고하고 차단했어요.</div>${sbox(1000,250,240,'엄마한테 말하길<br>정말 잘했어요.',22,'tl')}`},
+<img src="${art('end_report')}" style="left:730px;top:60px;height:340px"><div class="cap" style="left:730px;top:36px;font-size:22px">나래는 엄마와 함께 신고하고 차단했어요.</div>${sbox(1094,236,150,'엄마한테<br>말하길 정말<br>잘했어요.',20,'tl')}`},
 {poly:L3[2],line:'탐정 사무소 벽에 사건 파일 네 개가 나란히 걸렸어요.',html:()=>`<img src="art/bg_office_day.webp" style="left:0;top:414px;width:1280px;height:300px;object-fit:cover">
 <div style="position:absolute;left:360px;top:460px;width:560px;height:180px;background:rgba(58,44,30,.55);border-radius:8px"></div>${FOLD(380,475,1)}${FOLD(515,475,2)}${FOLD(650,475,3)}${FOLD(785,475,4)}
 <div class="cap" style="left:44px;top:436px;font-size:24px">사건 파일 네 개가 나란히 걸렸어요.</div>`}],[
