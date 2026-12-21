@@ -288,7 +288,7 @@ const PAGES2=[[
 <div class="fx" style="left:690px;top:250px;font-size:80px;transform:rotate(-8deg)">띠링!</div>`},
 {poly:L4[2],line:'오늘만! 공짜 황금 날개를 드려요. 우와, 공짜래!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>${speed(300,560,110,90,'rgba(217,164,58,.35)')}
 <div class="mph" style="left:60px;top:400px;width:300px"><div class="w">[운영자]</div><p style="white-space:normal">오늘만! 공짜 황금 날개를 드려요</p></div>
-<img src="${art('dao_excited')}" style="left:360px;top:430px;height:260px"><div class="bub" style="left:300px;top:600px;width:200px;font-size:30px;padding:14px;--px:450;--py:520">우와,<br>공짜래!</div>`},
+<img src="${art('dao_excited')}" style="left:360px;top:430px;height:260px"><div class="bub" style="left:180px;top:572px;width:200px;font-size:30px;padding:14px;--px:525;--py:560">우와,<br>공짜래!</div>`},
 {poly:L4[3],line:'날개를 보내려면 확인이 필요해요. 이름이 뭐예요?',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
 <img src="${art('op_laptop')}" style="left:600px;top:400px;height:290px"><div class="tag" style="left:620px;top:390px">운영자?</div>
 <div class="mph" style="left:900px;top:420px;width:320px"><div class="w">[운영자]</div><p style="white-space:normal">날개를 보내려면 확인이 필요해요.</p><p>이름이 뭐예요?</p></div>`}],[
@@ -314,17 +314,17 @@ const CUTS2={
 {poly:L2[1],line:'무서웠겠구나. 보여 줘서 고맙다. 협박당한 건 네 잘못이 아니란다. 대화는 지우지 말고 그대로 두자꾸나. 어른이랑 같이 차단하고 신고하면 된단다.',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
 <img src="${art('chief_listen')}" style="left:960px;top:330px;height:370px">
 <div style="position:absolute;left:700px;top:430px;width:230px;height:250px;background:#10141B;border-radius:24px;border:5px solid #000"><div style="position:absolute;inset:10px;background:#F1EEE6;border-radius:14px"></div><div style="position:absolute;left:40px;top:150px;width:150px;height:56px;background:#C8554B;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">차단</div><div style="position:absolute;left:40px;top:40px;width:150px;height:56px;background:#4A6FA5;border:4px solid #000;border-radius:12px;color:#fff;font:400 28px 'Black Han Sans';display:flex;align-items:center;justify-content:center">신고</div></div>
-${sbox(716,40,500,'무서웠겠구나. 보여 줘서 고맙다.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니란다.</b><br>대화는 지우지 말고 그대로 두자꾸나.<br>어른이랑 같이 차단하고 신고하면 된단다.',28,'br',[1140,490])}`}]],
+${sbox(716,40,500,'무서웠겠구나. 보여 줘서 고맙다.<br><b style="color:#C8554B">협박당한 건 네 잘못이 아니란다.</b><br>대화는 지우지 말고 그대로 두자꾸나.<br>어른이랑 같이 차단하고 신고하면 된단다.',28,'br',[1092,490])}`}]],
 end:()=>[[
 {poly:L4[0],line:'범인은 더 알아내지 못했어요. 이미 가져간 건 어른들이 함께 지키고 있어요.',html:()=>`<div style="position:absolute;inset:0;background:#E9E3D6"></div>
 <div style="position:absolute;left:50px;top:110px;display:grid;grid-template-columns:repeat(3,170px);gap:12px">${slotsFor(S.level).map(s=>`<div class="eslot ${BD&&BD[s.id]==='lock'?'lock':''}"><img src="${art(s.ic)}" alt="">${s.w}</div>`).join('')}</div>
 <div class="cap" style="left:44px;top:34px;font-size:24px">범인은 더 알아내지 못했어요.</div>`},
 {poly:L4[1],line:'…상품권도 못 받고, 신고까지 됐네.',html:()=>`<div style="position:absolute;inset:0;background:#2B3A55"></div>
-<img src="${art('op_shrug')}" style="left:880px;top:80px;height:270px;opacity:.85"><div class="bub" style="left:670px;top:60px;width:230px;font-size:26px;padding:14px;--px:960;--py:150">…상품권도<br>못 받고,<br>신고까지 됐네.</div>`},
+<img src="${art('op_shrug')}" style="left:880px;top:80px;height:270px;opacity:.85"><div class="bub" style="left:654px;top:52px;width:220px;font-size:26px;padding:12px;--px:960;--py:150;--tl:36">…상품권도<br>못 받고,<br>신고까지 됐네.</div>`},
 {poly:L4[2],line:'고마워요! 이제 제 정보는 제가 지킬게요.',html:()=>`<div style="position:absolute;inset:0;background:#C9D1DB"></div>
 <img src="${art('dao_happy')}" style="left:280px;top:420px;height:280px"><img src="${art('avatar_dragon')}" style="left:60px;top:500px;width:150px">
 <div class="bub" style="left:44px;top:380px;width:260px;font-size:26px;padding:14px;--px:370;--py:500">고마워요!<br>이제 제 정보는<br>제가 지킬게요.</div>`},
 {poly:L4[3],line:'게임에서도, 메신저나 문자에서도 똑같단다. 이상하면 멈추고, 내 정보는 지키고, 모르면 어른에게! 두 번째 사건 해결! 다음 사건에서 또 만나!',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(900,560,130,110,'rgba(16,20,27,.6)')}
-<img src="art/chief_cheer.webp" style="left:600px;top:470px;height:230px"><img src="${hero('bye')}" style="left:960px;top:400px;height:300px">
-${sbox(590,374,340,'게임에서도, 메신저나 문자에서도<br>똑같단다. 이상하면 멈추고, 내 정보는<br>지키고, 모르면 어른에게!',20,'bl')}
+<img src="art/chief_cheer.webp" style="left:600px;top:504px;height:230px"><img src="${hero('bye')}" style="left:960px;top:400px;height:300px">
+${sbox(590,374,340,'게임에서도, 메신저나 문자에서도<br>똑같단다. 이상하면 멈추고, 내 정보는<br>지키고, 모르면 어른에게!',20,'',[725,595,26])}
 <div class="fx" style="left:930px;top:370px;font-size:44px;transform:rotate(-6deg)">사건 No.02 해결!</div>`}]]};

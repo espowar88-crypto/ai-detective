@@ -324,7 +324,7 @@ ${RINGP(240,400,240,280,'처음 보는 번호',NEWNUM,'전화가 왔어요')}<di
 <div class="cap" style="left:40px;top:380px;font-size:22px">그리고 오늘, 준호가 사무소 문을 두드렸어요.</div>${sbox(30,560,250,'엄마 목소리였는데,<br>엄마가 아니래요!',24,'tr',[405,545,48])}`},
 {poly:L4[3],line:'목소리가 똑같았다고? 사건이다!',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>${speed(1000,560,110,110)}
 <img src="${hero('surprised')}" style="left:930px;top:400px;height:300px"><div class="tag" style="left:950px;top:640px">${H==='hero'?'홍설록 탐정':'허보라 탐정'}</div>
-<div class="bub shout" style="left:620px;top:440px;width:280px;font-size:34px;--px:1010;--py:520">목소리가<br>똑같았다고?<br>사건이다!</div>`}]];
+<div class="bub shout" style="left:620px;top:440px;width:280px;font-size:34px;--px:1010;--py:520;--tl:28">목소리가<br>똑같았다고?<br>사건이다!</div>`}]];
 const two3=(a,b)=>[[{poly:L2[0],...a},{poly:L2[1],...b}]];
 const CUTS3={
 1:()=>two3({line:'준호 이야기를 수첩에 적었어요.',html:()=>`<div style="position:absolute;inset:0;${LINED}"></div><div class="cap" style="left:44px;top:40px;font-size:30px">준호 이야기를 수첩에 적었어요.</div>
@@ -353,10 +353,10 @@ ${sbox(700,250,250,'진짜 엄마였어요!',30,'bl',[880,455,34])}${sbox(960,17
 <img src="${hero('found')}" style="left:880px;top:320px;height:380px"><div class="bub shout" style="left:700px;top:80px;width:420px;font-size:46px;--px:980;--py:330">달라는 연락이 오면,<br>확인!</div>`}),
 end:()=>[[
 {poly:L3[0],line:'그날 저녁, 준호네 식탁. 우리 가족 암호를 정하자. 좋아요! 우리 암호는... 쉿!',html:()=>`${LIV}<img src="${art('end_table_shh')}" style="left:150px;top:30px;height:370px">
-<div class="cap" style="left:44px;top:40px;font-size:26px">그날 저녁, 준호네 식탁.</div>${sbox(420,80,230,'우리 가족 암호를<br>정하자.',24,'bl')}${sbox(460,250,220,'좋아요!<br>우리 암호는… 쉿!',24,'tl')}`},
+<div class="cap" style="left:44px;top:40px;font-size:26px">그날 저녁, 준호네 식탁.</div>${sbox(474,96,200,'우리 가족 암호를<br>정하자.',22,'',[392,196,18])}${sbox(36,112,190,'좋아요!<br>우리 암호는… 쉿!',22,'',[286,206,16])}`},
 {poly:L3[1],line:'며칠 뒤, 엄마에게서 전화가 왔어요. 엄마, 우리 집 암호는요? 엄마는 웃으며 암호를 맞혔어요. 확인해 줘서 고마워, 우리 아들.',html:()=>`<div style="position:absolute;inset:0;background:#F6F3EC"></div>
 <img src="${art('end_family_call')}" style="left:740px;top:60px;height:340px"><div class="cap" style="left:730px;top:36px;font-size:22px">며칠 뒤, 엄마에게서 전화가 왔어요.</div>
-${sbox(980,90,240,'엄마,<br>우리 집 암호는요?',24,'bl')}<img src="${art('mom_thanks')}" style="left:1080px;top:200px;height:190px">${sbox(1000,330,240,'확인해 줘서 고마워,<br>우리 아들.',20,'tr')}`},
+${sbox(980,90,240,'엄마,<br>우리 집 암호는요?',24,'bl')}<img src="${art('mom_thanks')}" style="left:1080px;top:200px;height:190px">${sbox(990,276,140,'확인해 줘서<br>고마워,<br>우리 아들.',20,'',[1176,262,24])}`},
 {poly:L3[2],line:'다시 탐정 사무소. 고마워요! 이제 달라는 연락이 오면 꼭 확인할게요.',html:()=>`<img src="art/bg_office_day.webp" style="left:0;top:414px;width:1280px;height:300px;object-fit:cover">
 <img src="${art('jun_relieved')}" style="left:150px;top:440px;height:250px"><div class="cap" style="left:44px;top:436px;font-size:22px">다시 탐정 사무소.</div>${sbox(560,470,440,'고마워요! 이제 달라는 연락이 오면<br>꼭 확인할게요.',30,'tl')}`}],[
 {poly:L2[0],line:'목소리가 같아도, 얼굴이 같아도. 확인!',html:()=>`<div style="position:absolute;inset:0;background:#D9A43A"></div>${speed(320,460,130,110,'rgba(16,20,27,.6)')}

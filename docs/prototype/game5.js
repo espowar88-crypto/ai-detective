@@ -208,7 +208,7 @@ const LET5=(x,y)=>`<div class="e5let e5in" style="left:${x}px;top:${y}px;--d:.3s
 /* 수료증(작은 판): 4쪽 마지막 칸에 날아와 붙는다 */
 const CERT5S=`<div class="e5cert" id="e5cert"><h4>케이스 파일 탐정 수료증</h4><p>네 사건을 모두 해결했어요</p><div>${['badge_stop','badge_protect','badge_check','badge_nolend','badge_ask'].map(b=>`<img src="art/${b}.webp" alt="">`).join('')}</div></div>`;
 const END5=()=>{const ca={x:60,y:34,s:520},hb={x:820,y:20,s:600},mb=mouth5('HERO_side',hb),cc={x:-90,y:236,s:900},mc=mouth5('end_chief_read',cc),
- cs={x:640,y:86,s:640},ms=mouth5('end_chief_stand',cs),cd={x:-70,y:120,s:620},md=mouth5('end_chief_give',cd),hd={x:780,y:80,s:560},mh=mouth5('HERO_front',hd);return [
+ cs={x:680,y:160,s:560},ms=mouth5('end_chief_stand',cs),cd={x:-70,y:160,s:620},md=mouth5('end_chief_give',cd),hd={x:780,y:80,s:560},mh=mouth5('HERO_front',hd);return [
 /* 1쪽: 소식이 왔어요 */
 [{poly:P5A[0],line:'며칠 뒤, 탐정 사무소.',html:()=>`${LAY5('bg_office_day_soft',{x:0,y:0,w:640,h:330,pos:'40% 55%',s0:1.08,s1:1.14,dx:-12})}
 ${CHN('end_chief_read',{...ca,dx:-10,s1:1.03})}
@@ -232,11 +232,11 @@ ${EV5.map(([im,w],k)=>{const [x,y]=[[110,110],[430,110],[110,370],[430,370]][k];
 <div class="cap" style="left:50px;top:560px;font-size:34px">모두 어른에게 말해 준 덕분에<br>조직을 찾을 수 있었단다.</div>`},
  {poly:L2[1],line:'이제부터는 경찰과 어른들이 해결할 거야. 너희는 안심하렴.',html:()=>`${LAY5('bg_office_day_soft',{x:600,y:0,w:680,h:720,pos:'70% 50%',s0:1.08,s1:1.14,dx:-12})}
 ${CHN('end_chief_stand',{...cs,smile:2.2,talk:1,dx:-16,s1:1.03})}
-${sbox(700,60,520,'이제부터는 경찰과 어른들이<br>해결할 거야.<br>너희는 안심하렴.',38,'',[ms[0],ms[1]-30])}`}],
+${sbox(704,36,544,'이제부터는 경찰과 어른들이 해결할 거야.<br>너희는 안심하렴.',27,'',[ms[0],ms[1]-30,30])}`}],
 /* 4쪽: 수료! */
 [{poly:P5D[0],line:'자, 이건 너희 반에게 주는 거란다.',html:()=>`${LAY5('bg_office_day_soft',{x:0,y:0,w:560,h:720,pos:'20% 50%',s0:1.08,s1:1.14,dx:-10})}
 ${CHN('end_chief_give',{...cd,dx:-10,s1:1.03})}
-${sbox(60,50,400,'자, 이건<br>너희 반에게<br>주는 거란다.',38,'',[md[0],md[1]-30])}`},
+${sbox(36,40,520,'자, 이건 너희 반에게 주는 거란다.',28,'',[md[0],md[1]-30,40])}`},
  {poly:P5D[1],line:'너희도 이제 케이스 파일 탐정이야!',html:()=>`<div style="position:absolute;left:500px;top:0;width:780px;height:720px;background:radial-gradient(circle at 60% 40%,#F6E2A8,#D9A43A)"></div>${speed(940,340,200,150,'rgba(16,20,27,.12)')}
 ${CHN('HERO_front',{...hd,smile:.5,talk:1,dx:-10,s1:1.03})}
 ${sbox(560,46,380,'너희도 이제<br>케이스 파일<br>탐정이야!',44,'',[mh[0]-30,mh[1]-20])}
