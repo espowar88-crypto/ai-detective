@@ -38,6 +38,9 @@
 - claude.ai 아티팩트는 파일 512개 한도라 녹음을 다 못 넣는다. 녹음 판은 GitHub Pages가 기준.
 
 ### gh-pages 올리기
+공개판의 모든 HTML은 `</body>` 바로 앞에 방문자 수 세기 한 줄이 있어야 한다. `docs/`의 원본에는 없으므로 **복사한 뒤 다시 넣는다**:
+`<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a18a3984c8043f098da6a431ae208f4"}'></script>`
+
 `gh-pages`는 고아 브랜치이고 `index.html`과 `art/ voice/ fonts/ sfx/` 실제 파일, `.nojekyll`만 있다. 시험판을 고칠 때마다 `docs/prototype/index.html`과 바뀐 자산을 그 브랜치에 복사해 커밋·푸시한다(선생님이 Pages 공개를 승인함).
 
 공개 주소는 둘이다: GitHub Pages(위)와 Cloudflare Pages https://ai-detective-6uy.pages.dev (선생님 계정, gh-pages 브랜치를 GitHub 연결로 자동 배포). 둘 다 끄지 않는다.
