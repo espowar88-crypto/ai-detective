@@ -194,4 +194,4 @@ document.getElementById('pr').onclick=()=>print();
 const NM={all:'전체','sp-da':'특수다','sp-na':'특수나','sp-ga':'특수가',g12:'1-2학년군',g34:'3-4학년군',g56:'5-6학년군',t:'선생님용'};
 const dl=document.getElementById('dl');
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(!d)return;dl.onclick=async e=>{e.preventDefault();const k=B.dataset.show;dl.textContent='준비 중…';try{const r=await fetch(dl.getAttribute('href'));const bl=await r.blob();await d.save({filename:'케이스파일_사건02_학습지_'+NM[k]+'.pdf',data:bl});dl.textContent='PDF 내려받기'}catch(err){dl.textContent=(err&&err.code==='declined')?'PDF 내려받기':'내려받기 실패, 인쇄하기를 써요';setTimeout(()=>dl.textContent='PDF 내려받기',4000)}}})}
-function fit(){const w=Math.min(1,(innerWidth-16)/794);document.documentElement.style.setProperty('--z',w)}addEventListener('resize',fit);fit();</script></body></html>
+function fit(){const w=Math.min(1,(innerWidth-16)/794);document.documentElement.style.setProperty('--z',w)}addEventListener('resize',fit);fit();</script><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a18a3984c8043f098da6a431ae208f4"}'></script></body></html>
